@@ -4,7 +4,8 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 
 ## Getting started guides
 * [Quick start guide](https://github.com/infobip/mobile-messaging-sdk-android#quick-start-guide)
-* [Google Cloud Messaging guide](https://github.com/infobip/mobile-messaging-sdk-android/wiki/GCM)
+* [Google Cloud Messaging guide](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Google-Cloud-Messaging-guide)
+* [Example application](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Example-application)
 
 ## Features and APIs
 * [Mobile Messaging APIs](https://github.com/infobip/mobile-messaging-sdk-android#mobile-messaging-apis)
