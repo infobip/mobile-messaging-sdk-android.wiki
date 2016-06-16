@@ -1,7 +1,7 @@
 Events are intended to be used in BroadcastReceiver registered locally or at the application level.
 
 You can register receivers at the application level by adding specific event to intent filter to AndroidManifest.xml:
-```java
+```xml
 <receiver android:name=".MyMessageReceiver" android:exported="false">
     <intent-filter>
         <action android:name="org.infobip.mobile.messaging.MESSAGE_RECEIVED"/>
