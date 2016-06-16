@@ -26,7 +26,8 @@ private final BroadcastReceiver messageReceiver = new BroadcastReceiver() {
 }
 
 @Override
-void onResume() {
+protected void onResume() {
+    super.onResume();
     // subscribe to MESSAGE_RECEIVED event
     LocalBroadcastManager localBroadcastManager = LocalBroadcastManager.getInstance(this);
     localBroadcastManager.registerReceiver(messageReceiver, new IntentFilter(Event.MESSAGE_RECEIVED.getKey()));
