@@ -1,4 +1,4 @@
-By using Custom Payload you can send custom data together with regular push messages from [New Campaign page] on Customer portal(https://portal.infobip.com/push/campaigns/new). The custom payload can be made of key-value pairs:
+By using Custom Payload you can send custom data together with regular push messages from [New Campaign page](https://portal.infobip.com/push/campaigns/new) on Customer portal. The custom payload can be made of key-value pairs:
 
 <center><img src="images/CustomPayloadKeyValue.png?raw=true" alt="CUP Settings"/></center>
 
