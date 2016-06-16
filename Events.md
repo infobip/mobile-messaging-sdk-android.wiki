@@ -10,67 +10,157 @@ You can register receivers at the application level by adding specific event to 
 </receiver>
 ```
 
+or register receivers in you Activity by adding:
+
+```java
+public class MyActivity extends AppCompatActivity {
+
+    private boolean isReceiverRegistered;
+    private BroadcastReceiver messageReceiver = new BroadcastReceiver() {
+        public void onReceive(Context context, Intent intent) {
+            Message message = new Message(intent.getExtras());
+            //... process your message here
+        }
+    };
+
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        registerReceiver();
+    }
+
+    protected void onResume() {
+        super.onResume();
+        registerReceiver();
+    }
+
+    protected void onPause() {
+        LocalBroadcastManager.getInstance(this).unregisterReceiver(messageReceiver);
+        isReceiverRegistered = false;
+        super.onPause();
+    }
+
+    private void registerReceiver() {
+        if (isReceiverRegistered) {
+            return;
+        }
+        LocalBroadcastManager.getInstance(this).registerReceiver(messageReceiver,
+        new IntentFilter(Event.MESSAGE_RECEIVED.getKey()));
+        isReceiverRegistered = true;
+    }
+}}
+```
+
 Library informs you about following events using [Event](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-sdk/src/main/java/org/infobip/mobile/messaging/Event.java) class:
 
 | Event name | Description |
 | --- | --- |
-| `REGISTRATION_ACQUIRED` | It is triggered when GCM registration token is received. Contains the GCM registration token. 
+| [`REGISTRATION_ACQUIRED`](#registration_acquired) | It is triggered when GCM registration token is received. Contains the GCM registration token. 
 |
-| `REGISTRATION_CREATED` | It is triggered when GCM registration token successfully stored on the registration server. Contains the GCM registration token and Infobip device application instance ID (which identifies every application instance). 
+| [`REGISTRATION_CREATED`](#registration_created) | It is triggered when GCM registration token successfully stored on the registration server. Contains the GCM registration token and Infobip device application instance ID (which identifies every application instance). 
 |
-| `MESSAGE_RECEIVED` | It is triggered when message is received. Contains the received message information. 
+| [`MESSAGE_RECEIVED`](#message_received) | It is triggered when message is received. Contains the received message information. 
 |
-| `API_COMMUNICATION_ERROR` | It is triggered on every error returned by API. Contains the exception information.
+| [`API_COMMUNICATION_ERROR`](#api_communication_error) | It is triggered on every error returned by API. Contains the exception information.
 |
-| `API_PARAMETER_VALIDATION_ERROR` | It is triggered if error happens during validation of parameters. Contains information about which parameter was not verified and information about exception. 
+| [`API_PARAMETER_VALIDATION_ERROR`](#api_parameter_validation_error) | It is triggered if error happens during validation of parameters. Contains information about which parameter was not verified and information about exception. 
 |
-| `DELIVERY_REPORTS_SENT` | It is triggered when message delivery is reported. Contains the list of all reported message IDs. 
+| [`DELIVERY_REPORTS_SENT`](#delivery_reports_sent) | It is triggered when message delivery is reported. Contains the list of all reported message IDs. 
 |
-| `SEEN_REPORTS_SENT` | It is triggered when message seen is reported. Contains the list of all reported message IDs. 
+| [`SEEN_REPORTS_SENT`](#seen_reports_sent) | It is triggered when message seen is reported. Contains the list of all reported message IDs. 
 |
-| `MSISDN_SYNCED` | It is triggered when MSISDN is successfully stored on the registration server. 
+| [`MSISDN_SYNCED`](#msisdn_synced) | It is triggered when MSISDN is successfully stored on the registration server. 
 
 
-### Examples
-REGISTRATION_ACQUIRED
+## Examples
+
+### REGISTRATION_ACQUIRED
+
+Action name to subscribe to: `org.infobip.mobile.messaging.REGISTRATION_ACQUIRED`. Receiving event bundle in BroadcastReceiver:
+
 ```java
-String gcmRegistrationToken = intent.getStringExtra(BroadcastParameter.EXTRA_GCM_TOKEN);
+@Override
+public void onReceive(Context context, Intent intent) {
+    String gcmRegistrationToken = intent.getStringExtra(BroadcastParameter.EXTRA_GCM_TOKEN);
+}
 ```
 
-REGISTRATION_CREATED
+### REGISTRATION_CREATED
+
+Action name to subscribe to: `org.infobip.mobile.messaging.REGISTRATION_CREATED`. Receiving event bundle in BroadcastReceiver:
+
 ```java
-String registrationId = intent.getStringExtra(BroadcastParameter.EXTRA_GCM_TOKEN);
-String deviceApplicationInstanceId = intent.getStringExtra(BroadcastParameter.EXTRA_INFOBIP_ID);
+@Override
+public void onReceive(Context context, Intent intent) {
+    String registrationId = intent.getStringExtra(BroadcastParameter.EXTRA_GCM_TOKEN);
+    String deviceApplicationInstanceId = intent.getStringExtra(BroadcastParameter.EXTRA_INFOBIP_ID);
+}
 ```
 
-MESSAGE_RECEIVED
+### MESSAGE_RECEIVED
+
+Action name to subscribe to: `org.infobip.mobile.messaging.MESSAGE_RECEIVED`. Receiving event bundle in BroadcastReceiver:
+
 ```java
-Message message = new Message(intent.getExtras());
+@Override
+public void onReceive(Context context, Intent intent) {
+    Message message = new Message(intent.getExtras());
+    Bundle customData = message.getCustomData();
+}
 ```
 
-API_COMMUNICATION_ERROR
+### API_COMMUNICATION_ERROR
+
+Action name to subscribe to: `org.infobip.mobile.messaging.API_COMMUNICATION_ERROR`. Receiving event bundle in BroadcastReceiver:
+
 ```java
-Throwable exception = (Throwable) intent.getSerializableExtra(BroadcastParameter.EXTRA_EXCEPTION);
+@Override
+public void onReceive(Context context, Intent intent) {
+    Throwable exception = (Throwable) intent.getSerializableExtra(BroadcastParameter.EXTRA_EXCEPTION);
+}
 ```
 
-API_PARAMETER_VALIDATION_ERROR
+### API_PARAMETER_VALIDATION_ERROR
+
+Action name to subscribe to: `org.infobip.mobile.messaging.API_PARAMETER_VALIDATION_ERROR`. Receiving event bundle in BroadcastReceiver:
+
 ```java
-String parameterName = intent.getStringExtra(BroadcastParameter.EXTRA_PARAMETER_NAME);
-long msisdn = intent.getLongExtra(BroadcastParameter.EXTRA_MSISDN, 0);
-Throwable exception = (Throwable) intent.getSerializableExtra(BroadcastParameter.EXTRA_EXCEPTION);
+@Override
+public void onReceive(Context context, Intent intent) {
+    String parameterName = intent.getStringExtra(BroadcastParameter.EXTRA_PARAMETER_NAME);
+    long msisdn = intent.getLongExtra(BroadcastParameter.EXTRA_MSISDN, 0);
+    Throwable exception = (Throwable) intent.getSerializableExtra(BroadcastParameter.EXTRA_EXCEPTION);
+}
 ```
 
-DELIVERY_REPORTS_SENT
+### DELIVERY_REPORTS_SENT
+
+Action name to subscribe to: `org.infobip.mobile.messaging.DELIVERY_REPORTS_SENT`. Receiving event bundle in BroadcastReceiver:
+
 ```java
-String[] messageIDs = intent.getStringArrayExtra(BroadcastParameter.EXTRA_MESSAGE_IDS);
+@Override
+public void onReceive(Context context, Intent intent) {
+    String[] messageIDs = intent.getStringArrayExtra(BroadcastParameter.EXTRA_MESSAGE_IDS);
+}
 ```
 
-SEEN_REPORTS_SENT
+### SEEN_REPORTS_SENT
+
+Action name to subscribe to: `org.infobip.mobile.messaging.SEEN_REPORTS_SENT`. Receiving event bundle in BroadcastReceiver:
+
 ```java
-String[] messageIDs = intent.getStringArrayExtra(BroadcastParameter.EXTRA_MESSAGE_IDS);
+@Override
+public void onReceive(Context context, Intent intent) {
+    String[] messageIDs = intent.getStringArrayExtra(BroadcastParameter.EXTRA_MESSAGE_IDS);
+}
 ```
 
-MSISDN_SYNCED
+### MSISDN_SYNCED
+
+Action name to subscribe to: `org.infobip.mobile.messaging.MSISDN_SYNCED`. Receiving event bundle in BroadcastReceiver:
+
 ```java
-String msisdn = intent.getStringExtra(BroadcastParameter.EXTRA_MSISDN });
+@Override
+public void onReceive(Context context, Intent intent) {
+    String msisdn = intent.getStringExtra(BroadcastParameter.EXTRA_MSISDN);
+}
 ```
