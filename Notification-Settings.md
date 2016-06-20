@@ -11,7 +11,7 @@ new NotificationSettings.Builder(context)
 ### Notification Title
 Default notification title is application name (_R.string.app_name_). However custom notification title can also be used in notifications.
 ```java
-new Builder(this)
+new NotificationSettings.Builder(this)
 .withDefaultTitle("MyCustomNotificationTitle")
 .build();
 ```
@@ -19,7 +19,7 @@ new Builder(this)
 ### Notification Icon
 Default notification icon is launcher icon (_R.mipmap.ic_launcher_). Custom icon resource id can also be supplied to overwrite default behavior.
 ```java
-new Builder(this)
+new NotificationSettings.Builder(this)
 .withDefaultIcon(R.drawable.ic_my_notification_icon)
 .build();
 ```
@@ -27,7 +27,7 @@ new Builder(this)
 ### Intent Flags
 It is possible to configure notification intent flags. Provided flags are delegated to [Intent.addFlags()](https://developer.android.com/reference/android/content/Intent.html#addFlags(int)). Default flags are [Intent.FLAG_ACTIVITY_CLEAR_TOP](https://developer.android.com/reference/android/content/Intent.html#FLAG_ACTIVITY_CLEAR_TOP) | [Intent.FLAG_ACTIVITY_SINGLE_TOP](https://developer.android.com/reference/android/content/Intent.html#FLAG_ACTIVITY_SINGLE_TOP).
 ```java
-new Builder(this)
+new NotificationSettings.Builder(this)
 .withIntentFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
 .build();
 ```
@@ -35,7 +35,7 @@ new Builder(this)
 ### Pending Intent Flags
 It is also possible to set pending intent flags. The flags are delegated to [PendingIntent.getActivity()](https://developer.android.com/reference/android/app/PendingIntent.html#getActivity(android.content.Context, int, android.content.Intent, int)). Default flag is [PendingIntent.FLAG_CANCEL_CURRENT](https://developer.android.com/reference/android/app/PendingIntent.html#FLAG_CANCEL_CURRENT).
 ```java
-new Builder(this)
+new NotificationSettings.Builder(this)
 .withPendingIntentFlags(0)
 .build();
 ```
@@ -43,7 +43,7 @@ new Builder(this)
 ### Notification Defaults
 Custom notification defaults can be provided to the Builder to be delegated to [NotificationCompat.Builder.setDefaults()](https://developer.android.com/reference/android/support/v4/app/NotificationCompat.Builder.html#setDefaults(int)). Default setting is [Notification.DEFAULT_ALL](https://developer.android.com/reference/android/app/Notification.html#DEFAULT_ALL).
 ```java
-new Builder(this)
+new NotificationSettings.Builder(this)
 .withNotificationDefaults(Notification.DEFAULT_VIBRATE)
 .build();
 ```
@@ -51,13 +51,13 @@ new Builder(this)
 ### Notification Auto-cancel
 Notification auto-cancel parameter can be set via Notification Settings by calling an appropriate Builder method. The default value of auto-cancel is _true_. This parameter is forwarded to [NotificationCompat.Builder.setAutoCancel()](https://developer.android.com/reference/android/support/v4/app/NotificationCompat.Builder.html#setAutoCancel(boolean)).
 ```java
-new Builder(this)
+new NotificationSettings.Builder(this)
 .withNotificationAutoCancel()
 .build();
 
 ...
 
-new Builder(this)
+new NotificationSettings.Builder(this)
 .withoutNotificationAutoCancel()
 .build();
 ```
