@@ -9,21 +9,44 @@ public class MyMessageStore implements MessageStore {
 
     private static List<Message> messages = new ArrayList<>();
 
+   /**
+     * Binds message list to the message store
+     *
+     * @param context current context
+     * @return immutable list of all stored messages
+     */
     @Override
     public List<Message> bind(Context context) {
         return messages;
     }
 
+    /**
+     * Finds all stored messages
+     *
+     * @param context current context
+     * @return all stored messages
+     */
     @Override
     public List<Message> findAll(Context context) {
         return new ArrayList<>(messages);
     }
 
+    /**
+     * Counts all stored messages
+     *
+     * @param context current context
+     * @return all stored messages count
+     */
     @Override
     public long countAll(Context context) {
         return messages.size();
     }
 
+    /**
+     * Saves the messages in the store
+     *
+     * @param context current context
+     */
     @Override
     public synchronized void save(Context context, Message message) {
         for (Message m : findAll(context)) {
@@ -34,6 +57,11 @@ public class MyMessageStore implements MessageStore {
         messages.add(message);
     }
 
+    /**
+     * Deletes all stored messages
+     *
+     * @param context current context
+     */
     @Override
     public synchronized void deleteAll(Context context) {
         messages.clear();
