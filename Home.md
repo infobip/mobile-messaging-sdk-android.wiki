@@ -8,10 +8,9 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 * [Example application](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Example-application)
 
 ## Features and APIs
-* [Mobile Messaging APIs](https://github.com/infobip/mobile-messaging-sdk-android#mobile-messaging-apis)
-    * [Events](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Events)
-    * [Linking MSISDN](https://github.com/infobip/mobile-messaging-sdk-android#linking-msisdn)
-    * [Message seen status](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Message-seen-status)
-    * [Custom message payload](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Custom-message-payload)
-    * [Message Store](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Message-Store)
-    * [Notification Settings](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Notification-Settings)
+* [Events](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Events)
+* [Linking MSISDN](https://github.com/infobip/mobile-messaging-sdk-android#linking-msisdn)
+* [Message seen status](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Message-seen-status)
+* [Custom message payload](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Custom-message-payload)
+* [Message Store](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Message-Store)
+* [Notification Settings](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Notification-Settings)
