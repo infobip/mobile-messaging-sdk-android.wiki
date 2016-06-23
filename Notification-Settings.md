@@ -62,17 +62,27 @@ new NotificationSettings.Builder(this)
 .build();
 ```
 
+### Foreground Notifications
+It is possible to configure library to not show notifications when your application is running in foreground. By default the library will show notifications always.
+```java
+new NotificationSettings.Builder(this)
+.withoutForegroundNotification()
+.build();
+```
+
 ### Set Notification Settings
 Constructed Notification Settings can be applied via [MobileMessaging.Builder](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-sdk/src/main/java/org/infobip/mobile/messaging/MobileMessaging.java).
 ```java
-MobileMessaging mobileMessaging = new MobileMessaging.Builder(context)
-                .withDisplayNotification(new NotificationSettings.Builder(this)
+MobileMessaging mobileMessaging = new MobileMessaging.Builder(application)
+                .withDisplayNotification(new NotificationSettings.Builder(context)
+                    .withoutNotificationAutoCancel()
+                    .withoutForegroundNotification()
                     .build())
                 .build();
 ```
 Mobile Messaging library can also be configured to work without notifications.
 ```java
-MobileMessaging mobileMessaging = new MobileMessaging.Builder(context)
+MobileMessaging mobileMessaging = new MobileMessaging.Builder(application)
                 .withoutDisplayNotification()
                 .build();
 ```
