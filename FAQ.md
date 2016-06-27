@@ -3,9 +3,9 @@ MobileMessaging library provides ```NotificationSettings``` configuration class 
 
 ```java
 new MobileMessaging.Builder(getApplication())
-                .withMessageStore(SharedPreferencesMessageStore.class)
-                .withDisplayNotification(new NotificationSettings.Builder(this)
-                        .withoutForegroundNotification()
-                        .build())
-                .build();
+        .withMessageStore(SharedPreferencesMessageStore.class)
+        .withDisplayNotification(new NotificationSettings.Builder(this)
+                .withoutForegroundNotification()
+                .build())
+        .build();
 ```
