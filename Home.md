@@ -16,4 +16,4 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 * [Notification Settings](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Notification-Settings)
 
 ## FAQ
-* [How can I disable displaying notifications when application is in foreground?](https://github.com/infobip/mobile-messaging-sdk-android/wiki/FAQ#how-can-i-disable-displaying-notifications-when-application-is-in-foreground)
+* [How to display messages when app is running in the foreground?](https://github.com/infobip/mobile-messaging-sdk-android/wiki/FAQ#how-can-i-disable-displaying-notifications-when-application-is-in-foreground)
