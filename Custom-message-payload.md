@@ -11,15 +11,22 @@ The following example code shows how you can retrieve the custom payload bundle 
 ```java
 // declare message receiver
 private final BroadcastReceiver messageReceiver = new BroadcastReceiver() {
-    
+
     @Override
     public void onReceive(Context context, Intent intent) {
         Message message = new Message(intent.getExtras());
 
         // extract your custom data
-        final Bundle customData = message.getCustomData();
-        final String uri = customData.getString("uri", "");
-        final String dish = customData.getString("dish", "");
+        JSONObject customPayloadJson = null;
+        try {
+            customPayloadJson = new JSONObject(message.getCustomPayload());
+        } catch (JSONException e) {
+            e.printStackTrace();
+            return;
+        }
+
+        final String uri = customPayloadJson.optString("uri", "");
+        final String dish = customPayloadJson.optString("dish", "");
 
         Log.d("CustomPayload", String.format("dish is: %s, uri is: %s", uri, dish));
     }
