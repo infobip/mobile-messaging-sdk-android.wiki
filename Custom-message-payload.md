@@ -19,9 +19,9 @@ private final BroadcastReceiver messageReceiver = new BroadcastReceiver() {
         Message message = new Message(intent.getExtras());
 
         // extract your custom data
-        JSONObject customPayloadJson = message.getCustomPayload();
-        final String uri = customPayloadJson.optString("uri", "");
-        final String dish = customPayloadJson.optString("dish", "");
+        JSONObject customPayload = message.getCustomPayload();
+        final String uri = customPayload.optString("uri", "");
+        final String dish = customPayload.optString("dish", "");
 
         Log.d("CustomPayload", String.format("dish is: %s, uri is: %s", uri, dish));
     }
