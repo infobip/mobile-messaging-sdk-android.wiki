@@ -6,6 +6,8 @@ or plain JSON:
 
 <center><img src="images/CustomPayloadJSON.png?raw=true" alt="CUP Settings"/></center>
 
+It is also possible to send Custom Payload using [Single PUSH message](https://dev.infobip.com/v1/docs/send-single-push) and [Multiple PUSH messages](https://dev.infobip.com/v1/docs/send-multiple-push) APIs.
+
 The following example code shows how you can retrieve the custom payload bundle from within your application by [subscribing to message received Event](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Library-events):
 
 ```java
@@ -17,13 +19,7 @@ private final BroadcastReceiver messageReceiver = new BroadcastReceiver() {
         Message message = new Message(intent.getExtras());
 
         // extract your custom data
-        JSONObject customPayloadJson = null;
-        try {
-            customPayloadJson = new JSONObject(message.getCustomPayload());
-        } catch (JSONException e) {
-            e.printStackTrace();
-            return;
-        }
+        JSONObject customPayloadJson = message.getCustomPayload();
 
         final String uri = customPayloadJson.optString("uri", "");
         final String dish = customPayloadJson.optString("dish", "");
