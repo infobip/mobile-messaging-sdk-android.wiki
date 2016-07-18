@@ -174,6 +174,6 @@ Action name to subscribe to: `org.infobip.mobile.messaging.GEOFENCE_AREA_ENTERED
 ```java
 @Override
 public void onReceive(Context context, Intent intent) {
-    Geo geo = intent.getParcelableExtra(BroadcastParameter.EXTRA_GEOFENCE_AREAS);
+    GeofenceAreas geofenceAreas = intent.getParcelableExtra(BroadcastParameter.EXTRA_GEOFENCE_AREAS);
 }
 ```
