@@ -24,10 +24,10 @@ public class MainActivity extends AppCompatActivity {
 
 }
 ```
-**NOTE:** it is important to initialize MobileMessaging library in `Activity` class, not in `Application` class if you want Geofencing to work. The reason is that MobileMessaging library is handling runtime permission for location services by itself. To make runtime permission work, it is mandatory to have `Activity` context to call the method which will latter invoke permission dialog from the system.
+**NOTE:** it is important to initialize MobileMessaging library in `Activity` class, not in `Application` class if you want Geofencing to work. The reason is that MobileMessaging library is handling runtime permission for location services by itself. To make runtime permission work, it is mandatory to have `Activity` context to call the method which will later invoke permission dialog from the system.
 
 ##Runtime permission
-Adding geofences to `LocationServices.GeofencingApi` (which is used under the hood of MobileMessaging library) requires `ACCESS_FINE_LOCATION` ([dangerous](https://developer.android.com/guide/topics/security/permissions.html#normal-dangerous)) permission. This is especially important for Android OS 6.0 and higher, because if user didn't allowed your application to use his location, it will be turned off by default and method will throw a SecurityException.
+Adding geofences to `LocationServices.GeofencingApi` (which is used under the hood of MobileMessaging library) requires `ACCESS_FINE_LOCATION` ([dangerous](https://developer.android.com/guide/topics/security/permissions.html#normal-dangerous)) permission. This is especially important for Android OS 6.0 and higher, because if user didn't allow your application to use hers/his location, it will be turned off by default and method will throw a [SecurityException](https://developer.android.com/reference/java/lang/SecurityException.html).
 "Real life" example:
 ```java
 @Override
@@ -36,7 +36,7 @@ public void onRequestPermissionsResult(int requestCode, @NonNull String[] permis
 }
  ```
 ##Handle area entered event
-When geofence area is entered, `Event.GEOFENCE_AREA_ENTERED` event is triggered. You can handle geo data by yourself, using [Geo](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-sdk/src/main/java/org/infobip/mobile/messaging/Geo.java) object:
+When geofence area is entered, `Event.GEOFENCE_AREA_ENTERED` event is triggered. You can handle geofence data by yourself, using [GeofenceAreas](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-sdk/src/main/java/org/infobip/mobile/messaging/GeofenceAreas.java) object:
 ```java
 private final BroadcastReceiver geofenceAreaEntered = new BroadcastReceiver() {
     @Override
