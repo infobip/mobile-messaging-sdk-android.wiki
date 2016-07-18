@@ -41,7 +41,7 @@ When geofence area is entered, `Event.GEOFENCE_AREA_ENTERED` event is triggered.
 private final BroadcastReceiver geofenceAreaEntered = new BroadcastReceiver() {
     @Override
     public void onReceive(Context context, Intent intent) {
-        Geo geo = intent.getParcelableExtra(BroadcastParameter.EXTRA_GEOFENCE_AREAS);
+        GeofenceAreas geofenceAreas = intent.getParcelableExtra(BroadcastParameter.EXTRA_GEOFENCE_AREAS);
         // do something...
     }
 };
