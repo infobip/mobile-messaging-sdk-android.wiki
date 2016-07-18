@@ -68,7 +68,9 @@ Library informs you about following events using [Event](https://github.com/info
 |
 | [`SEEN_REPORTS_SENT`](#seen_reports_sent) | It is triggered when message seen is reported. Contains the list of all reported message IDs. 
 |
-| [`MSISDN_SYNCED`](#msisdn_synced) | It is triggered when MSISDN is successfully stored on the registration server. 
+| [`MSISDN_SYNCED`](#msisdn_synced) | It is triggered when MSISDN is successfully stored on the registration
+|
+| [`GEOFENCE_AREA_ENTERED`](#geofence_are_entered) | It is triggered when monitored geo area is entered. 
 
 
 ## Examples
@@ -162,5 +164,16 @@ Action name to subscribe to: `org.infobip.mobile.messaging.MSISDN_SYNCED`. Recei
 @Override
 public void onReceive(Context context, Intent intent) {
     String msisdn = intent.getStringExtra(BroadcastParameter.EXTRA_MSISDN);
+}
+```
+
+### GEOFENCE_AREA_ENTERED
+
+Action name to subscribe to: `org.infobip.mobile.messaging.GEOFENCE_AREA_ENTERED`. Receiving event bundle in BroadcastReceiver:
+
+```java
+@Override
+public void onReceive(Context context, Intent intent) {
+    Geo geo = intent.getParcelableExtra(BroadcastParameter.EXTRA_GEOFENCE_AREAS);
 }
 ```
