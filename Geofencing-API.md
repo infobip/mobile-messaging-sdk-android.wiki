@@ -47,7 +47,7 @@ private final BroadcastReceiver geofenceAreaEntered = new BroadcastReceiver() {
 };
 ```
 
-And of course, don't forget to register your `BroadcastReceiver` to `GEOFENCE_AREA_ENTERED` event:
+Don't forget to register your `BroadcastReceiver` to `GEOFENCE_AREA_ENTERED` event:
 ```java
 LocalBroadcastManager localBroadcastManager = LocalBroadcastManager.getInstance(this);
 localBroadcastManager.registerReceiver(validationErrorReceiver,
