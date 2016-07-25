@@ -13,6 +13,8 @@ customPayload.put("custom_key_1_string", "string_value");
 customPayload.put("custom_key_2_number", 1);
 customPayload.put("custom_key_3_boolean", true);
 message.setCustomPayload(customPayload);
+
+MobileMessaging.getInstance(context).sendMessages(message);
 ```
 
 ###Receiving sent message status
