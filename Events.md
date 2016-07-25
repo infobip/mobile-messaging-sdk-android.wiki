@@ -60,6 +60,8 @@ Library informs you about following events using [Event](https://github.com/info
 |
 | [`MESSAGE_RECEIVED`](#message_received) | It is triggered when message is received. Contains the received message information. 
 |
+| [`MESSAGES_SENT`](#messages_sent) | It is triggered when messages are sent to MO service. Contains information and about each sent message. 
+|
 | [`API_COMMUNICATION_ERROR`](#api_communication_error) | It is triggered on every error returned by API. Contains the exception information.
 |
 | [`API_PARAMETER_VALIDATION_ERROR`](#api_parameter_validation_error) | It is triggered if error happens during validation of parameters. Contains information about which parameter was not verified and information about exception. 
@@ -107,6 +109,20 @@ Action name to subscribe to: `org.infobip.mobile.messaging.MESSAGE_RECEIVED`. Re
 public void onReceive(Context context, Intent intent) {
     Message message = new Message(intent.getExtras());
     Bundle customData = message.getCustomData();
+}
+```
+
+### MESSAGES_SENT
+
+Action name to subscribe to: `org.infobip.mobile.messaging.MESSAGES_SENT`. Receiving event bundle in BroadcastReceiver:
+
+```java
+@Override
+public void onReceive(Context context, Intent intent) {
+    MoMessage messages[] = MoMessage.createFrom(intent.getStringArrayListExtra(BroadcastParameter.EXTRA_MO_MESSAGES));
+    for (MoMessage message : messages) {
+        // ... process message here
+    }
 }
 ```
 
