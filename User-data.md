@@ -1,6 +1,4 @@
-Mobile Messaging provides an ability to associate user data with some external user id. User id is an identification token of a particular user in an external service.
-
-Mobile Messaging supports a set of predefined parameters as well as custom parameters.
+Mobile Messaging provides an ability to associate user data with your device. Library supports set of predefined parameters as well as custom ones.
 
 ### Predefined user data
 It is possible to set following user details:
@@ -20,7 +18,7 @@ userData.setBirthdata("1970-12-31");
 userData.setMsisdn("79210000000");
 userData.setEmail("john.smith@email.com");
 
-MobileMessaging.getInstance(context).setUserData("myExternalUserID", userData);
+MobileMessaging.getInstance(context).setUserData(userData);
 ```
 
 ### Custom user data
@@ -34,5 +32,5 @@ customData.put("myCustomKey2", "myCustomValue2");
 UserData userData = new UserData();
 userData.setCustomUserData(customData);
 
-MobileMessaging.getInstance(context).setUserData("myExternalUserID", userData);
+MobileMessaging.getInstance(context).setUserData(userData);
 ```
