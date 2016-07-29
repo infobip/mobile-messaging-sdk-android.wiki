@@ -18,7 +18,7 @@ userData.setBirthdata("1970-12-31");
 userData.setMsisdn("79210000000");
 userData.setEmail("john.smith@email.com");
 
-MobileMessaging.getInstance(context).setUserData(userData);
+MobileMessaging.getInstance(context).syncUserData(userData);
 ```
 
 ### Custom user data
@@ -32,5 +32,5 @@ customData.put("myCustomKey2", "myCustomValue2");
 UserData userData = new UserData();
 userData.setCustomUserData(customData);
 
-MobileMessaging.getInstance(context).setUserData(userData);
+MobileMessaging.getInstance(context).syncUserData(userData);
 ```
