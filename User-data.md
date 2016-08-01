@@ -1,4 +1,5 @@
-Mobile Messaging provides an ability to associate user data with your device. Library supports set of predefined parameters as well as custom ones.
+You can provide additional user's data to the server, so that you will be able to send personalised targeted messages to exact user and other nice features.
+Library supports set of predefined parameters as well as custom ones.
 
 ### Predefined user data
 It is possible to set following user details:
