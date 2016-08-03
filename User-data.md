@@ -3,12 +3,12 @@ Library supports set of predefined parameters as well as custom ones.
 
 ### Predefined user data
 It is possible to set following user details:
-* First name
-* Last name
-* Gender
-* Birth date
-* MSISDN
-* Email
+* First name (String)
+* Last name (String)
+* Gender (String, either `"M"` or `"F"`)
+* Birth date (String in YYYY-MM-DD format, i.e. `"1985-12-31"`)
+* MSISDN (String, https://en.wikipedia.org/wiki/E.164, i.e. `"79876543210"`)
+* Email (String, format described in https://tools.ietf.org/html/rfc2822, i.e. `"user@mail.com"`)
  
 ```java
 UserData userData = new UserData();
@@ -34,4 +34,7 @@ UserData userData = new UserData();
 userData.setCustomUserData(customData);
 
 MobileMessaging.getInstance(context).syncUserData(userData);
-```
+```  
+
+> ## Notice
+> The User Data API is strict about data types and formatting. It is not allowed to change the type of an existing custom user data attribute. It is not allowed to provide invalid value format for some predefined attributes (i.e. email, birthdate and MSISDN). However, the Mobile Messaging SDK is responsible for saving your user's data to the server and you don't have to worry about retrying in case of network connectivity issues (i.e. connection problems, server errors etc.).
