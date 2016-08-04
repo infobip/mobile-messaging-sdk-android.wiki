@@ -3,9 +3,15 @@
 To mark a location of interest, you specify its latitude and longitude. To adjust the proximity for the location, you add a radius. The latitude, longitude, and radius define a geofence, creating a circular area, or fence, around the location of interest.
 
 ## Add permission and service to AndroidManifest.xml
-```xml
-<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-<service android:name="org.infobip.mobile.messaging.geo.GeofenceTransitionsIntentService" />
+```xml  
+  <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+
+  <application>
+    <!-- Your existing entries -->
+
+    <service android:name="org.infobip.mobile.messaging.geo.GeofenceTransitionsIntentService" />
+
+  </application>
 ```
 ## Add code to MainActivity#onCreate
 ```java
