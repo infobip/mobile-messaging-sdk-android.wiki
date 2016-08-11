@@ -1,4 +1,6 @@
-Mobile Messaging library provides an ability to send upstream messages from mobile device, also known as Mobile Originated messages or MO.
+Mobile Messaging library provides an ability to send upstream messages from mobile device, also known as Mobile Originated (MO) messages.
+
+MO messages sent from users smartphone are forwarded to your own server. Once your server receives MO messages, it’s up to your logic to determine the message recipient (destination identifier) and what to do with data received from mobile devices. 
 
 ###Sending messages with custom data
 
@@ -20,4 +22,3 @@ MobileMessaging.getInstance(context).sendMessages(message);
 ###Receiving sent message status
 
 Register [BroadcastReceiver](https://developer.android.com/reference/android/content/BroadcastReceiver.html) in order to receive status information about each sent message as desribed in [MESSAGES_SENT](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Events#messages_sent) event.
-
