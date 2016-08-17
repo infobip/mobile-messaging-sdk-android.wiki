@@ -22,7 +22,6 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate();
  
         new MobileMessaging.Builder(this)
-            .withMessageStore(SharedPreferencesMessageStore.class)
             .build();
     }
 
