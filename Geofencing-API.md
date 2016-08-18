@@ -29,6 +29,12 @@ public class MainActivity extends AppCompatActivity {
 
 }
 ```
+MobileMessaging SDK has geofencing service enabled by default. In order to opt-out the service, add the following code:
+```java
+new MobileMessaging.Builder(this)
+            .withoutGeofencing()
+            .build();
+```
 **NOTE:** it is important to initialize MobileMessaging library in `Activity` class, not in `Application` class if you want Geofencing to work. The reason is that MobileMessaging library is handling runtime permission for location services by itself. To make runtime permission work, it is mandatory to have `Activity` context to call the method which will later invoke permission dialog from the system.
 
 ##Runtime permission
