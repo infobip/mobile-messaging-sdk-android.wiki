@@ -8,6 +8,7 @@ MO messages sent from users' smartphone are forwarded to your own server. Once y
 * mobile application to send upstream messages.
 
 **Server side**
+
 First, it's important to know how will data you receive look like. You will receive something like this:
 ```java
 {
