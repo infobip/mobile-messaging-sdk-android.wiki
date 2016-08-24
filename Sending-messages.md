@@ -20,7 +20,7 @@ First, it's important to know how will data you receive look like. You will rece
    ...
 }
 ```
-This three properties are important to us to dispatch push messages, you can see the complete payload here(some link to complete payload).
+This three properties are important to us to dispatch push messages, you can see the complete payload [here](https://dev.infobip.com/),.
 
 Next, you need to process received data and dispatch it to your mobile application using Infobip's' [Push API](https://dev.infobip.com/v1/docs/send-multiple-push).
 You can do something like this:
