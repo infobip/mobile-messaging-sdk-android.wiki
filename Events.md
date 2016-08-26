@@ -179,7 +179,7 @@ Action name to subscribe to: `org.infobip.mobile.messaging.USER_DATA_REPORTED`. 
 ```java
 @Override
 public void onReceive(Context context, Intent intent) {
-    UserData userDara = new UserData(intent.getStringExtra(BroadcastParameter.EXTRA_USER_DATA));
+    UserData userData = new UserData(intent.getStringExtra(BroadcastParameter.EXTRA_USER_DATA));
 }
 ```
 
