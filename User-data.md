@@ -38,3 +38,12 @@ MobileMessaging.getInstance(context).syncUserData(userData);
 
 > ## Notice
 > The User Data API is strict about data types and formatting. It is not allowed to change the type of an existing custom user data attribute. It is also not allowed to provide invalid value format for some predefined attributes (i.e. email, birthdate and MSISDN). Mobile Messaging SDK will report an appropriate error in case of data format violations and will not retry to save invalid user data on a server. However, it is the responsibility of the library to send your user's data to the server and you don't have to worry about retrying in case of network connectivity issues (i.e. connection problems, server errors etc.).
+
+### Fetching user data from the server
+User data can be fetched from the server, in this case library will contact server and report what is currently saved for this user on the server.
+
+```
+MobileMessaging.getInstance(context).fetchUserData();
+``` 
+
+The result of fetch operation will be returned via [Event.USER_DATA_REPORTER](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Events#user_data_reported) event.
