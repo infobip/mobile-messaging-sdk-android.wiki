@@ -108,7 +108,7 @@ Action name to subscribe to: `org.infobip.mobile.messaging.MESSAGE_RECEIVED`. Re
 @Override
 public void onReceive(Context context, Intent intent) {
     Message message = new Message(intent.getExtras());
-    Bundle customData = message.getCustomData();
+    JSONObject customPayload = message.getCustomPayload();
 }
 ```
 
@@ -120,7 +120,7 @@ Action name to subscribe to: `org.infobip.mobile.messaging.MESSAGES_SENT`. Recei
 @Override
 public void onReceive(Context context, Intent intent) {
     List<Message> messages = Message.createFrom(intent.<Bundle>getParcelableArrayListExtra(BroadcastParameter.EXTRA_MESSAGES));
-    for (MoMessage message : messages) {
+    for (Message message : messages) {
         // ... process message here
     }
 }
