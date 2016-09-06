@@ -18,7 +18,7 @@ public class MyActivity extends AppCompatActivity {
     private boolean isReceiverRegistered;
     private BroadcastReceiver messageReceiver = new BroadcastReceiver() {
         public void onReceive(Context context, Intent intent) {
-            Message message = new Message(intent.getExtras());
+            Message message = Message.createFrom(intent.getExtras());
             //... process your message here
         }
     };
@@ -119,7 +119,7 @@ Action name to subscribe to: `org.infobip.mobile.messaging.MESSAGES_SENT`. Recei
 ```java
 @Override
 public void onReceive(Context context, Intent intent) {
-    MoMessage messages[] = MoMessage.createFrom(intent.getStringArrayListExtra(BroadcastParameter.EXTRA_MO_MESSAGES));
+    List<Message> messages = Message.createFrom(intent.<Bundle>getParcelableArrayListExtra(BroadcastParameter.EXTRA_MESSAGES));
     for (MoMessage message : messages) {
         // ... process message here
     }
