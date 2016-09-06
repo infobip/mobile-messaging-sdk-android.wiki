@@ -34,11 +34,11 @@ postMessage(pushMessagesBody);
 
 Use following API to send messages from mobile device:
 ```java
-MoMessage message = new MoMessage();
+Message message = new Message();
 message.setDestination("destination_identifier");
-message.setText("This is my mobile-originated message!");
+message.setBody("This is my mobile-originated message!");
 
-Map<String, Object> customPayload = new HashMap<>();
+JSONObject customPayload = new JSONObject();
 customPayload.put("custom_key_1_string", "string_value");
 customPayload.put("custom_key_2_number", 1);
 customPayload.put("custom_key_3_boolean", true);
