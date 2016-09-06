@@ -16,7 +16,7 @@ MobileMessaging library provides ```NotificationSettings``` configuration class 
     private final BroadcastReceiver messageReceiver = new BroadcastReceiver() {
         @Override
         public void onReceive(Context context, Intent intent) {
-            Message message = new Message(intent.getExtras());
+            Message message = Message.createFrom(intent.getExtras());
             displayMyForegroundNotification(message);
         }
     };
