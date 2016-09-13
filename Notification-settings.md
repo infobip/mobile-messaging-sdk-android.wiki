@@ -48,6 +48,14 @@ new NotificationSettings.Builder(this)
 .build();
 ```
 
+### Notification Sound
+Default notification sound can be provided to the Builder to be delegated to [NotificationCompat.Builder.setSound()](https://developer.android.com/reference/android/support/v4/app/NotificationCompat.Builder.html#setSound(android.net.Uri)). 
+```java
+new NotificationSettings.Builder(this)
+.withDefaultNotificationSound(notificationSoundUri)
+.build();
+```
+
 ### Notification Auto-cancel
 Notification auto-cancel parameter can be set via Notification Settings by calling an appropriate Builder method. The default value of auto-cancel is _true_. This parameter is forwarded to [NotificationCompat.Builder.setAutoCancel()](https://developer.android.com/reference/android/support/v4/app/NotificationCompat.Builder.html#setAutoCancel(boolean)).
 ```java
