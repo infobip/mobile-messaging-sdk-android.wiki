@@ -1,5 +1,6 @@
 Mobile Messaging supports configuration of Notifications provided by the library. Different Notification settings are available via [NotificationSettings.Builder](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-sdk/src/main/java/org/infobip/mobile/messaging/NotificationSettings.java).
 
+## Configure Notification Settings
 ### Callback Activity
 It is possible to define custom callback activity to open when user taps on notification. By default the library will use default activity for the application package.
 ```java
@@ -40,22 +41,6 @@ new NotificationSettings.Builder(this)
 .build();
 ```
 
-### Notification Defaults
-Custom notification defaults can be provided to the Builder to be delegated to [NotificationCompat.Builder.setDefaults()](https://developer.android.com/reference/android/support/v4/app/NotificationCompat.Builder.html#setDefaults(int)). Default setting is [Notification.DEFAULT_ALL](https://developer.android.com/reference/android/app/Notification.html#DEFAULT_ALL).
-```java
-new NotificationSettings.Builder(this)
-.withNotificationDefaults(Notification.DEFAULT_VIBRATE)
-.build();
-```
-
-### Notification Sound
-Default notification sound can be provided to the Builder to be delegated to [NotificationCompat.Builder.setSound()](https://developer.android.com/reference/android/support/v4/app/NotificationCompat.Builder.html#setSound(android.net.Uri)). 
-```java
-new NotificationSettings.Builder(this)
-.withDefaultNotificationSound(notificationSoundUri)
-.build();
-```
-
 ### Notification Auto-cancel
 Notification auto-cancel parameter can be set via Notification Settings by calling an appropriate Builder method. The default value of auto-cancel is _true_. This parameter is forwarded to [NotificationCompat.Builder.setAutoCancel()](https://developer.android.com/reference/android/support/v4/app/NotificationCompat.Builder.html#setAutoCancel(boolean)).
 ```java
@@ -78,7 +63,7 @@ new NotificationSettings.Builder(this)
 .build();
 ```
 
-### Set Notification Settings
+## Set Notification Settings
 Constructed Notification Settings can be applied via [MobileMessaging.Builder](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-sdk/src/main/java/org/infobip/mobile/messaging/MobileMessaging.java).
 ```java
 MobileMessaging mobileMessaging = new MobileMessaging.Builder(context)
