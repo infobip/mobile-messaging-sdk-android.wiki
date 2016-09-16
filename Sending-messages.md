@@ -56,7 +56,7 @@ Here's an example of the received MO message (partial payload):
 
 These three properties taken out of the complete payload are important for our example of dispatching push messages to the desired receiver/destination.
 
-To dispatch received data to your mobile application using Infobip's' [Push API](https://dev.infobip.com/v1/docs/send-multiple-push) you can implement something like this (incomplete example):
+Dispatch received data to your mobile application using Infobips' [Push API](https://dev.infobip.com/v1/docs/send-multiple-push) by implementing something like this (incomplete example):
 ```java
 MoMessage moMessage = gson.fromJson(req.getReader(), MoMessage.class);
 PushMessagesBody pushMessagesBody = new PushMessagesBody(moMessage.getReceiver(), moMessage.getText(), moMessage.getPayload());
