@@ -35,7 +35,7 @@ Register [BroadcastReceiver](https://developer.android.com/reference/android/con
 After you've configured desired MO actions your server is able to receive sent inbound messages. Complete payload received from mobile devices is described on [forward method](https://dev.infobip.com/) and [pull method](https://dev.infobip.com/) pages.
 
 Here's an example of the received MO message (partial payload):
-```
+```java
 {  
    "data":{  
       "record":[  
