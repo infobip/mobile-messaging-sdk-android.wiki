@@ -1,8 +1,16 @@
-You can provide additional user's data to the server, so that you will be able to send personalised targeted messages to exact user and other nice features.
-Library supports set of predefined parameters as well as custom ones.
+You can provide additional user's data to the server, so that you will be able to send personalised targeted messages to exact user and have other nice features.
+
+### External user ID
+You can use an external user ID to uniquely target your user. External user ID is meant to be an ID of a user in an external (non-Infobip) service. It can be any string and can be shared across different instances of your app, so that a user with multiple devices can still be targeted as a single user of your app.
+
+```
+userData.setExternalUserId("MyUserIdentifier");
+
+MobileMessaging.getInstance(context).syncUserData(userData);
+``` 
 
 ### Predefined user data
-It is possible to set following user details:
+It is possible to set following user details as part of predefined user data:
 * First name (String)
 * Last name (String)
 * Gender (String, either `"M"` or `"F"`)
