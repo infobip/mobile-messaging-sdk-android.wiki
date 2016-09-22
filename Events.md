@@ -72,7 +72,7 @@ Library informs you about following events using [Event](https://github.com/info
 |
 | [`USER_DATA_REPORTED`](#user_data_reported) | It is triggered when user data is successfully reported.
 |
-| [`GEOFENCE_AREA_ENTERED`](#geofence_are_entered) | It is triggered when monitored geo area is entered. 
+| [`GEOFENCE_AREA_ENTERED`](#geofence_area_entered) | It is triggered when monitored geo area is entered. 
 
 
 ## Examples
