@@ -48,7 +48,7 @@ For example, if you want to create a news application, you can use custom user d
  
 ```java
 String[] subscriptions = {"news", "tech", "sport", "other"};
-Map<String, Object> customUserData = new HashMap<>();
+Map<String, Object> customUserData = new HashMap<>(subscriptions.length);
 customUserData.put("subscriptions", subscriptions);
 
 UserData userData = new UserData();
