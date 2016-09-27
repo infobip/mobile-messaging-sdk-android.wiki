@@ -44,6 +44,19 @@ userData.setCustomUserData(customData);
 MobileMessaging.getInstance(context).syncUserData(userData);
 ```  
 
+For example, if you want to create a news application, you can use custom user data for subscribing to various channels:
+ 
+```java
+String[] subscriptions = {"news", "tech", "sport", "other"};
+Map<String, Object> customUserData = new HashMap<>();
+customUserData.put("subscriptions", subscriptions);
+
+UserData userData = new UserData();
+userData.setCustomUserData(customUserData);
+
+MobileMessaging.getInstance(context).syncUserData(userData);
+```
+
 > ## Notice
 > The User Data API is strict about data types and formatting. It is not allowed to change the type of an existing custom user data attribute. It is also not allowed to provide invalid value format for some predefined attributes (i.e. email, birthdate and MSISDN). Mobile Messaging SDK will report an appropriate error in case of data format violations and will not retry to save invalid user data on a server. However, it is the responsibility of the library to send your user's data to the server and you don't have to worry about retrying in case of network connectivity issues (i.e. connection problems, server errors etc.).
 
