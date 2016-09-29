@@ -56,12 +56,13 @@ MobileMessaging.getInstance(context).fetchUserData();
 
 The result of fetch operation will be returned via [Event.USER_DATA_REPORTER](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Events#user_data_reported) event.
 
-### Using custom user data for tagging
+### Using custom user data for tagging and subscriptions 
 For example, if you are building a news app, you can use custom user data for subscriptions to custom tags:
 ```java
 Map<String, Object> customDataMap = new HashMap<>();
-customDataMap.put("rss", "News");
-customDataMap.put("Tech", "Development");
+String subscriptions = "Subscriptions";
+customDataMap.put("Sport", subscriptions);
+customDataMap.put("Tech", subscriptions);
 
 UserData userData = new UserData();
 userData.setCustomUserData(customDataMap);
