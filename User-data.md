@@ -80,4 +80,3 @@ userData.setCustomUserData(customDataMap);
 MobileMessaging.getInstance(this).syncUserData(userData);
 ```
 With this data, you can segment users and target them by their subscriptions:
-<center><img src="images/TargetByTag.png?raw=true" alt="CUP Subscribers"/></center>
