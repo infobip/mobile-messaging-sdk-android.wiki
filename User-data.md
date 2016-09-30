@@ -69,7 +69,7 @@ userData.setCustomUserData(customDataMap);
 
 MobileMessaging.getInstance(this).syncUserData(userData);
 ```
-...and tags:
+...and you can use tags for reminder app e.g.:
 ```java
 Map<String, Object> customDataMap = new HashMap<>();
 customDataMap.put("Reminder", "Meeting");
@@ -80,3 +80,4 @@ userData.setCustomUserData(customDataMap);
 MobileMessaging.getInstance(this).syncUserData(userData);
 ```
 With this data, you can segment users and target them by their subscriptions:
+<center><img src="https://github.com/infobip/mobile-messaging-sdk-android/wiki/images/TargetSubscriptions.png" alt="Create new project"/></center>
