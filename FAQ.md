@@ -3,7 +3,7 @@ MobileMessaging library provides ```NotificationSettings``` configuration class 
 
 1. Disable displaying foreground notifications by calling ```withoutForegroundNotification()``` method:
     ```java
-    new MobileMessaging.Builder(context)
+    new MobileMessaging.Builder(application)
             .withMessageStore(SharedPreferencesMessageStore.class)
             .withDisplayNotification(new NotificationSettings.Builder(this)
                     .withoutForegroundNotification()
