@@ -69,7 +69,7 @@ private final BroadcastReceiver geofenceAreaEntered = new BroadcastReceiver() {
     @Override
     public void onReceive(Context context, Intent intent) {
         GeofenceAreas geofenceAreas = intent.getParcelableExtra(BroadcastParameter.EXTRA_GEOFENCE_AREAS);
-        Message message = Message.createFrom(BroadcastParameter.EXTRA_MESSAGE);
+        Message message = Message.createFrom(intent.getBundleExtra(BroadcastParameter.EXTRA_MESSAGE));
         // do something...
     }
 };
