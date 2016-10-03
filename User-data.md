@@ -1,4 +1,4 @@
-You can provide additional user's data to the server, so that you will be able to send personalised targeted messages to exact user and have other nice features.
+You can provide additional user's data to the server, so that you will be able to send personalised targeted messages to exact user and have other nice features. Library supports a set of predefined attributes as well as custom ones.
 
 ### Predefined user data
 It is possible to set following user details as part of predefined user data:
