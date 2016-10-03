@@ -72,7 +72,7 @@ public class MyMessageStore implements MessageStore {
 ### Initializing Library with Message Store
 Supply your Message Store implementation to the library during initialization.
 ```java
-MobileMessaging mobileMessaging = new MobileMessaging.Builder(context)
+MobileMessaging mobileMessaging = new MobileMessaging.Builder(application)
                 .withMessageStore(MyMessageStore.class)
                 .build();
 ```
