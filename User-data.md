@@ -27,11 +27,27 @@ MobileMessaging.getInstance(context).syncUserData(userData);
 ### Fetching user data from the server
 User data can be fetched from the server. In this case library will contact the server and report what is currently saved for this user on the server.
 
-```
+```java
 MobileMessaging.getInstance(context).fetchUserData();
 ``` 
 
 The result of fetch operation will be returned via [Event.USER_DATA_REPORTED](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Events#user_data_reported) event.
+
+You can also receive the result of fetch operation by supplying a ResultListener.
+
+```java
+MobileMessaging.getInstance(getActivity()).fetchUserData(new MobileMessaging.ResultListener<UserData>() {
+    @Override
+    public void onResult(UserData userData) {
+        ...
+    }
+
+    @Override
+    public void onError(Throwable throwable) {
+        ...
+    }
+})
+```
 
 ### External user ID
 You can use an external user ID to uniquely target your user. External user ID is meant to be an ID of a user in an external (non-Infobip) service. It can be any string and can be shared across different instances of your app, so that a user with multiple devices can still be targeted as a single user of your app.
