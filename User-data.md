@@ -78,7 +78,7 @@ MobileMessaging.getInstance(context).syncUserData(userData);
 You can utilise this data to add support for tags:
 ```java
 Map<String, Object> customDataMap = new HashMap<>();
-String tagsValue = "Tags";
+String tagsValue = "tags";
 customDataMap.put("funny", tagsValue);
 customDataMap.put("cool", tagsValue);
 customDataMap.put("interesting", tagsValue);
@@ -91,7 +91,7 @@ MobileMessaging.getInstance(this).syncUserData(userData);
 ...and subscriptions:
 ```java
 Map<String, Object> customDataMap = new HashMap<>();
-String subscriptionsValue = "Subscriptions";
+String subscriptionsValue = "subscriptions";
 customDataMap.put("technology", subscriptionsValue);
 customDataMap.put("humour", subscriptionsValue);
 customDataMap.put("gaming", subscriptionsValue);
