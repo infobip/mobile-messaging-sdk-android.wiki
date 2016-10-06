@@ -101,5 +101,6 @@ userData.setCustomUserData(customDataMap);
 
 MobileMessaging.getInstance(this).syncUserData(userData);
 ```
-With this data, you can segment users and target them by their subscriptions:
+
+With this data, you can segment users by using [smart lists](https://portal.infobip.com/subscribers/lists/smart/create) and target them by their subscriptions:
 <center><img src="https://github.com/infobip/mobile-messaging-sdk-android/wiki/images/TargetSubscriptions.png" alt="Create new project"/></center>
