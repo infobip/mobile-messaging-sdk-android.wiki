@@ -1,17 +1,19 @@
 You can provide additional user's data to the server, so that you will be able to send personalised targeted messages to exact user and have other nice features. Library supports a set of predefined attributes as well as custom ones.
 
-### Predefined user data
+## Predefined user data
 It is possible to set following user details as part of predefined user data:
 * First name (String)
 * Last name (String)
 * Gender (String, either `"M"` or `"F"`)
-* Birth date (String in YYYY-MM-DD format, i.e. `"1985-12-31"`)
+* Birth date (String in `"YYYY-MM-DD"` format, i.e. `"1985-12-31"`)
 * MSISDN (String, https://en.wikipedia.org/wiki/E.164, i.e. `"79876543210"`)
 * Email (String, format described in https://tools.ietf.org/html/rfc2822, i.e. `"user@mail.com"`)
  
 > ## Notice
 > The User Data API is strict about data types and formatting. It is not allowed to change the type of an existing custom user data attribute. It is also not allowed to provide invalid value format for some predefined attributes (i.e. email, birthdate and MSISDN). Mobile Messaging SDK will report an appropriate error in case of data format violations and will not retry to save invalid user data on a server. However, it is the responsibility of the library to send your user's data to the server and you don't have to worry about retrying in case of network connectivity issues (i.e. connection problems, server errors etc.).
 
+### Updating predefined user data
+In order to set values to multiple user's attributes you set the values and call the `syncUserData(UserData)` method:
 ```java
 UserData userData = new UserData();
 userData.setFirstName("John");
@@ -24,7 +26,7 @@ userData.setEmail("john.smith@email.com");
 MobileMessaging.getInstance(context).syncUserData(userData);
 ```
 
-### Fetching user data from the server
+## Fetching user data from the server
 User data can be fetched from the server. In this case library will contact the server and report what is currently saved for this user on the server.
 
 ```java
@@ -49,7 +51,7 @@ MobileMessaging.getInstance(getActivity()).fetchUserData(new MobileMessaging.Res
 })
 ```
 
-### External user ID
+## External user ID
 You can use an external user ID to uniquely target your user. External user ID is meant to be an ID of a user in an external (non-Infobip) service. It can be any string and can be shared across different instances of your app, so that a user with multiple devices can still be targeted as a single user of your app.
 
 ```
@@ -58,7 +60,7 @@ userData.setExternalUserId("MyUserIdentifier");
 MobileMessaging.getInstance(context).syncUserData(userData);
 ``` 
 
-### Custom user data
+## Custom user data
 It is possible to set custom parameters as part of user data.
 
 ```java
