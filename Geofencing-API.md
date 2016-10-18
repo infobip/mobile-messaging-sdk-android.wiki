@@ -21,7 +21,7 @@ To mark a location of interest, you specify its latitude and longitude. To adjus
     </receiver>
             
     <!-- Alarm receiver that starts delayed geofencing campaigns -->
-    <receiver android:name="org.infobip.mobile.messaging.GeofencingAlarmReceiver"/>
+    <receiver android:name="org.infobip.mobile.messaging.geo.GeofencingAlarmReceiver"/>
 
   </application>
 ```
@@ -68,8 +68,8 @@ When geofence area is entered, `Event.GEOFENCE_AREA_ENTERED` event is triggered.
 private final BroadcastReceiver geofenceAreaEntered = new BroadcastReceiver() {
     @Override
     public void onReceive(Context context, Intent intent) {
-        GeofenceAreas geofenceAreas = intent.getParcelableExtra(BroadcastParameter.EXTRA_GEOFENCE_AREAS);
-        Message message = Message.createFrom(intent.getBundleExtra(BroadcastParameter.EXTRA_MESSAGE));
+        Geo geo = Geo.createFrom(intent.getExtras());
+        Message message = Message.createFrom(intent.getExtras());
         // do something...
     }
 };
