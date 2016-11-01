@@ -107,7 +107,7 @@ Action name to subscribe to: `org.infobip.mobile.messaging.MESSAGE_RECEIVED`. Re
 ```java
 @Override
 public void onReceive(Context context, Intent intent) {
-    Message message = new Message(intent.getExtras());
+    Message message = Message.createFrom(intent.getExtras());
     JSONObject customPayload = message.getCustomPayload();
 }
 ```
