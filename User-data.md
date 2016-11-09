@@ -65,24 +65,33 @@ MobileMessaging.getInstance(context).syncUserData(userData);
 ``` 
 
 ## Custom user data
-It is possible to set custom parameters as part of user data.
+It is possible to set custom parameters as part of user data. The custom parameters may be of following types:
+* [String](https://developer.android.com/reference/java/lang/String.html)
+* [Number](https://developer.android.com/reference/java/lang/Number.html)
+* [Date](https://developer.android.com/reference/java/util/Date.html)
 
+In order to represent the custom attribute value, use `CustomUserDataValue` class, which wraps the aforementioned types. For example:
 ```java
-Map<String, Object> customData = new HashMap<>();
-customData.put("myCustomKey1", "myCustomValue1");
-customData.put("myCustomKey2", "myCustomValue2");
-
 UserData userData = new UserData();
-userData.setCustomUserData(customData);
+userData.setCustomUserDataElement("favouriteMeal", new CustomUserDataValue("pizza"));
+userData.setCustomUserDataElement("bootSize", new CustomUserDataValue(9));
+userData.setCustomUserDataElement("installationDate", new CustomUserDataValue(new Date()));
 
 MobileMessaging.getInstance(context).syncUserData(userData);
+```  
+
+For getting single custom user data parameter use either:
+```java
+String favoriteMeal = userData.getCustomUserDataValue("favoriteMeal").stringValue();
+Integer bootSize = userData.getCustomUserDataValue("bootSize").numberValue().intValue();
+Date installationDate = userData.getCustomUserDataValue("installationDate").dateValue();
 ```  
 
 ### Using custom user data for tagging and subscriptions 
 You can utilise this data to add support for tags:
 ```java
-Map<String, Object> customDataMap = new HashMap<>();
-String tagsValue = "tags";
+Map<String, CustomUserDataValue> customDataMap = new HashMap<>();
+CustomUserDataValue tagsValue = new CustomUserDataValue("tags");
 customDataMap.put("funny", tagsValue);
 customDataMap.put("cool", tagsValue);
 customDataMap.put("interesting", tagsValue);
@@ -94,8 +103,8 @@ MobileMessaging.getInstance(this).syncUserData(userData);
 ```
 ...and subscriptions:
 ```java
-Map<String, Object> customDataMap = new HashMap<>();
-String subscriptionsValue = "subscriptions";
+Map<String, CustomUserDataValue> customDataMap = new HashMap<>();
+CustomUserDataValue subscriptionsValue = new CustomUserDataValue("subscriptions");
 customDataMap.put("technology", subscriptionsValue);
 customDataMap.put("humour", subscriptionsValue);
 customDataMap.put("gaming", subscriptionsValue);
