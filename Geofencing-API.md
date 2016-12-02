@@ -2,31 +2,6 @@
 
 To mark a location of interest, you specify its latitude and longitude. To adjust the proximity for the location, you add a radius. The latitude, longitude, and radius define a geofence, creating a circular area, or fence, around the location of interest.
 
-## Add permissions and components to AndroidManifest.xml
-```xml  
-  <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-  <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
-
-  <application>
-    <!-- Your existing entries -->
-
-    <!-- Service that triggers an event when geofence area is entered -->
-    <service android:name="org.infobip.mobile.messaging.geo.GeofenceTransitionsIntentService" />
-            
-    <!-- Receiver that handles BOOT_COMPLETED broadcast to revise delayed geofencing campaigns -->
-    <receiver android:name="org.infobip.mobile.messaging.BootReceiver">
-        <intent-filter>
-            <action android:name="android.intent.action.BOOT_COMPLETED"/>
-        </intent-filter>
-    </receiver>
-            
-    <!-- Alarm receiver that starts delayed geofencing campaigns -->
-    <receiver android:name="org.infobip.mobile.messaging.geo.GeofencingAlarmReceiver"/>
-
-  </application>
-```
-**NOTE:** RECEIVE_BOOT_COMPLETED permission is required in order to properly handle delayed monitoring of geofencing campaigns on a device.
-
 ## Add code
 Mobile Messaging SDK has geofencing service disabled by default. In order to enable it, add following code when building an instance of MobileMessaging with MobileMessaging.Builder:
 ```java
