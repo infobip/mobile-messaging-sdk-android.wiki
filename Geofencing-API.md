@@ -10,7 +10,7 @@ Add (ACCESS_FINE_LOCATION)(https://developer.android.com/reference/android/Manif
     <!-- Existing manifest entries -->
 
     <!-- Mobile Messaging permissions -->
-    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
 
 </manifest>
 ```
