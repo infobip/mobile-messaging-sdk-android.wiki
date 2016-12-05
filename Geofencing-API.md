@@ -36,7 +36,7 @@ new MobileMessaging.Builder(application)
         ...
     }
 ```
-### Notice
+> ### Notice
 > All required manifest components are merged to application manifest automatically by manifest merger. Please include [geo-related components](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Android-Manifest-components#geo) to manifest manually if manifest merger was disabled.
 
 ##Handle area entered event
