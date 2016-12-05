@@ -2,6 +2,19 @@
 
 To mark a location of interest, you specify its latitude and longitude. To adjust the proximity for the location, you add a radius. The latitude, longitude, and radius define a geofence, creating a circular area, or fence, around the location of interest.
 
+## Add permissions
+Add (ACCESS_FINE_LOCATION)(https://developer.android.com/reference/android/Manifest.permission.html#ACCESS_FINE_LOCATION) permission to your application's Android Manifest in order to use geofencing:
+```xml
+<manifest>
+
+    <!-- Existing manifest entries -->
+
+    <!-- Mobile Messaging permissions -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+</manifest>
+```
+
 ## Add code
 Mobile Messaging SDK has geofencing service disabled by default. In order to enable it, add following code when building an instance of MobileMessaging with MobileMessaging.Builder:
 ```java
