@@ -36,8 +36,8 @@ new MobileMessaging.Builder(application)
         ...
     }
 ```
-> ### Notice
-	> All required manifest components are merged to application manifest automatically by manifest merger. Please include [geo-related components](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Android-Manifest-components#geo) to manifest manually if manifest merger was disabled.
+### Notice
+> All required manifest components are merged to application manifest automatically by manifest merger. Please include [geo-related components](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Android-Manifest-components#geo) to manifest manually if manifest merger was disabled.
 
 ##Handle area entered event
 When geofence area is entered, `Event.GEOFENCE_AREA_ENTERED` event is triggered. You can handle geofence area details using [GeofenceAreas](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-sdk/src/main/java/org/infobip/mobile/messaging/GeofenceAreas.java) object and campaign details using [Message](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-sdk/src/main/java/org/infobip/mobile/messaging/Message.java) object:
