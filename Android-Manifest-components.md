@@ -1,0 +1,84 @@
+All required components are included into library manifest and manifest merger shall put all the components to the hosting application automatically. Manifest merger is enabled by default for android projects, but it can be disabled manually. Below is the list of manifest components needed for Mobile Messaging library. These components shall be put into application manifest if manifest merger was disabled.
+
+# Push notifications
+```xml
+<manifest>
+
+    <!-- Existing manifest entries -->
+ 
+    <!-- Mobile Messaging permissions -->
+    
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <uses-permission android:name="${applicationId}.permission.C2D_MESSAGE" />
+    <permission android:name="${applicationId}.permission.C2D_MESSAGE" android:protectionLevel="signature" />
+ 
+    <!-- Needed for push notifications that contain VIBRATE flag. Optional, but recommended. -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+    
+    <!-- /Mobile Messaging permissions -->
+    
+  
+    <application>
+    
+        <!-- Existing application entries -->
+ 
+        <!-- Mobile Messaging components -->
+        
+        <receiver
+                android:name="org.infobip.mobile.messaging.gcm.MobileMessagingGcmReceiver"
+                android:exported="true"
+                android:permission="com.google.android.c2dm.permission.SEND" >
+            <intent-filter>
+                <action android:name="com.google.android.c2dm.intent.RECEIVE" />
+            </intent-filter>
+        </receiver>
+        
+        <service
+                android:name="org.infobip.mobile.messaging.gcm.MobileMessagingGcmIntentService"
+                android:exported="true">
+        </service>
+        
+        <service
+                android:name="org.infobip.mobile.messaging.gcm.MobileMessagingInstanceIDListenerService"
+                android:exported="false">
+                <intent-filter>
+                    <action android:name="com.google.android.gms.iid.InstanceID"/>
+                    <action android:name="com.google.android.c2dm.intent.REGISTRATION"/>
+                </intent-filter>
+        </service>
+        
+        <!-- /Mobile Messaging components -->
+        
+        
+    </application>
+</manifest>
+```
+
+# Geo
+```xml  
+<manifest>
+	<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+	<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+
+	<application>
+	<!-- Your existing entries -->
+
+		<!-- Service that triggers an event when geofence area is entered -->
+		<service android:name="org.infobip.mobile.messaging.geo.GeofenceTransitionsIntentService" />
+		        
+		<!-- Receiver that handles BOOT_COMPLETED broadcast to revise delayed geofencing campaigns -->
+		<receiver android:name="org.infobip.mobile.messaging.BootReceiver">
+		    <intent-filter>
+		        <action android:name="android.intent.action.BOOT_COMPLETED"/>
+		    </intent-filter>
+		</receiver>
+		        
+		<!-- Alarm receiver that starts delayed geofencing campaigns -->
+		<receiver android:name="org.infobip.mobile.messaging.geo.GeofencingAlarmReceiver"/>
+
+	</application>
+</manifest>
+```
+**NOTE:** RECEIVE_BOOT_COMPLETED permission is required in order to properly handle delayed monitoring of geofencing campaigns on a device.
