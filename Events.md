@@ -107,7 +107,7 @@ Action name to subscribe to: `org.infobip.mobile.messaging.MESSAGE_RECEIVED`. Re
 ```java
 @Override
 public void onReceive(Context context, Intent intent) {
-    Message message = new Message(intent.getExtras());
+    Message message = Message.createFrom(intent.getExtras());
     JSONObject customPayload = message.getCustomPayload();
 }
 ```
@@ -179,7 +179,7 @@ Action name to subscribe to: `org.infobip.mobile.messaging.USER_DATA_REPORTED`. 
 ```java
 @Override
 public void onReceive(Context context, Intent intent) {
-    UserData userData = new UserData(intent.getStringExtra(BroadcastParameter.EXTRA_USER_DATA));
+    UserData userData = UserData.createFrom(intent.getExtras());
 }
 ```
 
@@ -190,7 +190,7 @@ Action name to subscribe to: `org.infobip.mobile.messaging.GEOFENCE_AREA_ENTERED
 ```java
 @Override
 public void onReceive(Context context, Intent intent) {
-    GeofenceAreas geofenceAreas = intent.getParcelableExtra(BroadcastParameter.EXTRA_GEOFENCE_AREAS);
-    Message message = Message.createFrom(intent.getBundleExtra(BroadcastParameter.EXTRA_MESSAGE));
+    Geo geo = Geo.createFrom(intent.getExtras());
+    Message message = Message.createFrom(intent.getExtras());
 }
 ```

@@ -2,7 +2,11 @@ Any message sent to the end user has a seen status. Message can be either seen o
 To mark a particular message as seen, call `setMessagesSeen()` method of `MobileMessaging` with an array containing IDs of messages that you want to mark as seen:
 
 ```java
-MobileMessaging.getInstance(this).setMessagesSeen("messageId1", "messageId2");
+Message message1;
+Message message2;
+...
+
+MobileMessaging.getInstance(context).setMessagesSeen(message1.getMessageId(), message2.getMessageId());
 ```
 
 Mobile Messaging SDK will automatically deliver the status change to the server.

@@ -74,8 +74,8 @@ new NotificationSettings.Builder(this)
 ## Set Notification Settings
 Constructed Notification Settings can be applied via [MobileMessaging.Builder](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-sdk/src/main/java/org/infobip/mobile/messaging/MobileMessaging.java).
 ```java
-MobileMessaging mobileMessaging = new MobileMessaging.Builder(context)
-                .withDisplayNotification(new NotificationSettings.Builder(context)
+MobileMessaging mobileMessaging = new MobileMessaging.Builder(application)
+                .withDisplayNotification(new NotificationSettings.Builder(application)
                     .withoutNotificationAutoCancel()
                     .withoutForegroundNotification()
                     .build())
@@ -83,7 +83,7 @@ MobileMessaging mobileMessaging = new MobileMessaging.Builder(context)
 ```
 Mobile Messaging library can also be configured to work without notifications.
 ```java
-MobileMessaging mobileMessaging = new MobileMessaging.Builder(context)
+MobileMessaging mobileMessaging = new MobileMessaging.Builder(application)
                 .withoutDisplayNotification()
                 .build();
 ```
