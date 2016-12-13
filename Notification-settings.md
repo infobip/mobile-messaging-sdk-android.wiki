@@ -25,6 +25,14 @@ new NotificationSettings.Builder(this)
 .build();
 ```
 
+### Stacked notifications
+It is possible to stack your notifications through NotificationSettings.Builder. By default, when new notification arrives, it overwrites the old one. 
+```java
+new NotificationSettings.Builder(this)
+.withStackedNotifications
+.build();
+```
+
 ### Intent Flags
 It is possible to configure notification intent flags. Provided flags are delegated to [Intent.addFlags()](https://developer.android.com/reference/android/content/Intent.html#addFlags(int)). Default flags are [Intent.FLAG_ACTIVITY_CLEAR_TOP](https://developer.android.com/reference/android/content/Intent.html#FLAG_ACTIVITY_CLEAR_TOP) | [Intent.FLAG_ACTIVITY_SINGLE_TOP](https://developer.android.com/reference/android/content/Intent.html#FLAG_ACTIVITY_SINGLE_TOP).
 ```java
