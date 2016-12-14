@@ -25,11 +25,11 @@ new NotificationSettings.Builder(this)
 .build();
 ```
 
-### Stacked notifications
-It is possible to stack your notifications through NotificationSettings.Builder. By default, when new notification arrives, it overwrites the old one. 
+### Multiple notifications
+It is possible to show multiple notifications in status bar through `NotificationSettings.Builder`. By default, when new notification arrives, it shows single notification which is overwritten by the new one.
 ```java
 new NotificationSettings.Builder(this)
-.withStackedNotifications
+.withMultipleNotifications
 .build();
 ```
 
