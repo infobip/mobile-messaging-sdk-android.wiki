@@ -76,6 +76,7 @@ UserData userData = new UserData();
 userData.setCustomUserDataElement("favouriteMeal", new CustomUserDataValue("pizza"));
 userData.setCustomUserDataElement("bootSize", new CustomUserDataValue(9));
 userData.setCustomUserDataElement("installationDate", new CustomUserDataValue(new Date()));
+userData.removeCustomUserDataElement("height");
 
 MobileMessaging.getInstance(context).syncUserData(userData);
 ```  
