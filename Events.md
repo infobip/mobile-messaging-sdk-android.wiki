@@ -133,7 +133,7 @@ Action name to subscribe to: `org.infobip.mobile.messaging.API_COMMUNICATION_ERR
 ```java
 @Override
 public void onReceive(Context context, Intent intent) {
-    Throwable exception = (Throwable) intent.getSerializableExtra(BroadcastParameter.EXTRA_EXCEPTION);
+    MobileMessagingError mobileMessagingError = (MobileMessagingError) intent.getSerializableExtra(BroadcastParameter.EXTRA_EXCEPTION);
 }
 ```
 
@@ -146,7 +146,7 @@ Action name to subscribe to: `org.infobip.mobile.messaging.API_PARAMETER_VALIDAT
 public void onReceive(Context context, Intent intent) {
     String parameterName = intent.getStringExtra(BroadcastParameter.EXTRA_PARAMETER_NAME);
     long msisdn = intent.getLongExtra(BroadcastParameter.EXTRA_MSISDN, 0);
-    Throwable exception = (Throwable) intent.getSerializableExtra(BroadcastParameter.EXTRA_EXCEPTION);
+    MobileMessagingError mobileMessagingError = (MobileMessagingError) intent.getSerializableExtra(BroadcastParameter.EXTRA_EXCEPTION);
 }
 ```
 
