@@ -134,6 +134,8 @@ Action name to subscribe to: `org.infobip.mobile.messaging.API_COMMUNICATION_ERR
 @Override
 public void onReceive(Context context, Intent intent) {
     MobileMessagingError mobileMessagingError = (MobileMessagingError) intent.getSerializableExtra(BroadcastParameter.EXTRA_EXCEPTION);
+    String errorCode = mobileMessagingError.getCode();
+    String errorMessage = mobileMessagingError.getMessage();
 }
 ```
 
