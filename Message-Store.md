@@ -2,7 +2,7 @@ It is possible to supply an implementation of Message Store to the Mobile Messag
 
 ### Message Store Example Implementation
 Implement [MessageStore](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-sdk/src/main/java/org/infobip/mobile/messaging/storage/MessageStore.java) interface to have your messages stored there by Mobile Messaging library
-(there is also an example implementation of Message Store based on shared preferences, see [SQLiteMessageStore](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-sdk/src/main/java/org/infobip/mobile/messaging/storage/SQLiteMessageStore.java)).
+(there is also an example implementation of Message Store based on SQLite database, see [SQLiteMessageStore](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-sdk/src/main/java/org/infobip/mobile/messaging/storage/SQLiteMessageStore.java)).
 
 ```java
 public class MyMessageStore implements MessageStore {
