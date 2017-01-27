@@ -10,3 +10,7 @@ MobileMessaging.getInstance(context).setMessagesSeen(message1.getMessageId(), me
 ```
 
 Mobile Messaging SDK will automatically deliver the status change to the server.
+
+###Receiving seen reports status
+
+You can receive seen reports status if you register [BroadcastReceiver](https://developer.android.com/reference/android/content/BroadcastReceiver.html) for seen status as described in [SEEN_REPORTS_SENT](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Events#seen_reports_sent) event.
