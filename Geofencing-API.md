@@ -55,7 +55,7 @@ new MobileMessaging.Builder(application)
 ##Handle area entered event
 When geofence area is entered, `Event.GEOFENCE_AREA_ENTERED` event is triggered. You can handle geofence area details using [Geo](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-sdk/src/main/java/org/infobip/mobile/messaging/geo/Geo.java) object and campaign details using [Message](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-sdk/src/main/java/org/infobip/mobile/messaging/Message.java) object:
 ```java
-private final BroadcastReceiver geofenceAreaEntered = new BroadcastReceiver() {
+private final BroadcastReceiver geofenceAreaEnteredReceiver = new BroadcastReceiver() {
     @Override
     public void onReceive(Context context, Intent intent) {
         Geo geo = Geo.createFrom(intent.getExtras());
@@ -68,6 +68,6 @@ private final BroadcastReceiver geofenceAreaEntered = new BroadcastReceiver() {
 Don't forget to register your `BroadcastReceiver` to `GEOFENCE_AREA_ENTERED` event:
 ```java
 LocalBroadcastManager localBroadcastManager = LocalBroadcastManager.getInstance(this);
-localBroadcastManager.registerReceiver(validationErrorReceiver,
+localBroadcastManager.registerReceiver(geofenceAreaEnteredReceiver,
         new IntentFilter(Event.GEOFENCE_AREA_ENTERED.getKey()));
 ```
