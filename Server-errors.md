@@ -10,8 +10,8 @@ MobileMessaging.getInstance(this).syncUserData(userData, new MobileMessaging.Res
     }
     @Override
     public void onError(MobileMessagingError e) {
-        Log.e(e.getCode()); // should print "5"
-        Log.e(e.getMessage()); // should print "Invalid MSISDN format [10005]"
+        Log.e(TAG, e.getCode()); // should print "5"
+        Log.e(TAG, e.getMessage()); // should print "Invalid MSISDN format [10005]"
     }
 });
 ```
