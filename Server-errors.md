@@ -18,7 +18,7 @@ MobileMessaging.getInstance(this).syncUserData(userData, new MobileMessaging.Res
 
 The following table represents the info about all possible server errors:
 
-| Error id | Error text | Description |
+| Error code | Error message | Explanations |
 | --- | --- | --- |
 |0|Something went wrong [10000]|This is really unknown, and most likely we are already working to fix things|
 |1|Invalid Application Id [10001]|The application code you provided to the SDK doesn't exists|
