@@ -1,4 +1,4 @@
-The MobileMessaging SDK provides an `NSError` representation for the server error data.
+The MobileMessaging SDK provides an `MobileMessagingError` representation for the server error data.
 The following example demonstrates how an error code and a message attributes may be retrieved from the error object:
 ```java
 UserData userData = new UserData();
