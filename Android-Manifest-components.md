@@ -37,7 +37,7 @@ All required components are included into library manifest and manifest merger s
         
         <service
                 android:name="org.infobip.mobile.messaging.gcm.MobileMessagingGcmIntentService"
-                android:exported="true">
+                android:exported="false">
         </service>
         
         <service
