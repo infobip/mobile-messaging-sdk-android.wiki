@@ -75,8 +75,12 @@ All required components are included into library manifest and manifest merger s
 		    </intent-filter>
 		</receiver>
 		        
-		<!-- Alarm receiver that starts delayed geofencing campaigns -->
-		<receiver android:name="org.infobip.mobile.messaging.geo.GeofencingAlarmReceiver"/>
+		<!-- Alarm receiver that starts delayed geofencing campaigns and handles geofencing API consistency, e.g. reactivates monitoring of geofences when location settings are turned on -->
+		<receiver android:name="org.infobip.mobile.messaging.geo.GeofencingConsistencyReceiver">
+		    <intent-filter>
+		        <action android:name="android.location.PROVIDERS_CHANGED" />
+		    </intent-filter>
+		</receiver>
 
 	</application>
 </manifest>
