@@ -21,7 +21,7 @@ You can receive seen reports status if you register [BroadcastReceiver](https://
 Mobile Messaging library will provide message notifications automatically by default. Library will also mark messages as seen if user taps on such notifications. If you want to disable this behaviour and do not mark messages as seen on notification tap, use "withoutMarkingSeenOnNotificationTap()" method during initialization.
 
 ```java
-new MobileMessaging.Builder(applciation)
+new MobileMessaging.Builder(application)
         .withoutMarkingSeenOnNotificationTap()
         .build();
 ```
