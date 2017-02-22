@@ -15,3 +15,13 @@ Mobile Messaging SDK will automatically deliver the status change to the server.
 ###Receiving seen reports status
 
 You can receive seen reports status if you register [BroadcastReceiver](https://developer.android.com/reference/android/content/BroadcastReceiver.html) for seen status as described in [SEEN_REPORTS_SENT](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Events#seen_reports_sent) event.
+
+###Marking message as seen on notification tap
+
+Mobile Messaging library will provide message notifications automatically by default. Library will also mark messages as seen if user taps on such notifications. If you want to disable this behaviour and do not mark messages as seen on notification tap, use "withoutMarkingSeenOnNotificationTap()" method during initialization.
+
+```java
+new MobileMessaging.Builder(applciation)
+        .withoutMarkingSeenOnNotificationTap()
+        .build();
+```
