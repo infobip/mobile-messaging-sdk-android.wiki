@@ -2,13 +2,6 @@
 
 To mark a location of interest, you specify its latitude and longitude. To adjust the proximity for the location, you add a radius. The latitude, longitude, and radius define a geofence, creating a circular area, or fence, around the location of interest.
 
-> **Choose the optimal radius for your geofence**
-
-> For best results, the minimium radius of the geofence should be set between 100 - 150 meters. When Wi-Fi is available location accuracy is usually between 20 - 50 meters. When indoor location is available, the accuracy range can be as small as 5 meters. Unless you know indoor location is available inside the geofence, assume that Wi-Fi location accuracy is about 50 meters.
-> When Wi-Fi location is not available (for example, when you are driving in rural areas) the location accuracy degrades. The accuracy range can be as large as several hundred meters to several kilometers. In cases like this, you should create geofences using a larger radius.
-
-> from: https://developer.android.com/training/location/geofencing.html#BestPractices
-
 
 ## Add permissions
 Add [ACCESS_FINE_LOCATION](https://developer.android.com/reference/android/Manifest.permission.html#ACCESS_FINE_LOCATION) permission to your application's Android Manifest in order to use geofencing:
@@ -60,7 +53,7 @@ new MobileMessaging.Builder(application)
 > ### Notice
 > All required manifest components are merged to application manifest automatically by manifest merger. Please include [geo-related components](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Android-Manifest-components#geo) to manifest manually if manifest merger was disabled.
 
-##Handle area entered event
+## Handle area entered event
 When geofence area is entered, `Event.GEOFENCE_AREA_ENTERED` event is triggered. You can handle geofence area details using [Geo](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-sdk/src/main/java/org/infobip/mobile/messaging/geo/Geo.java) object and campaign details using [Message](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-sdk/src/main/java/org/infobip/mobile/messaging/Message.java) object:
 ```java
 private final BroadcastReceiver geofenceAreaEnteredReceiver = new BroadcastReceiver() {
@@ -79,3 +72,11 @@ LocalBroadcastManager localBroadcastManager = LocalBroadcastManager.getInstance(
 localBroadcastManager.registerReceiver(geofenceAreaEnteredReceiver,
         new IntentFilter(Event.GEOFENCE_AREA_ENTERED.getKey()));
 ```
+
+
+## Choose the optimal radius for your geofence
+
+> For best results, the minimium radius of the geofence should be set between 100 - 150 meters. When Wi-Fi is available location accuracy is usually between 20 - 50 meters. When indoor location is available, the accuracy range can be as small as 5 meters. Unless you know indoor location is available inside the geofence, assume that Wi-Fi location accuracy is about 50 meters.
+> When Wi-Fi location is not available (for example, when you are driving in rural areas) the location accuracy degrades. The accuracy range can be as large as several hundred meters to several kilometers. In cases like this, you should create geofences using a larger radius.
+
+Taken from: https://developer.android.com/training/location/geofencing.html#BestPractices
