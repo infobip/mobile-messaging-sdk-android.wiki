@@ -54,7 +54,7 @@ Library informs you about following events using [Event](https://github.com/info
 
 | Event name | Description |
 | --- | --- |
-| [`REGISTRATION_ACQUIRED`](#registration_acquired) | It is triggered when GCM registration token is received. Contains the GCM registration token. 
+| [`REGISTRATION_ACQUIRED`](#registration_acquired) | It is triggered when GCM registration token is received (invoked each time library checks for token changes). Contains the GCM registration token. 
 |
 | [`REGISTRATION_CREATED`](#registration_created) | It is triggered when GCM registration token successfully stored on the registration server. Contains the GCM registration token and Infobip device application instance ID (which identifies every application instance). 
 |
