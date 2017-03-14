@@ -80,6 +80,10 @@ All required components are included into library manifest and manifest merger s
 		    <intent-filter>
 		        <action android:name="android.location.PROVIDERS_CHANGED" />
 		    </intent-filter>
+		    <intent-filter>
+		        <action android:name="android.intent.action.PACKAGE_DATA_CLEARED" />
+		        <data android:scheme="package" />
+		    </intent-filter>
 		</receiver>
 
 	</application>
