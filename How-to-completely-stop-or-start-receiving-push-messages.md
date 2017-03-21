@@ -1,7 +1,7 @@
 > ### Important
 > Push registration is **enabled** by default, that means that you don't need to use method for enabling it. **Disabled** push registration is the one that will *completely stop* receiving push notifications. 
 > Disabling push registration is needed to be used only if you want to opt out of receiving notifications. 
-> If you just don't want notifications to be displayed in notification centre, send silent campaign, or [use method .withoutDisplayNotification()](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Notification-settings#set-notification-settings).
+> If you just don't want notifications to be displayed in the notification center, send silent campaign, or [use method .withoutDisplayNotification()](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Notification-settings#set-notification-settings).
 
 
 ### Disabling the push registration
