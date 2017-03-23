@@ -49,7 +49,7 @@ MobileMessaging.getInstance(getActivity()).fetchUserData(new MobileMessaging.Res
     }
 
     @Override
-    public void onError(Throwable throwable) {
+    public void onError(MobileMessagingError e) {
         ...
     }
 })
