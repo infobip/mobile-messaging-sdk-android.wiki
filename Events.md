@@ -73,6 +73,8 @@ Library informs you about following events using [Event](https://github.com/info
 | [`USER_DATA_REPORTED`](#user_data_reported) | It is triggered when user data is successfully reported.
 |
 | [`GEOFENCE_AREA_ENTERED`](#geofence_area_entered) | It is triggered when monitored geo area is entered. 
+|
+| [`NOTIFICATION_TAPPED`](#notification_tapped) | It is triggered when notification is tapped. 
 
 
 ## Examples
@@ -193,6 +195,17 @@ Action name to subscribe to: `org.infobip.mobile.messaging.GEOFENCE_AREA_ENTERED
 @Override
 public void onReceive(Context context, Intent intent) {
     Geo geo = Geo.createFrom(intent.getExtras());
+    Message message = Message.createFrom(intent.getExtras());
+}
+```
+
+### NOTIFICATION_TAPPED
+
+Action name to subscribe to: `org.infobip.mobile.messaging.NOTIFICATION_TAPPED`. Receiving event bundle in BroadcastReceiver:
+
+```java
+@Override
+public void onReceive(Context context, Intent intent) {
     Message message = Message.createFrom(intent.getExtras());
 }
 ```
