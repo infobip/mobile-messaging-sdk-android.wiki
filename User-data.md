@@ -127,4 +127,4 @@ new MobileMessaging.Builder(application)
          .withoutStoringUserData()
          .build();
 ```
-**Note:** when storing user data is disabled, **automatic retries will not be applied**. It should be handled manually using [`MobileMessaging.getInstance(context).syncUserData(userData, listener)`](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-sdk/src/main/java/org/infobip/mobile/messaging/MobileMessaging.java#L136) method, where you check error in callback and retry accordingly.
+**Note:** when storing user data is disabled, **automatic retries will not be applied**. It should be handled manually using [`MobileMessaging.getInstance(context).syncUserData(userData, listener)`](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-sdk/src/main/java/org/infobip/mobile/messaging/MobileMessaging.java#L136) method, where you can check error in callback and retry accordingly.
