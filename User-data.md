@@ -127,4 +127,4 @@ new MobileMessaging.Builder(application)
          .withoutStoringUserData()
          .build();
 ```
-**Note:** when storing user data is disabled, automatic retries will not be applied. It should be handled manually using `MobileMessaging.getInstance(context).syncUserData(UserData)` method.
+**Note:** when storing user data is disabled, **automatic retries will not be applied**. It should be handled manually using `MobileMessaging.getInstance(context).syncUserData(UserData)` method.
