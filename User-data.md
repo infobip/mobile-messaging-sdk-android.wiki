@@ -120,7 +120,7 @@ With this data, you can segment users by using Smart Lists and target them by th
 <center><img src="https://github.com/infobip/mobile-messaging-sdk-android/wiki/images/TargetSubscriptions.png" alt="Create a Smart List"/></center>
 
 ## User data storage
-By default, user data is stored on a device, so it can be available even device is offline. Also, we store unreported user data, so we can automatically retry sending it to our server.
+By default, user data is stored on a device, so it can be available even when the device is offline. Also, we store unreported user data, so we can automatically retry sending it to our server.
 In order to change default behaviour and disable storing user data on device use `withoutStoringUserData()`:
 ```java
 new MobileMessaging.Builder(application)
