@@ -54,27 +54,17 @@ Library informs you about following events using [Event](https://github.com/info
 
 | Event name | Description |
 | --- | --- |
-| [`REGISTRATION_ACQUIRED`](#registration_acquired) | It is triggered when GCM registration token is received (invoked each time library checks for token changes). Contains the GCM registration token. 
-|
-| [`REGISTRATION_CREATED`](#registration_created) | It is triggered when GCM registration token successfully stored on the registration server. Contains the GCM registration token and Infobip device application instance ID (which identifies every application instance). 
-|
-| [`MESSAGE_RECEIVED`](#message_received) | It is triggered when message is received. Contains the received message information. 
-|
-| [`MESSAGES_SENT`](#messages_sent) | It is triggered when messages are sent to MO service. Contains information and about each sent message. 
-|
-| [`API_COMMUNICATION_ERROR`](#api_communication_error) | It is triggered on every error returned by API. Contains the exception information.
-|
-| [`API_PARAMETER_VALIDATION_ERROR`](#api_parameter_validation_error) | It is triggered if error happens during validation of parameters. Contains information about which parameter was not verified and information about exception. 
-|
-| [`DELIVERY_REPORTS_SENT`](#delivery_reports_sent) | It is triggered when message delivery is reported. Contains the list of all reported message IDs. 
-|
-| [`SEEN_REPORTS_SENT`](#seen_reports_sent) | It is triggered when message seen is reported. Contains the list of all reported message IDs. 
-|
-| [`USER_DATA_REPORTED`](#user_data_reported) | It is triggered when user data is successfully reported.
-|
-| [`GEOFENCE_AREA_ENTERED`](#geofence_area_entered) | It is triggered when monitored geo area is entered. 
-|
-| [`NOTIFICATION_TAPPED`](#notification_tapped) | It is triggered when notification is tapped. 
+| [`REGISTRATION_ACQUIRED`](#registration_acquired) | It is triggered when GCM registration token is received (invoked each time library checks for token changes). Contains the GCM registration token. | 
+| [`REGISTRATION_CREATED`](#registration_created) | It is triggered when GCM registration token successfully stored on the registration server. Contains the GCM registration token and Infobip device application instance ID (which identifies every application instance). |
+| [`MESSAGE_RECEIVED`](#message_received) | It is triggered when message is received. Contains the received message information. |
+| [`MESSAGES_SENT`](#messages_sent) | It is triggered when messages are sent to MO service. Contains information and about each sent message. |
+| [`API_COMMUNICATION_ERROR`](#api_communication_error) | It is triggered on every error returned by API. Contains the exception information. |
+| [`API_PARAMETER_VALIDATION_ERROR`](#api_parameter_validation_error) | It is triggered if error happens during validation of parameters. Contains information about which parameter was not verified and information about exception. |
+| [`DELIVERY_REPORTS_SENT`](#delivery_reports_sent) | It is triggered when message delivery is reported. Contains the list of all reported message IDs. |
+| [`SEEN_REPORTS_SENT`](#seen_reports_sent) | It is triggered when message seen is reported. Contains the list of all reported message IDs. |
+| [`USER_DATA_REPORTED`](#user_data_reported) | It is triggered when user data is successfully reported. |
+| [`GEOFENCE_AREA_ENTERED`](#geofence_area_entered) | It is triggered when monitored geo area is entered. |
+| [`NOTIFICATION_TAPPED`](#notification_tapped) | It is triggered when notification is tapped. |
 
 
 ## Examples
