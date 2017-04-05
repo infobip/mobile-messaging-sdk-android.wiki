@@ -48,6 +48,8 @@ All required components are included into library manifest and manifest merger s
                     <action android:name="com.google.android.c2dm.intent.REGISTRATION"/>
                 </intent-filter>
         </service>
+
+        <receiver android:name="org.infobip.mobile.messaging.notification.NotificationTapReceiver" />
         
         <!-- /Mobile Messaging components -->
         
@@ -64,7 +66,9 @@ All required components are included into library manifest and manifest merger s
 
 	<application>
 	<!-- Your existing entries -->
-
+		
+		<!-- Geo components -->
+		
 		<!-- Service that triggers an event when geofence area is entered -->
 		<service android:name="org.infobip.mobile.messaging.geo.GeofenceTransitionsIntentService" />
 		        
@@ -85,6 +89,8 @@ All required components are included into library manifest and manifest merger s
 		        <data android:scheme="package" />
 		    </intent-filter>
 		</receiver>
+
+		 <!-- /Geo components -->
 
 	</application>
 </manifest>
