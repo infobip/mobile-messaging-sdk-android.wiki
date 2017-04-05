@@ -90,7 +90,7 @@ All required components are included into library manifest and manifest merger s
 		    </intent-filter>
 		</receiver>
 
-		 <!-- /Geo components -->
+		<!-- /Geo components -->
 
 	</application>
 </manifest>
