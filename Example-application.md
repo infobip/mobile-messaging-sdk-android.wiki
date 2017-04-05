@@ -19,6 +19,6 @@ This guide will help you get up and running with the example application provide
             ...
         </resources>
 
-5. Build `infobip-mobile-messaging-android-demo` application from the Mobile Messaging SDK project and run on your device or emulator.
+5. Build **infobip-mobile-messaging-android-demo** application from the Mobile Messaging SDK project and run on your device or emulator.
 
 Now you should be able to launch Push campaigns in the portal and receive Push messages in your application.
