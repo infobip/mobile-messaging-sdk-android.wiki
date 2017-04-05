@@ -42,7 +42,7 @@ new NotificationSettings.Builder(this)
 ```
 
 ### Pending Intent Flags
-It is also possible to set pending intent flags. The flags are delegated to [PendingIntent.getActivity()](https://developer.android.com/reference/android/app/PendingIntent.html#getActivity(android.content.Context, int, android.content.Intent, int)). Default flag is [PendingIntent.FLAG_CANCEL_CURRENT](https://developer.android.com/reference/android/app/PendingIntent.html#FLAG_CANCEL_CURRENT).
+It is also possible to set pending intent flags. The flags are delegated to [PendingIntent.getActivity()](https://developer.android.com/reference/android/app/PendingIntent.html#getActivity(android.content.Context,%20int,%20android.content.Intent,%20int)). Default flag is [PendingIntent.FLAG_CANCEL_CURRENT](https://developer.android.com/reference/android/app/PendingIntent.html#FLAG_CANCEL_CURRENT).
 ```java
 new NotificationSettings.Builder(this)
 .withPendingIntentFlags(0)
