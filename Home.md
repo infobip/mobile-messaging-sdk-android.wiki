@@ -19,6 +19,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 * [Geofencing API](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Geofencing-API)
 * [User data](https://github.com/infobip/mobile-messaging-sdk-android/wiki/User-data)
 * [Android Manifest components](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Android-Manifest-components)
+* [Privacy settings](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Privacy-settings)
 
 ## FAQ
 * [How to display messages when app is running in the foreground?](https://github.com/infobip/mobile-messaging-sdk-android/wiki/FAQ#how-can-i-disable-displaying-notifications-when-application-is-in-foreground)
