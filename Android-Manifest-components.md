@@ -70,23 +70,36 @@ All required components are included into library manifest and manifest merger s
 		<!-- Geo components -->
 		
 		<!-- Service that triggers an event when geofence area is entered -->
-		<service android:name="org.infobip.mobile.messaging.geo.GeofenceTransitionsIntentService" />
+		<service android:name="org.infobip.mobile.messaging.geo.transition.GeofenceTransitionsIntentService"/>
 		        
 		<!-- Receiver that handles BOOT_COMPLETED broadcast to revise delayed geofencing campaigns -->
-		<receiver android:name="org.infobip.mobile.messaging.BootReceiver">
+		<receiver
+		    android:name="org.infobip.mobile.messaging.geo.BootReceiver"
+		    android:enabled="false">
 		    <intent-filter>
 		        <action android:name="android.intent.action.BOOT_COMPLETED"/>
 		    </intent-filter>
 		</receiver>
-		        
+  
 		<!-- Alarm receiver that starts delayed geofencing campaigns and handles geofencing API consistency, e.g. reactivates monitoring of geofences when location settings are turned on -->
-		<receiver android:name="org.infobip.mobile.messaging.geo.GeofencingConsistencyReceiver">
+		<receiver
+		    android:name="org.infobip.mobile.messaging.geo.GeofencingConsistencyReceiver"
+		    android:enabled="false">
 		    <intent-filter>
 		        <action android:name="android.location.PROVIDERS_CHANGED" />
 		    </intent-filter>
 		    <intent-filter>
 		        <action android:name="android.intent.action.PACKAGE_DATA_CLEARED" />
 		        <data android:scheme="package" />
+		    </intent-filter>
+		</receiver>
+
+		<receiver
+		    android:name="org.infobip.mobile.messaging.geo.push.PushMessageReceiver"
+		    android:enabled="false"
+		    android:exported="false">
+		    <intent-filter>
+		        <action android:name="org.infobip.mobile.messaging.GEO_MESSAGE_RECEIVED" />
 		    </intent-filter>
 		</receiver>
 
