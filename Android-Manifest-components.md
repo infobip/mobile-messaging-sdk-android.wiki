@@ -61,51 +61,51 @@ All required components are included into library manifest and manifest merger s
 # Geo
 ```xml  
 <manifest>
-	<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-	<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
 
-	<application>
-	<!-- Your existing entries -->
+    <application>
+        <!-- Your existing entries -->
 		
-		<!-- Geo components -->
+        <!-- Geo components -->
 		
-		<!-- Service that triggers an event when geofence area is entered -->
-		<service android:name="org.infobip.mobile.messaging.geo.transition.GeofenceTransitionsIntentService"/>
+        <!-- Service that triggers an event when geofence area is entered -->
+        <service android:name="org.infobip.mobile.messaging.geo.transition.GeofenceTransitionsIntentService"/>
 		        
-		<!-- Receiver that handles BOOT_COMPLETED broadcast to revise delayed geofencing campaigns -->
-		<receiver
-		    android:name="org.infobip.mobile.messaging.geo.BootReceiver"
-		    android:enabled="false">
-		    <intent-filter>
-		        <action android:name="android.intent.action.BOOT_COMPLETED"/>
-		    </intent-filter>
-		</receiver>
+        <!-- Receiver that handles BOOT_COMPLETED broadcast to revise delayed geofencing campaigns -->
+        <receiver
+	    android:name="org.infobip.mobile.messaging.geo.BootReceiver"
+	    android:enabled="false">
+	    <intent-filter>
+	        <action android:name="android.intent.action.BOOT_COMPLETED"/>
+	    </intent-filter>
+	</receiver>
   
-		<!-- Alarm receiver that starts delayed geofencing campaigns and handles geofencing API consistency, e.g. reactivates monitoring of geofences when location settings are turned on -->
-		<receiver
-		    android:name="org.infobip.mobile.messaging.geo.GeofencingConsistencyReceiver"
-		    android:enabled="false">
-		    <intent-filter>
-		        <action android:name="android.location.PROVIDERS_CHANGED" />
-		    </intent-filter>
-		    <intent-filter>
-		        <action android:name="android.intent.action.PACKAGE_DATA_CLEARED" />
-		        <data android:scheme="package" />
-		    </intent-filter>
-		</receiver>
+	<!-- Alarm receiver that starts delayed geofencing campaigns and handles geofencing API consistency, e.g. reactivates monitoring of geofences when location settings are turned on -->
+	<receiver
+	    android:name="org.infobip.mobile.messaging.geo.GeofencingConsistencyReceiver"
+	    android:enabled="false">
+	    <intent-filter>
+	        <action android:name="android.location.PROVIDERS_CHANGED" />
+	    </intent-filter>
+	    <intent-filter>
+                <action android:name="android.intent.action.PACKAGE_DATA_CLEARED" />
+		<data android:scheme="package" />
+	    </intent-filter>
+	</receiver>
 
-		<receiver
-		    android:name="org.infobip.mobile.messaging.geo.push.PushMessageReceiver"
-		    android:enabled="false"
-		    android:exported="false">
-		    <intent-filter>
-		        <action android:name="org.infobip.mobile.messaging.GEO_MESSAGE_RECEIVED" />
-		    </intent-filter>
-		</receiver>
+	<receiver
+	    android:name="org.infobip.mobile.messaging.geo.push.PushMessageReceiver"
+	    android:enabled="false"
+	    android:exported="false">
+	    <intent-filter>
+	        <action android:name="org.infobip.mobile.messaging.GEO_MESSAGE_RECEIVED" />
+	    </intent-filter>
+	</receiver>
 
-		<!-- /Geo components -->
+	<!-- /Geo components -->
 
-	</application>
+    </application>
 </manifest>
 ```
 **NOTE:** [RECEIVE_BOOT_COMPLETED](https://developer.android.com/reference/android/Manifest.permission.html#RECEIVE_BOOT_COMPLETED) permission is required in order to properly handle delayed monitoring of geofencing campaigns on a device.
