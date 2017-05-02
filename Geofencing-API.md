@@ -21,7 +21,7 @@ In order to install Geofencing service, declare an additional dependency in your
 ```java
 dependencies {
     ...
-    compile ('org.infobip.mobile.messaging.api:infobip-mobile-messaging-android-geo-sdk:1.6.1@aar')
+    compile ('org.infobip.mobile.messaging.api:infobip-mobile-messaging-android-geo-sdk:1.+@aar')
 }
 ```
 
