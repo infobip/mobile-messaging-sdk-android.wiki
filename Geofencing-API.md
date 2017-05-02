@@ -29,37 +29,37 @@ dependencies {
 In order to enable the Geofencing service, use the following option:
 
 ```java
-    MobileGeo.getInstance(this).activateGeofencing();
+MobileGeo.getInstance(this).activateGeofencing();
 ```
 Geofencing service requires location permission. For Android versions bigger than 6.0 Marshmallow, it's important to [request location permission](https://developer.android.com/training/permissions/requesting.html) from user manually, or system may throw `SecurityException` if permission is not accepted already:
 
 ```java
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
+@Override
+protected void onCreate(Bundle savedInstanceState) {
  
-        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-            String permissions[] = {Manifest.permission.ACCESS_FINE_LOCATION};
-            ActivityCompat.requestPermissions(this, permissions, LOCATION_PERMISSION_REQUEST_CODE);
-            return;
-        }
-        MobileGeo.getInstance(this).activateGeofencing();
+    if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+        String permissions[] = {Manifest.permission.ACCESS_FINE_LOCATION};
+        ActivityCompat.requestPermissions(this, permissions, LOCATION_PERMISSION_REQUEST_CODE);
+        return;
+    }
+    MobileGeo.getInstance(this).activateGeofencing();
+}
+
+  ...
+
+@Override
+public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+    super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+    if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+        return;
     }
 
-    ...
-
-    @Override
-    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-            return;
-        }
-
-        if (requestCode != LOCATION_PERMISSION_REQUEST_CODE) {
-            return;
-        }
-
-        MobileGeo.getInstance(this).activateGeofencing();
+    if (requestCode != LOCATION_PERMISSION_REQUEST_CODE) {
+        return;
     }
+
+    MobileGeo.getInstance(this).activateGeofencing();
+}
 
 ```
 
