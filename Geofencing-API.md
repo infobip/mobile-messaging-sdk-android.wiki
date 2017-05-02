@@ -3,12 +3,12 @@
 To mark a location of interest, you specify its latitude and longitude. To adjust the proximity for the location, you add a radius. The latitude, longitude, and radius define a geofence, creating a circular area, or fence, around the location of interest.
 
 
-## Add permissions
+## Add permission
 Add [ACCESS_FINE_LOCATION](https://developer.android.com/reference/android/Manifest.permission.html#ACCESS_FINE_LOCATION) permission to your application's Android Manifest in order to use geofencing:
 ```xml
 <manifest>
 
-    <!-- Existing manifest entries -->
+    ...
 
     <!-- Mobile Messaging permissions -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
@@ -16,40 +16,54 @@ Add [ACCESS_FINE_LOCATION](https://developer.android.com/reference/android/Manif
 </manifest>
 ```
 
-## Add code
-Mobile Messaging SDK has geofencing service disabled by default. In order to enable it, add following code when building an instance of MobileMessaging with MobileMessaging.Builder:
+## Installation
+In order to install Geofencing service, declare an additional dependency in your application's build.gradle file:
 ```java
-new MobileMessaging.Builder(application)
-            .withGeofencing()
-            .build();
+dependencies {
+    ...
+    compile ('org.infobip.mobile.messaging.api:infobip-mobile-messaging-android-geo-sdk:1.6.1@aar')
+}
 ```
-**NOTE:** Adding geofences to `LocationServices.GeofencingApi` (which is used under the hood of MobileMessaging library) requires `ACCESS_FINE_LOCATION` ([dangerous](https://developer.android.com/guide/topics/security/permissions.html#normal-dangerous)) permission. This is especially important for Android OS 6.0 and higher, because if user didn't allow your application to use hers/his location, it will be turned off by default and method will throw a [SecurityException](https://developer.android.com/reference/java/lang/SecurityException.html). Mobile Messaging and Builder methods that require ACCESS_FINE_LOCATION are annotated accordingly:
+
+## Enabling the Geofencing service
+In order to enable the Geofencing service, use the following option:
+
 ```java
-   /**
-     * It will enable tracking of geofence areas.
-     * <pre>
-     * {@code new MobileMessaging.Builder(application)
-     *       .withGeofencing()
-     *       .build();}
-     * </pre>
-     *
-     * @return {@link Builder}
-     */
-    @RequiresPermission(Manifest.permission.ACCESS_FINE_LOCATION)
-    public Builder withGeofencing() {
-        ...
+    MobileGeo.getInstance(this).activateGeofencing();
+```
+Geofencing service requires location permission. For Android versions bigger than 6.0 Marshmallow, it's important to [request location permission](https://developer.android.com/training/permissions/requesting.html) from user manually, or system may throw `SecurityException` if permission is not accepted already:
+
+```java
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+ 
+        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            String permissions[] = {Manifest.permission.ACCESS_FINE_LOCATION};
+            ActivityCompat.requestPermissions(this, permissions, LOCATION_PERMISSION_REQUEST_CODE);
+            return;
+        }
+        MobileGeo.getInstance(this).activateGeofencing();
     }
-```
-```java
-   /**
-     * Starts tracking geofence areas.
-     * @see Geofencing
-     */
-    @RequiresPermission(Manifest.permission.ACCESS_FINE_LOCATION)
-    public void activateGeofencing() {
-        ...
+
+    ...
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            return;
+        }
+
+        if (requestCode != LOCATION_PERMISSION_REQUEST_CODE) {
+            return;
+        }
+
+        MobileGeo.getInstance(this).activateGeofencing();
     }
+
 ```
+
+
 > ### Notice
 > All required manifest components are merged to application manifest automatically by manifest merger. Please include [geo-related components](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Android-Manifest-components#geo) to manifest manually if manifest merger was disabled.
 
@@ -59,8 +73,8 @@ When geofence area is entered, `Event.GEOFENCE_AREA_ENTERED` event is triggered.
 private final BroadcastReceiver geofenceAreaEnteredReceiver = new BroadcastReceiver() {
     @Override
     public void onReceive(Context context, Intent intent) {
-        Geo geo = Geo.createFrom(intent.getExtras());
-        Message message = Message.createFrom(intent.getExtras());
+        GeoMessage geoMessage = GeoMessage.createFrom(intent.getExtras());
+        Geo geo = geoMessage.getGeo();
         // do something...
     }
 };
@@ -70,7 +84,7 @@ Don't forget to register your `BroadcastReceiver` to `GEOFENCE_AREA_ENTERED` eve
 ```java
 LocalBroadcastManager localBroadcastManager = LocalBroadcastManager.getInstance(this);
 localBroadcastManager.registerReceiver(geofenceAreaEnteredReceiver,
-        new IntentFilter(Event.GEOFENCE_AREA_ENTERED.getKey()));
+        new IntentFilter(GeoEvent.GEOFENCE_AREA_ENTERED.getKey()));
 ```
 
 
