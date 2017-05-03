@@ -68,6 +68,8 @@ Library informs you about following events using [Event](https://github.com/info
 
 Following geo events are being reported using [GeoEvent](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-geo-sdk/src/main/java/org/infobip/mobile/messaging/geo/GeoEvent.java) ([geo module](https://github.com/infobip/mobile-messaging-sdk-android/tree/master/infobip-mobile-messaging-android-geo-sdk)) class:
 
+| GeoEvent name | Description |
+| --- | --- |
 | [`GEOFENCE_AREA_ENTERED`](#geofence_area_entered) | It is triggered by geo module when monitored geo area is entered. |
 | [`GEOFENCE_EVENTS_REPORTED`](#geofence_events_reported) | It is triggered by geo module when geofence events are reported to the server. |
 
