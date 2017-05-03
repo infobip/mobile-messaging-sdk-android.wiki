@@ -2,20 +2,6 @@
 
 To mark a location of interest, you specify its latitude and longitude. To adjust the proximity for the location, you add a radius. The latitude, longitude, and radius define a geofence, creating a circular area, or fence, around the location of interest.
 
-
-## Add permission
-Add [ACCESS_FINE_LOCATION](https://developer.android.com/reference/android/Manifest.permission.html#ACCESS_FINE_LOCATION) permission to your application's Android Manifest in order to use geofencing:
-```xml
-<manifest>
-
-    ...
-
-    <!-- Mobile Messaging permissions -->
-    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
-
-</manifest>
-```
-
 ## Installation
 In order to install Geofencing service, declare an additional dependency in your application's build.gradle file:
 ```java
@@ -24,6 +10,9 @@ dependencies {
     compile ('org.infobip.mobile.messaging.api:infobip-mobile-messaging-android-geo-sdk:1.+@aar')
 }
 ```
+
+> ### Notice
+> All required manifest components are merged to application manifest automatically by manifest merger. Please include [geo-related components](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Android-Manifest-components#geo) to manifest manually if manifest merger was disabled.
 
 ## Enabling the Geofencing service
 In order to enable the Geofencing service, use the following option:
@@ -62,10 +51,6 @@ public void onRequestPermissionsResult(int requestCode, @NonNull String[] permis
 }
 
 ```
-
-
-> ### Notice
-> All required manifest components are merged to application manifest automatically by manifest merger. Please include [geo-related components](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Android-Manifest-components#geo) to manifest manually if manifest merger was disabled.
 
 ## Handle area entered event
 When geofence area is entered, `Event.GEOFENCE_AREA_ENTERED` event is triggered. You can handle geofence area details using [Geo](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-sdk/src/main/java/org/infobip/mobile/messaging/geo/Geo.java) object and campaign details using [Message](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-sdk/src/main/java/org/infobip/mobile/messaging/Message.java) object:
