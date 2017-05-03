@@ -50,22 +50,26 @@ public class MyActivity extends AppCompatActivity {
 }}
 ```
 
-Library informs you about following events using [Event](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-sdk/src/main/java/org/infobip/mobile/messaging/Event.java) (core module) and [GeoEvent](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-geo-sdk/src/main/java/org/infobip/mobile/messaging/geo/GeoEvent.java) (geo module) classes:
+## Event list
+Library informs you about following events using [Event](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-sdk/src/main/java/org/infobip/mobile/messaging/Event.java) ([core module](https://github.com/infobip/mobile-messaging-sdk-android/tree/master/infobip-mobile-messaging-android-sdk)) class:
 
 | Event name | Description |
 | --- | --- |
-| [`REGISTRATION_ACQUIRED`](#registration_acquired) | It is triggered when GCM registration token is received (invoked each time library checks for token changes). Contains the GCM registration token. | 
-| [`REGISTRATION_CREATED`](#registration_created) | It is triggered when GCM registration token successfully stored on the registration server. Contains the GCM registration token and Infobip device application instance ID (which identifies every application instance). |
-| [`MESSAGE_RECEIVED`](#message_received) | It is triggered when message is received. Contains the received message information. |
-| [`MESSAGES_SENT`](#messages_sent) | It is triggered when messages are sent to MO service. Contains information and about each sent message. |
-| [`API_COMMUNICATION_ERROR`](#api_communication_error) | It is triggered on every error returned by API. Contains the exception information. |
-| [`API_PARAMETER_VALIDATION_ERROR`](#api_parameter_validation_error) | It is triggered if error happens during validation of parameters. Contains information about which parameter was not verified and information about exception. |
-| [`DELIVERY_REPORTS_SENT`](#delivery_reports_sent) | It is triggered when message delivery is reported. Contains the list of all reported message IDs. |
-| [`SEEN_REPORTS_SENT`](#seen_reports_sent) | It is triggered when message seen is reported. Contains the list of all reported message IDs. |
-| [`USER_DATA_REPORTED`](#user_data_reported) | It is triggered when user data is successfully reported. |
-| [`NOTIFICATION_TAPPED`](#notification_tapped) | It is triggered when notification is tapped. |
-| [`GEOFENCE_AREA_ENTERED`](#geofence_area_entered) | It is triggered when monitored geo area is entered. |
-| [`GEOFENCE_EVENTS_REPORTED`](#geofence_events_reported) | It is triggered when geofence events are reported to the server. |
+| [`REGISTRATION_ACQUIRED`](#registration_acquired) | It is triggered by core module when GCM registration token is received (invoked each time library checks for token changes). Contains the GCM registration token. | 
+| [`REGISTRATION_CREATED`](#registration_created) | It is triggered by core module when GCM registration token successfully stored on the registration server. Contains the GCM registration token and Infobip device application instance ID (which identifies every application instance). |
+| [`MESSAGE_RECEIVED`](#message_received) | It is triggered by core module when message is received. Contains the received message information. |
+| [`MESSAGES_SENT`](#messages_sent) | It is triggered by core module when messages are sent to MO service. Contains information and about each sent message. |
+| [`API_COMMUNICATION_ERROR`](#api_communication_error) | It is triggered by core module on every error returned by API. Contains the exception information. |
+| [`API_PARAMETER_VALIDATION_ERROR`](#api_parameter_validation_error) | It is triggered by code module if error happens during validation of parameters. Contains information about which parameter was not verified and information about exception. |
+| [`DELIVERY_REPORTS_SENT`](#delivery_reports_sent) | It is triggered by core module when message delivery is reported. Contains the list of all reported message IDs. |
+| [`SEEN_REPORTS_SENT`](#seen_reports_sent) | It is triggered by core module when message seen is reported. Contains the list of all reported message IDs. |
+| [`USER_DATA_REPORTED`](#user_data_reported) | It is triggered by core module when user data is successfully reported. |
+| [`NOTIFICATION_TAPPED`](#notification_tapped) | It is triggered by core module when notification is tapped. |
+
+Following geo events are being reported using [GeoEvent](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-geo-sdk/src/main/java/org/infobip/mobile/messaging/geo/GeoEvent.java) ([geo module](https://github.com/infobip/mobile-messaging-sdk-android/tree/master/infobip-mobile-messaging-android-geo-sdk)) class:
+
+| [`GEOFENCE_AREA_ENTERED`](#geofence_area_entered) | It is triggered by geo module when monitored geo area is entered. |
+| [`GEOFENCE_EVENTS_REPORTED`](#geofence_events_reported) | It is triggered by geo module when geofence events are reported to the server. |
 
 
 ## Examples
