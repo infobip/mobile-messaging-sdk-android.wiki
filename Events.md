@@ -50,7 +50,7 @@ public class MyActivity extends AppCompatActivity {
 }}
 ```
 
-Library informs you about following events using [Event](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-sdk/src/main/java/org/infobip/mobile/messaging/Event.java) class:
+Library informs you about following events using [Event](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-sdk/src/main/java/org/infobip/mobile/messaging/Event.java) (core module) and [GeoEvent](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-geo-sdk/src/main/java/org/infobip/mobile/messaging/geo/GeoEvent.java) (geo module) classes:
 
 | Event name | Description |
 | --- | --- |
@@ -63,8 +63,9 @@ Library informs you about following events using [Event](https://github.com/info
 | [`DELIVERY_REPORTS_SENT`](#delivery_reports_sent) | It is triggered when message delivery is reported. Contains the list of all reported message IDs. |
 | [`SEEN_REPORTS_SENT`](#seen_reports_sent) | It is triggered when message seen is reported. Contains the list of all reported message IDs. |
 | [`USER_DATA_REPORTED`](#user_data_reported) | It is triggered when user data is successfully reported. |
-| [`GEOFENCE_AREA_ENTERED`](#geofence_area_entered) | It is triggered when monitored geo area is entered. |
 | [`NOTIFICATION_TAPPED`](#notification_tapped) | It is triggered when notification is tapped. |
+| [`GEOFENCE_AREA_ENTERED`](#geofence_area_entered) | It is triggered when monitored geo area is entered. |
+| [`GEOFENCE_EVENTS_REPORTED`](#geofence_events_reported) | It is triggered when geofence events are reported to the server. |
 
 
 ## Examples
@@ -177,18 +178,6 @@ public void onReceive(Context context, Intent intent) {
 }
 ```
 
-### GEOFENCE_AREA_ENTERED
-
-Action name to subscribe to: `org.infobip.mobile.messaging.GEOFENCE_AREA_ENTERED`. Receiving event bundle in BroadcastReceiver:
-
-```java
-@Override
-public void onReceive(Context context, Intent intent) {
-    Geo geo = Geo.createFrom(intent.getExtras());
-    Message message = Message.createFrom(intent.getExtras());
-}
-```
-
 ### NOTIFICATION_TAPPED
 
 Action name to subscribe to: `org.infobip.mobile.messaging.NOTIFICATION_TAPPED`. Receiving event bundle in BroadcastReceiver:
@@ -197,5 +186,28 @@ Action name to subscribe to: `org.infobip.mobile.messaging.NOTIFICATION_TAPPED`.
 @Override
 public void onReceive(Context context, Intent intent) {
     Message message = Message.createFrom(intent.getExtras());
+}
+```
+
+### GEOFENCE_AREA_ENTERED
+
+Action name to subscribe to: `org.infobip.mobile.messaging.geo.GEOFENCE_AREA_ENTERED`. Receiving event bundle in BroadcastReceiver:
+
+```java
+@Override
+public void onReceive(Context context, Intent intent) {
+    GeoMessage geoMessage = GeoMessage.createFrom(intent.getExtras());
+    Geo geo = geoMessage.getGeo();
+}
+```
+
+### GEOFENCE_EVENTS_REPORTED
+
+Action name to subscribe to: `org.infobip.mobile.messaging.geo.GEOFENCE_EVENTS_REPORTED`. Receiving event bundle in BroadcastReceiver:
+
+```java
+@Override
+public void onReceive(Context context, Intent intent) {
+    List<GeoReport> geoReports = GeoReport.createFrom(intent.getExtras());
 }
 ```
