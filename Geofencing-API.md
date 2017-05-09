@@ -7,10 +7,11 @@ In order to install Geofencing service, declare an additional dependency in your
 ```java
 dependencies {
     ...
-    compile 'org.infobip.mobile.messaging.api:infobip-mobile-messaging-android-geo-sdk:1.6.2@aar'
+    compile 'org.infobip.mobile.messaging.api:infobip-mobile-messaging-android-geo-sdk:1.+@aar'
 }
 ```
-
+Check latest version [here](https://github.com/infobip/mobile-messaging-sdk-android/releases).
+#
 > ### Notice
 > All required manifest components are merged to application manifest automatically by manifest merger. Please include [geo-related components](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Android-Manifest-components#geo) to manifest manually if manifest merger was disabled.
 
