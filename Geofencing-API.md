@@ -7,7 +7,7 @@ In order to install Geofencing service, declare an additional dependency in your
 ```java
 dependencies {
     ...
-    compile ('org.infobip.mobile.messaging.api:infobip-mobile-messaging-android-geo-sdk:1.+@aar')
+    compile 'org.infobip.mobile.messaging.api:infobip-mobile-messaging-android-geo-sdk:1.6.2@aar'
 }
 ```
 
@@ -25,12 +25,12 @@ Geofencing service requires location permission. For Android versions bigger tha
 ```java
 @Override
 protected void onCreate(Bundle savedInstanceState) {
- 
     if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
         String permissions[] = {Manifest.permission.ACCESS_FINE_LOCATION};
         ActivityCompat.requestPermissions(this, permissions, LOCATION_PERMISSION_REQUEST_CODE);
         return;
     }
+
     MobileGeo.getInstance(this).activateGeofencing();
 }
 
@@ -53,7 +53,7 @@ public void onRequestPermissionsResult(int requestCode, @NonNull String[] permis
 ```
 
 ## Handle area entered event
-When geofence area is entered, `GeoEvent.GEOFENCE_AREA_ENTERED` event is triggered. You can handle geofence area details using [Geo](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-geo-sdk/src/main/java/org/infobip/mobile/messaging/geo/Geo.java) object and campaign details using [Message](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-sdk/src/main/java/org/infobip/mobile/messaging/Message.java) object:
+When geofence area is entered, `GeoEvent.GEOFENCE_AREA_ENTERED` event is triggered. You can handle geofence area details using [Geo](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-geo-sdk/src/main/java/org/infobip/mobile/messaging/geo/Geo.java) object and campaign details using [GeoMessage](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-geo-sdk/src/main/java/org/infobip/mobile/messaging/geo/GeoMessage.java) object:
 ```java
 private final BroadcastReceiver geofenceAreaEnteredReceiver = new BroadcastReceiver() {
     @Override
