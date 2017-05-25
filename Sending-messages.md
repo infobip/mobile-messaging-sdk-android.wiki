@@ -33,7 +33,7 @@ You can receive message status using two methods:
 
 ## Receiving messages - server implementation
 
-After you've configured desired MO actions your server is able to receive sent inbound messages. Complete payload received from mobile devices is described on [forward method](https://dev.infobip.com/docs/forward-received-messages#section-messages) page.
+After you've configured desired MO actions your server is able to receive sent inbound messages. Complete payload received from mobile devices is described on [forward method](https://dev.infobip.com) page.
 
 Here's an example of the received MO message (partial payload):
 ```java
