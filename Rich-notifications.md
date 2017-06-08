@@ -1,4 +1,4 @@
-Mobile messaging platform enables you to attach an image URL or gif URL (shown by platform as a static image) to notification since MM SDK version 1.6.4.
+Mobile messaging platform enables you to attach an image URL or gif URL (shown by platform as a static image) to notification since MM SDK version 1.6.4. [Supported image formats](https://developer.android.com/guide/topics/media/media-formats.html#image-formats) are those of MIME type `image/*`.
 
 ## Send rich notification
 
