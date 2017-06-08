@@ -1,4 +1,4 @@
-Mobile messaging platform enables you to attach an image URL or gif URL (shown by platform as a static image) to notification since MM SDK version 1.6.4. [Supported image formats](https://developer.android.com/guide/topics/media/media-formats.html#image-formats) are those of MIME type `image/*`.
+Mobile messaging platform enables you to attach an image URL to notification since MM SDK version 1.6.4.
 
 ## Send rich notification
 
@@ -12,9 +12,14 @@ Creating campaign on Customer Portal:
 
 Provided image will be displayed in the notification drawer where default rich notification’s design correlates with OS version. As of API 16 - Jelly Bean, image downloaded from provided URL will be displayed not only in normal view, but also in expanded, big view. 
 
-<center><img src="images/RichNotifAndroid7_1.gif?raw=true" alt="Rich notification - Android 7.1"/></center>
 
-<center><img src="images/RichNotifAndroid4_4.gif?raw=true" alt="Rich notification - Android 4.4"/></center>
+<table class="image">
+<tr>
+<td><img src="images/RichNotifAndroid7_1.gif?raw=true" alt="Rich notification - Android 7.1"/></td>
+<td><img src="images/RichNotifAndroid4_4.gif?raw=true" alt="Rich notification - Android 4.4"/></td>
+</tr>
+<caption align="bottom"><b>Preview of rich notifications on Android 7.1 and Android 4.4</b></caption>
+</table>
 
 The following example shows how you can retrieve the content url from within your application by [subscribing to message received Event](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Events):
 
