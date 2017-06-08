@@ -1,4 +1,4 @@
-Mobile messaging platform enables you to attach an image URL or gif URL (shown by platform as a static image) to notification. 
+Mobile messaging platform enables you to attach an image URL or gif URL (shown by platform as a static image) to notification since MM SDK version 1.6.4.
 
 ## Send rich notification
 
