@@ -65,6 +65,7 @@ Library informs you about following events using [Event](https://github.com/info
 | [`SEEN_REPORTS_SENT`](#seen_reports_sent) | It is triggered by core module when message seen is reported. Contains the list of all reported message IDs. |
 | [`USER_DATA_REPORTED`](#user_data_reported) | It is triggered by core module when user data is successfully reported. |
 | [`NOTIFICATION_TAPPED`](#notification_tapped) | It is triggered by core module when notification is tapped. |
+| [`NOTIFICATION_ACTION_TAPPED`](#notification_action_tapped) | It is triggered by core module when notification action is tapped. |
 
 Following geo events are being reported using [GeoEvent](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-geo-sdk/src/main/java/org/infobip/mobile/messaging/geo/GeoEvent.java) ([geo module](https://github.com/infobip/mobile-messaging-sdk-android/tree/master/infobip-mobile-messaging-android-geo-sdk)) class:
 
