@@ -195,6 +195,20 @@ public void onReceive(Context context, Intent intent) {
 }
 ```
 
+### NOTIFICATION_ACTION_TAPPED
+
+Action name to subscribe to: `org.infobip.mobile.messaging.NOTIFICATION_ACTION_TAPPED`. Receiving event bundle in BroadcastReceiver:
+
+```java
+@Override
+public void onReceive(Context context, Intent intent) {
+    Message message = Message.createFrom(intent.getExtras());
+    String actionId = intent.getStringExtra(BroadcastParameter.EXTRA_TAPPED_ACTION_ID);
+    Bundle categoryBundle = intent.getBundleExtra(BroadcastParameter.EXTRA_TAPPED_CATEGORY);
+    NotificationCategory notificationCategory = NotificationCategory.createFrom(categoryBundle);
+}
+```
+
 ### GEOFENCE_AREA_ENTERED
 
 Action name to subscribe to: `org.infobip.mobile.messaging.geo.GEOFENCE_AREA_ENTERED`. Receiving event bundle in BroadcastReceiver:
