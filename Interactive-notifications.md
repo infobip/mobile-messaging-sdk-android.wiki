@@ -43,7 +43,7 @@ protected void onResume() {
 
 Mobile Messaging SDK provides one predefined interactive category for now, but this list will be extended.
 
-Predefined categories can be tested without any additional implementation on SDK side.
+Predefined categories can be tested without any additional implementation on SDK side through Push API.
 
 > A1 = first action; A2 = second action
 
