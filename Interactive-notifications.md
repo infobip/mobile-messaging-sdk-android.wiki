@@ -50,7 +50,7 @@ Display of interactive notifications with predefined categories in notification 
 
 > A = action
 
-| Category ID | Action ID | A - title | A - Foreground |
+| Category ID | Action ID | A - Title | A - Foreground |
 | --- | --- | --- | --- |
 | mm_accept_decline | mm_accept | Accept | true |
 || mm_decline | Decline | false |
