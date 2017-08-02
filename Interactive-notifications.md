@@ -46,13 +46,14 @@ Interactive notifications can be tested through our [Single PUSH message](https:
 
 Mobile Messaging SDK provides one predefined interactive category for now, but this list will be extended.
 
-Display of predefined categories in notification center can be tested without any additional implementation on SDK side through Push API. Action handling needs to be implemented as described [here](#configure-project-to-use-interactive-notifications).
+Display of interactive notifications with predefined categories in notification center can be tested without any additional implementation on SDK side through [Push API](#send-interactive-notification). Action handling needs to be implemented as described [here](#configure-project-to-use-interactive-notifications).
 
-> A1 = first action; A2 = second action
+> A = action
 
-| Category ID | A1 - ID | A1 - title | A1 - foreground | A2 - ID | A2 - title | A2 - foreground |
-| --- | --- | --- | --- | --- | --- | --- | 
-| mm_accept_decline | mm_accept | Accept | true | mm_decline | Decline | false | 
+| Category ID | Action ID | A - title | A - Foreground |
+| --- | --- | --- | --- |
+| mm_accept_decline | mm_accept | Accept | true |
+|| mm_decline | Decline | false |
 
 
 > ### Note
