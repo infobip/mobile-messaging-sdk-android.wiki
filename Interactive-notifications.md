@@ -63,20 +63,20 @@ Maximum of three (3) actions are shown in the default notification layout. Actio
 
 ```java
 NotificationAction cancelAction = new NotificationAction.Builder()
-                .withId("cancel")
-                .withTitleResourceId(R.string.cancel)
-                .withIcon(R.drawable.cancel)
-                .build();
+        .withId("cancel")
+        .withTitleResourceId(R.string.cancel)
+        .withIcon(R.drawable.cancel)
+        .build();
           
-           NotificationAction shareAction = new NotificationAction.Builder()
-                .withId("share")
-                .withTitleResourceId(R.string.share)
-                .withIcon(R.drawable.share)
-                .withBringingAppToForeground(true)
-                .build();
+NotificationAction shareAction = new NotificationAction.Builder()
+        .withId("share")
+        .withTitleResourceId(R.string.share)
+        .withIcon(R.drawable.share)
+        .withBringingAppToForeground(true)
+        .build();
           
-           NotificationCategory notificationCategory = new NotificationCategory("category_share", cancelAction, shareAction);
-           new MobileMessaging.Builder(application)
-                 .withInteractiveNotificationCategories(notificationCategory)
-                 .build();
+NotificationCategory notificationCategory = new NotificationCategory("category_share", cancelAction, shareAction);
+new MobileMessaging.Builder(application)
+        .withInteractiveNotificationCategories(notificationCategory)
+        .build();
 ```
