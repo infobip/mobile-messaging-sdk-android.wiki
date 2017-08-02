@@ -25,7 +25,7 @@ private final BroadcastReceiver actionTappedMessageReceiver = new BroadcastRecei
             // TODO
         }
     }
-}
+};
 
 @Override
 protected void onResume() {
