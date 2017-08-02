@@ -1,4 +1,4 @@
-Interactive notifications are push notifications that provide an option for end user to interact with notification through button tap action. This interaction can be accomplished by using our [predefined categories](#predefined-categories) or [creating your own](#custom-categories). 
+Interactive notifications are push notifications that provide an option for end user to interact with application through button tap action. This interaction can be accomplished by using our [predefined categories](#predefined-categories) or [creating your own](#custom-categories). 
 
 Feature is provided since MM SDK version 1.6.16.
 
