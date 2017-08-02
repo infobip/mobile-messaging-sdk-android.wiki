@@ -1,4 +1,4 @@
-Interactive notifications are push notifications that provide an option for end user to interact with notification through button tap action. This interaction can be accomplished by using our [predefined categories](#predefined_categories) or [creating your own](#custom_categories). 
+Interactive notifications are push notifications that provide an option for end user to interact with notification through button tap action. This interaction can be accomplished by using our [predefined categories](#predefined-categories) or [creating your own](#custom-categories). 
 
 Feature is provided since MM SDK version 1.6.16 and can be tested through our [Single PUSH message](https://dev.infobip.com/docs/send-push-notifications) and [Multiple PUSH messages](https://dev.infobip.com/docs/send-bulk-push-notifications) APIs by using `category` parameter. 
 
@@ -36,7 +36,7 @@ protected void onResume() {
 }
 ```
 
-2. Use `withInteractiveNotificationCategories` method to [subscribe to custom categories](#custom_categories)
+2. Use `withInteractiveNotificationCategories` method to [subscribe to custom categories](#custom-categories)
 
 
 ## Predefined categories
