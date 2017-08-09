@@ -17,9 +17,10 @@ compile ('org.infobip.mobile.messaging.api:infobip-mobile-messaging-android-sdk:
 }
 ```
 Check latest version [here](https://github.com/infobip/mobile-messaging-sdk-android/releases).
-#
+
 > ### Notice
 > All required manifest components are merged to application manifest automatically by manifest merger. Please include [interactive-related components](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Android-Manifest-components#interactive) to manifest manually if manifest merger was disabled.
+
 
 2. [Subscribe to NOTIFICATION_ACTION_TAPPED event](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Events#notification_action_tapped) and you're all set up to test predefined categories. In the event you've subscribed to you can check which action has been chosen and act upon it:
 
