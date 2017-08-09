@@ -94,5 +94,5 @@ NotificationAction shareAction = new NotificationAction.Builder()
         .build();
           
 NotificationCategory notificationCategory = new NotificationCategory("category_share", cancelAction, shareAction);
-new MobileInteractive.getInstance(context).setNotificationCategories(notificationCategory);
+MobileInteractive.getInstance(context).setNotificationCategories(notificationCategory);
 ```
