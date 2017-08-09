@@ -1,6 +1,6 @@
 Interactive notifications are push notifications that provide an option for end user to interact with application through button tap action. This interaction can be accomplished by using our [predefined categories](#predefined-categories) or [creating your own](#custom-categories). 
 
-Feature is provided since MM SDK version 1.6.16.
+Feature is provided since MM SDK version 1.6.16 but we recommend using 1.7.0 since we separated it to another module.
 
 Each category has its own ID and actions with their IDs. `mm_` prefix is reserved for all predefined IDs and cannot be used for custom actions. Actions may bring app to foreground or leave it in the background. 
 
@@ -8,7 +8,16 @@ Starting in Android N, actions are shown without icons in order to accommodate m
 
 ## Configure project to use interactive notifications
 
-1. [Subscribe to NOTIFICATION_ACTION_TAPPED event](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Events#notification_action_tapped) and you're all set up to test predefined categories. In the event you've subscribed to you can check which action has been chosen and act upon it:
+1. Add dependency to `build.gradle` file. Interactive module requires core module library to be included, so following configuration should be the right one:
+
+```xml
+compile ('org.infobip.mobile.messaging.api:infobip-mobile-messaging-android-interactive-sdk:1.7.0@aar')
+compile ('org.infobip.mobile.messaging.api:infobip-mobile-messaging-android-sdk:1.7.0@aar') {
+    transitive = true;
+}
+```
+
+2. [Subscribe to NOTIFICATION_ACTION_TAPPED event](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Events#notification_action_tapped) and you're all set up to test predefined categories. In the event you've subscribed to you can check which action has been chosen and act upon it:
 
 ```java
 // declare action tapped message receiver
@@ -17,11 +26,11 @@ private final BroadcastReceiver actionTappedMessageReceiver = new BroadcastRecei
     @Override
     public void onReceive(Context context, Intent intent) {
         Message message = Message.createFrom(intent.getExtras());
-        String actionId = intent.getStringExtra(BroadcastParameter.EXTRA_TAPPED_ACTION_ID);
-        Bundle categoryBundle = intent.getBundleExtra(BroadcastParameter.EXTRA_TAPPED_CATEGORY);
-        NotificationCategory notificationCategory = NotificationCategory.createFrom(categoryBundle);
+        NotificationAction action = NotificationAction.createFrom(intent.getExtras());
+        NotificationCategory notificationCategory = NotificationCategory.createFrom(intent.getExtras());
 
-        if ("mm_accept".equals(actionId)) {
+        if (action != null && "mm_accept".equals(action.getId()) {
+            // message.getCategory() should be the same as notificationCategory.getId()
             // TODO
         }
     }
@@ -32,11 +41,11 @@ protected void onResume() {
     super.onResume();
     // subscribe to NOTIFICATION_ACTION_TAPPED event
     LocalBroadcastManager localBroadcastManager = LocalBroadcastManager.getInstance(this);
-    localBroadcastManager.registerReceiver(actionTappedMessageReceiver, new IntentFilter(Event.NOTIFICATION_ACTION_TAPPED.getKey()));
+    localBroadcastManager.registerReceiver(actionTappedMessageReceiver, new IntentFilter(InteractiveEvent.NOTIFICATION_ACTION_TAPPED.getKey()));
 }
 ```
 
-2. Use `withInteractiveNotificationCategories` method to [subscribe to custom categories](#custom-categories)
+3. Use `setNotificationCategories` method to [subscribe to custom categories](#custom-categories)
 
 ## Send interactive notification
 
@@ -46,7 +55,7 @@ Interactive notifications can be tested through our [Single PUSH message](https:
 
 Mobile Messaging SDK provides one predefined interactive category for now, but this list will be extended.
 
-Display of interactive notifications with predefined categories in notification center can be tested without any additional implementation on SDK side through [Push API](#send-interactive-notification). Action handling needs to be implemented as described [here](#configure-project-to-use-interactive-notifications).
+Display of interactive notifications with predefined categories in notification center can be tested by including interactive module as described in the [first step](#configure-project-to-use-interactive-notifications) and sending message through [Push API](#send-interactive-notification). Action handling needs to be implemented as described in the [second step](#configure-project-to-use-interactive-notifications).
 
 > A = action
 
@@ -80,7 +89,5 @@ NotificationAction shareAction = new NotificationAction.Builder()
         .build();
           
 NotificationCategory notificationCategory = new NotificationCategory("category_share", cancelAction, shareAction);
-new MobileMessaging.Builder(application)
-        .withInteractiveNotificationCategories(notificationCategory)
-        .build();
+new MobileInteractive.getInstance(context).setNotificationCategories(notificationCategory);
 ```
