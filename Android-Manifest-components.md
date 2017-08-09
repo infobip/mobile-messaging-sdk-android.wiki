@@ -115,7 +115,7 @@ All required components are included into library manifest and manifest merger s
 # Interactive
 ```xml  
 <manifest>
-<application>
+    <application>
 
         <receiver android:name="org.infobip.mobile.messaging.interactive.notification.NotificationActionTapReceiver" />
 
