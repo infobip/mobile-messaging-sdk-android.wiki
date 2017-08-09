@@ -65,6 +65,12 @@ Library informs you about following events using [Event](https://github.com/info
 | [`SEEN_REPORTS_SENT`](#seen_reports_sent) | It is triggered by core module when message seen is reported. Contains the list of all reported message IDs. |
 | [`USER_DATA_REPORTED`](#user_data_reported) | It is triggered by core module when user data is successfully reported. |
 | [`NOTIFICATION_TAPPED`](#notification_tapped) | It is triggered by core module when notification is tapped. |
+
+
+Following interactive events are being reported using [InteractiveEvent](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-interactive-sdk/src/main/java/org/infobip/mobile/messaging/interactive/InteractiveEvent.java) ([interactive module](https://github.com/infobip/mobile-messaging-sdk-android/tree/master/infobip-mobile-messaging-android-interactive-sdk)) class:
+
+| InteractiveEvent name | Description |
+| --- | --- |
 | [`NOTIFICATION_ACTION_TAPPED`](#notification_action_tapped) | It is triggered by core module when notification action is tapped. |
 
 Following geo events are being reported using [GeoEvent](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-geo-sdk/src/main/java/org/infobip/mobile/messaging/geo/GeoEvent.java) ([geo module](https://github.com/infobip/mobile-messaging-sdk-android/tree/master/infobip-mobile-messaging-android-geo-sdk)) class:
@@ -198,15 +204,14 @@ public void onReceive(Context context, Intent intent) {
 
 ### NOTIFICATION_ACTION_TAPPED
 
-Action name to subscribe to: `org.infobip.mobile.messaging.NOTIFICATION_ACTION_TAPPED`. Receiving event bundle in BroadcastReceiver:
+Action name to subscribe to: `org.infobip.mobile.messaging.interactive.NOTIFICATION_ACTION_TAPPED`. Receiving event bundle in BroadcastReceiver:
 
 ```java
 @Override
 public void onReceive(Context context, Intent intent) {
     Message message = Message.createFrom(intent.getExtras());
-    String actionId = intent.getStringExtra(BroadcastParameter.EXTRA_TAPPED_ACTION_ID);
-    Bundle categoryBundle = intent.getBundleExtra(BroadcastParameter.EXTRA_TAPPED_CATEGORY);
-    NotificationCategory notificationCategory = NotificationCategory.createFrom(categoryBundle);
+    NotificationAction notificationAction = NotificationAction.createFrom(intent.getExtras());
+    NotificationCategory notificationCategory = NotificationCategory.createFrom(intent.getExtras());
 }
 ```
 
