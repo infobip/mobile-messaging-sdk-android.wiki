@@ -27,4 +27,4 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 * [How to display messages when app is running in the foreground?](https://github.com/infobip/mobile-messaging-sdk-android/wiki/FAQ#how-can-i-disable-displaying-notifications-when-application-is-in-foreground)
 * [How to completely stop or start receiving push messages?](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-to-completely-stop-or-start-receiving-push-messages)
 * [How to retrieve a message in my Activity when user taps on a notification?](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-to-retrieve-a-message-in-my-Activity-when-user-taps-on-a-notification%3F)
-* [How to open url in in-app browser](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-to-open-url-in-in-app-browser)
+* [How to open application webView on message tap](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-to-open-application-webView-on-message-tap)
