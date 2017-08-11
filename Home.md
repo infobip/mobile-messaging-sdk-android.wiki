@@ -10,6 +10,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 
 ## Features and APIs
 * [Events](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Events)
+* [Server errors](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Server-errors)
 * [Linking MSISDN](https://github.com/infobip/mobile-messaging-sdk-android#linking-msisdn)
 * [Message Store](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Message-Store)
 * [Message seen status](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Message-seen-status)
