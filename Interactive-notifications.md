@@ -64,10 +64,10 @@ Display of interactive notifications with predefined categories in notification 
 
 > A = action
 
-| Category ID | Action ID | A - Title | A - Foreground |
-| --- | --- | --- | --- |
-| mm_accept_decline | mm_accept | Accept | true |
-|| mm_decline | Decline | false |
+| Category ID | Action ID | A - Title | A - Foreground | A - mo message |
+| --- | --- | --- | --- | --- |
+| mm_accept_decline | mm_accept | Accept | true | true |
+|| mm_decline | Decline | false | true |
 
 
 > ### Note
@@ -84,6 +84,7 @@ NotificationAction cancelAction = new NotificationAction.Builder()
         .withId("cancel")
         .withTitleResourceId(R.string.cancel)
         .withIcon(R.drawable.cancel)
+        .withMoMessage()
         .build();
           
 NotificationAction shareAction = new NotificationAction.Builder()
@@ -91,6 +92,7 @@ NotificationAction shareAction = new NotificationAction.Builder()
         .withTitleResourceId(R.string.share)
         .withIcon(R.drawable.share)
         .withBringingAppToForeground(true)
+        .withMoMessage()
         .build();
           
 NotificationCategory notificationCategory = new NotificationCategory("category_share", cancelAction, shareAction);
