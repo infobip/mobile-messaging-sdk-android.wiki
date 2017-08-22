@@ -52,9 +52,22 @@ protected void onResume() {
 
 3. Use `setNotificationCategories` method to [subscribe to custom categories](#custom-categories)
 
-## Send interactive notification
+## Sending interactive notification
 
 Interactive notifications can be tested through our [Single PUSH message](https://dev.infobip.com/docs/send-push-notifications) and [Multiple PUSH messages](https://dev.infobip.com/docs/send-bulk-push-notifications) APIs by using `category` parameter. 
+
+## Mobile Originated (MO) messages
+
+With Mobile Messaging SDK you can send messages to arbitrary destinations from mobile device. These messages are also known as [Mobile Originated (MO) messages](http://www.infobip.com/en/glossary/mo-mobile-originated). Actionable notifications are one of use-cases for the MO service, meaning that you can trigger outgoing MO message with any of notification actions. For instance, if user taps an "Vote" button, a specific MO message is sent to your backend service. In order to create a notification action that triggers MO messages, you should use `withMoMessage` method of `NotificationAction.Builder`:
+
+```java
+NotificationAction voteAction = new NotificationAction.Builder()
+        .withId("vote")
+        .withTitleResourceId(R.string.vote)
+        .withIcon(R.drawable.vote)
+        .withMoMessage()
+        .build();
+```
 
 ## Predefined categories
 
