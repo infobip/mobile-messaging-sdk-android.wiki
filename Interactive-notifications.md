@@ -113,6 +113,6 @@ MobileInteractive.getInstance(context).setNotificationCategories(notificationCat
 ```
 The following screenshots demonstrate how our example interactive message is displayed on different android versions.
 <br>Android 4.4:
-<center><img src="images/InteractiveAndroid4.4.png?raw=true" alt="Share and Cancel buttons in Notification (Android 4.4)"/></center>
+<center><img height=200 src="images/InteractiveAndroid4.4.png?raw=true" alt="Share and Cancel buttons in Notification (Android 4.4)"/></center>
 Android 7:
-<center><img src="images/InteractiveAndroid7.png?raw=true" alt="Share and Cancel buttons in Notification (Android 7)"/></center>
+<center><img height=200 src="images/InteractiveAndroid7.png?raw=true" alt="Share and Cancel buttons in Notification (Android 7)"/></center>
