@@ -111,8 +111,11 @@ NotificationAction shareAction = new NotificationAction.Builder()
 NotificationCategory notificationCategory = new NotificationCategory("category_share", cancelAction, shareAction);
 MobileInteractive.getInstance(context).setNotificationCategories(notificationCategory);
 ```
-The following screenshots demonstrate how our example interactive message is displayed on different android versions.
-<br>Android 4.4:
-<center><img width=500 src="images/InteractiveAndroid4.4.png?raw=true" alt="Share and Cancel buttons in Notification (Android 4.4)"/></center>
-Android 7:
-<center><img width=500 src="images/InteractiveAndroid7.png?raw=true" alt="Share and Cancel buttons in Notification (Android 7)"/></center>
+The following screenshots demonstrate how our example interactive message is displayed on Android 4.4 and Android 7.1.
+<table class="image">
+<tr>
+<td><img width=500 src="images/InteractiveAndroid4.4.png?raw=true" alt="Share and Cancel buttons in Notification (Android 4.4)"/></td>
+<td><img width=500 src="images/InteractiveAndroid7.png?raw=true" alt="Share and Cancel buttons in Notification (Android 7)"/></td>
+</tr>
+<caption align="bottom"><b>Preview of interactive notifications on Android 4.4 and Android 7.1</b></caption>
+</table>
