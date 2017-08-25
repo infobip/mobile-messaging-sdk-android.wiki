@@ -119,3 +119,37 @@ The following screenshots demonstrate how our example interactive message is dis
 </tr>
 <caption align="bottom"><b>Preview of interactive notifications on Android 4.4 and Android 7.1</b></caption>
 </table>
+
+### Actions with input
+
+It is possible to build notifications with input fields a.k.a. "Reply" action for Android 7+. Such actions are typically used in chat and messaging applications. In order to create such notification, you should use `withInput()` method in notification action builder. You can also provide resource ID for the text that would be show in input field.
+
+```java   
+NotificationAction shareAction = new NotificationAction.Builder()
+        .withId("reply")
+        .withTitleResourceId(R.string.reply)
+        .withIcon(R.drawable.reply)
+        .withInput(R.string.reply_hint)
+        .build();
+```
+
+Mobile Messaging SDK will trigger `NOTIFICATION_ACTION_TAPPED` event when user presses send button. You can handle this action in the same way as others and read the text using `NotificationAction.getInputText()` method.
+
+``` java
+private final BroadcastReceiver actionTappedMessageReceiver = new BroadcastReceiver() {
+
+    @Override
+    public void onReceive(Context context, Intent intent) {
+        Message message = Message.createFrom(intent.getExtras());
+        NotificationAction action = NotificationAction.createFrom(intent.getExtras());
+        NotificationCategory notificationCategory = NotificationCategory.createFrom(intent.getExtras());
+
+        if (action != null && "reply".equals(action.getId()) {
+            Log.d("ActionTappedReceiver", "User provided text with reply action: " + action.getInputText()); 
+        }
+    }
+};
+```
+
+> #### Note
+> Please note that "reply"-style actions are only available in Android 7+. However Mobile Messaging SDK will still display these actions as buttons for For Android 6 and below. In this case `NOTIFICATION_ACTION_TAPPED` event will be triggered right after user presses appropriate action button, no input fields will be shown. `NotificationAction.getInputText()` will be empty. It is on behalf of developer to configure appropriate behaviour for Android 6 and below: either do not add such notification action through builder or provide a separate activity or dialog to enter text.
