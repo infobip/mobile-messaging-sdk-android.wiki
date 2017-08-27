@@ -1,66 +1,65 @@
 Next steps will allow you to open url, provided in [custom payload](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Custom-message-payload).
 
-1. Register notification tapped receiver, for example in main activity and implement callback to open url in new activity:
+1. Create a broadcast receiver that will open web view when user taps notification:
+
 ```java
-public class MainActivity extends AppCompatActivity {
- 
-    private boolean isReceiverRegistered;
-    private final BroadcastReceiver notificationTappedReceiver = new BroadcastReceiver() {
-        @Override
-        public void onReceive(Context context, Intent intent) {
-            //processing message on tap:
-            Message message = Message.createFrom(intent.getExtras());
-            String body = message.getBody();
-            JSONObject customPayload = message.getCustomPayload();
-            String url = customPayload != null ? customPayload.optString("url") : "";
- 
-            if (!url.isEmpty()) {
-                openWebView(url); //if in custom payload field "url" was provided, we will open web view with the value of the field
-            }
-        }
-    };
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        registerReceiver();
-    }
- 
-    protected void onResume() {
-        super.onResume();
-        registerReceiver();
-    }
- 
-    protected void onPause() {
-        LocalBroadcastManager.getInstance(this).unregisterReceiver(notificationTappedReceiver);
-        isReceiverRegistered = false;
-        super.onPause();
-    }
- 
-    private void registerReceiver() {
-        if (isReceiverRegistered) {
-            return;
-        }
-        LocalBroadcastManager.getInstance(this).registerReceiver(notificationTappedReceiver,
-        new IntentFilter(Event.NOTIFICATION_TAPPED.getKey()));
-        isReceiverRegistered = true;
-    }
- 
-    private void openWebView(String url) {
-        Intent webViewIntent = new Intent(this, WebViewActivity.class); //We will open provided url in new activity
-        webViewIntent.putExtra(WebViewActivity.EXTRA_URL, url);
-        startActivity(webViewIntent);
-    }
+public class WebContentReceiver extends BroadcastReceiver {
+
+    @Override
+    public void onReceive(Context context, Intent intent) {
+        Message message = Message.createFrom(intent.getExtras());
+        JSONObject customPayload = message.getCustomPayload();
+        String url = customPayload != null ? customPayload.optString("url") : "";
+        if (!url.isEmpty()) {
+            openWebView(context, url);
+        }
+    }
+
+    private void openWebView(Context context, String url) {
+        Intent webViewIntent = new Intent(context, WebViewActivity.class);
+        webViewIntent.putExtra(WebViewActivity.EXTRA_URL, url);
+        webViewIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        context.startActivity(webViewIntent);
+    }
 }
+```
+
+And register this receiver in `AndroidManifest.xml` for `org.infobip.mobile.messaging.NOTIFICATION_TAPPED` event:
+```xml
+    <application>
+       
+        ...
+
+        <receiver android:name=".WebContentReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="org.infobip.mobile.messaging.NOTIFICATION_TAPPED" />
+            </intent-filter>
+        </receiver>
+  
+        ...
+
+    </application>
 ```
 
 2. Implement web view in new application activity. See details on [official documentation](https://developer.android.com/guide/webapps/webview.html).
 Add new activity layout activity_webview.xml:
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
-<WebView  xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/webview"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-/>
+    android:baselineAligned="false"
+    android:orientation="vertical"
+    tools:context=".WebViewActivity">
+
+    <include layout="@layout/toolbar" />
+
+    <WebView
+        android:id="@+id/webview"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+</LinearLayout>
 ```
 Implement new activity class WebViewAcitivity.java and load provided url:
 ```java
