@@ -1,6 +1,6 @@
 Interactive notifications are push notifications that provide an option for end user to interact with application through button tap action. This interaction can be accomplished by using our [predefined categories](#predefined-categories) or [creating your own](#custom-categories). 
 
-Feature is provided since MM SDK version 1.6.16 but we recommend using 1.7.0 since we separated it to another module.
+Feature is provided since MM SDK version 1.6.16 but we recommend using 1.7.+ since we separated it to another module.
 
 Each category has its own ID and actions with their IDs. `mm_` prefix is reserved for all predefined IDs and cannot be used for custom actions. Actions may bring app to foreground or leave it in the background. 
 
@@ -11,15 +11,15 @@ Starting in Android N, actions are shown without icons in order to accommodate m
 1. Add dependency to `build.gradle` file. Interactive module requires core module library to be included, so following configuration should be the right one:
 
 ```xml
-compile ('org.infobip.mobile.messaging.api:infobip-mobile-messaging-android-interactive-sdk:1.7.0@aar')
-compile ('org.infobip.mobile.messaging.api:infobip-mobile-messaging-android-sdk:1.7.0@aar') {
+compile ('org.infobip.mobile.messaging.api:infobip-mobile-messaging-android-interactive-sdk:1.7.+@aar')
+compile ('org.infobip.mobile.messaging.api:infobip-mobile-messaging-android-sdk:1.7.+@aar') {
     transitive = true;
 }
 ```
 Check latest version [here](https://github.com/infobip/mobile-messaging-sdk-android/releases).
 
 > ### Notice
-> All required manifest components are merged to application manifest automatically by manifest merger. Please include [interactive-related components](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Android-Manifest-components#interactive) to manifest manually if manifest merger was disabled.
+> All required manifest components are merged to application manifest automatically by manifest merger. Please include [interactive-related components](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Android-Manifest-components#interactive) to manifest manually **only if manifest merger was disabled**.
 
 
 2. [Subscribe to NOTIFICATION_ACTION_TAPPED event](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Events#notification_action_tapped) and you're all set up to test predefined categories. In the event you've subscribed to you can check which action has been chosen and act upon it:
@@ -58,7 +58,7 @@ Interactive notifications can be tested through our [Single PUSH message](https:
 
 ## Mobile Originated (MO) messages
 
-With Mobile Messaging SDK you can send messages to arbitrary destinations from mobile device. These messages are also known as [Mobile Originated (MO) messages](http://www.infobip.com/en/glossary/mo-mobile-originated). Actionable notifications are one of use-cases for the MO service, meaning that you can trigger outgoing MO message with any of notification actions. For instance, if user taps an "Vote" button, a specific MO message is sent to your backend service. In order to create a notification action that triggers MO messages, you should use `withMoMessage` method of `NotificationAction.Builder`:
+With Mobile Messaging SDK you can send messages to arbitrary destinations from mobile device. These messages are also known as [Mobile Originated (MO) messages](http://www.infobip.com/en/glossary/mo-mobile-originated). Actionable notifications are one of use-cases for the MO service, meaning that you can trigger outgoing MO message with any of notification actions. For instance, if user taps the "Vote" button, a specific MO message is sent to your backend service. In order to create a notification action that triggers MO messages, you should use `withMoMessage` method of `NotificationAction.Builder`:
 
 ```java
 NotificationAction voteAction = new NotificationAction.Builder()
@@ -152,4 +152,4 @@ private final BroadcastReceiver actionTappedMessageReceiver = new BroadcastRecei
 ```
 
 > #### Note
-> Please note that "reply"-style actions are only available in Android 7+. However Mobile Messaging SDK will still display these actions as buttons for For Android 6 and below. In this case `NOTIFICATION_ACTION_TAPPED` event will be triggered right after user presses appropriate action button, no input fields will be shown. `NotificationAction.getInputText()` will be empty. It is on behalf of developer to configure appropriate behaviour for Android 6 and below: either do not add such notification action through builder or provide a separate activity or dialog to enter text.
+> Please note that "reply"-style actions are only available in Android 7+. However, Mobile Messaging SDK will still display these actions as buttons for Android 6 and below. In this case `NOTIFICATION_ACTION_TAPPED` event will be triggered right after user presses appropriate action button, no input fields will be shown. `NotificationAction.getInputText()` will be empty. It is on behalf of developer to configure appropriate behaviour for Android 6 and below: either do not add such notification action through builder or provide a separate activity or dialog to enter text.
