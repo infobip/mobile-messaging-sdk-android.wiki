@@ -3,7 +3,7 @@ This page describes one of the approaches of handling deep links in your app whe
 First you will need to identify the schema for your deep link, usually it is reverse DNS notation:
 `com.infobip.mobilemessaging://deeplink/`. And also define screens that you want to open as part of deep link such as `redScreen`, `greenScreen`, `blueScreen`. And then it will be possible to send deep link with message and to handle `messageTapped` event.
 
-**1. Let's create a simple activity that will receive `Message` together with intent and display message text in sthe middle of the screen.** With following layout:
+**1. Let's create a simple activity that will receive `Message` together with intent and display message text in the middle of the screen.** With following layout:
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
