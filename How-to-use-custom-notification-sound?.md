@@ -10,7 +10,7 @@ For playing custom sounds, sound file needs to be added to your application proj
 > NOTE: Prerequisite for playing any sound is that sound is enabled for device and for your application.
 
 ## Add sound file to the application project
-Place custom sound files in your project in `res/raw/` directory. If the folder does not exist, create it. 
+Place custom sound files in your project in `res/raw` directory. If the folder does not exist, create it. 
 
 ## Send message
 In order for custom notification sound to be played by the OS, you need to [send message by API](https://dev.infobip.com/docs/send-push-notifications#section-notification-options) with the name of the sound (with or without extension) by using `soundName` parameter in `notificationOptions`.
