@@ -7,7 +7,7 @@ Sound will not be played if:
 
 For playing custom sounds, sound file needs to be added to your application project and targeted by send message API. 
 
-> NOTE: Prerequisite for playing any sound is that sound is enabled on device.
+> NOTE: Prerequisite for playing any sound is that sound is enabled for device and for your application.
 
 ## Add sound file to the application project
 Place custom sound files in your project in `res/raw/` directory. If the folder does not exist, create it. 
