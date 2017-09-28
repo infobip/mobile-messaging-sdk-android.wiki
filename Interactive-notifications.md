@@ -11,8 +11,8 @@ Starting in Android N, actions are shown without icons in order to accommodate m
 1. Add dependency to `build.gradle` file. Interactive module requires core module library to be included, so following configuration should be the right one:
 
 ```xml
-compile ('org.infobip.mobile.messaging.api:infobip-mobile-messaging-android-interactive-sdk:1.7.+@aar')
-compile ('org.infobip.mobile.messaging.api:infobip-mobile-messaging-android-sdk:1.7.+@aar') {
+compile ('org.infobip.mobile.messaging.api:infobip-mobile-messaging-android-interactive-sdk:1.+@aar')
+compile ('org.infobip.mobile.messaging.api:infobip-mobile-messaging-android-sdk:1.+@aar') {
     transitive = true;
 }
 ```
