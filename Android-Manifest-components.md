@@ -37,6 +37,7 @@ All required components are included into library manifest and manifest merger s
         
         <service
                 android:name="org.infobip.mobile.messaging.gcm.MobileMessagingGcmIntentService"
+                android:permission="android.permission.BIND_JOB_SERVICE"
                 android:exported="false">
         </service>
         
@@ -68,10 +69,19 @@ All required components are included into library manifest and manifest merger s
         <!-- Your existing entries -->
 		
         <!-- Geo components -->
-		
-        <!-- Service that triggers an event when geofence area is entered -->
-        <service android:name="org.infobip.mobile.messaging.geo.transition.GeofenceTransitionsIntentService"/>
-		        
+	
+        <!--Service that's triggered by GeofenceTransitionsReceiver when geofence area is entered-->
+        <service
+            android:name="org.infobip.mobile.messaging.geo.transition.GeofenceTransitionsIntentService"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:enabled="false" />
+
+        <!--Receiver that triggers when geofence area is entered-->
+        <receiver
+            android:name="org.infobip.mobile.messaging.geo.transition.GeofenceTransitionsReceiver"
+            android:enabled="false">
+        </receiver>
+
         <!-- Receiver that handles BOOT_COMPLETED broadcast to revise delayed geofencing campaigns -->
         <receiver
 	    android:name="org.infobip.mobile.messaging.geo.BootReceiver"
@@ -81,29 +91,31 @@ All required components are included into library manifest and manifest merger s
 	    </intent-filter>
 	</receiver>
   
-	<!-- Alarm receiver that starts delayed geofencing campaigns and handles geofencing API consistency, e.g. reactivates monitoring of geofences when location settings are turned on -->
-	<receiver
-	    android:name="org.infobip.mobile.messaging.geo.GeofencingConsistencyReceiver"
-	    android:enabled="false">
-	    <intent-filter>
-	        <action android:name="android.location.PROVIDERS_CHANGED" />
+	 <!--Service that's triggered by GeofencingConsistencyReceiver when consistency of geo monitoring needs to be maintained-->
+        <service
+            android:name="org.infobip.mobile.messaging.geo.GeofencingConsistencyIntentService"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:enabled="false" />
+        <receiver
+            android:name="org.infobip.mobile.messaging.geo.GeofencingConsistencyReceiver"
+            android:enabled="false">
+            <intent-filter>
                 <action android:name="android.intent.action.TIME_SET" />
-                <action android:name="android.intent.action.DATE_CHANGED" />
-	    </intent-filter>
-	    <intent-filter>
+            </intent-filter>
+            <intent-filter>
                 <action android:name="android.intent.action.PACKAGE_DATA_CLEARED" />
-		<data android:scheme="package" />
-	    </intent-filter>
-	</receiver>
+                <data android:scheme="package" />
+            </intent-filter>
+        </receiver>
 
-	<receiver
-	    android:name="org.infobip.mobile.messaging.geo.push.PushMessageReceiver"
-	    android:enabled="false"
-	    android:exported="false">
-	    <intent-filter>
-	        <action android:name="org.infobip.mobile.messaging.GEO_MESSAGE_RECEIVED" />
-	    </intent-filter>
-	</receiver>
+        <!--Receiver used for versions below Android O to provide consistency-->
+        <receiver
+            android:name="org.infobip.mobile.messaging.geo.GeoEnabledConsistencyReceiver"
+            android:enabled="false">
+            <intent-filter>
+                <action android:name="android.location.PROVIDERS_CHANGED" />
+            </intent-filter>
+        </receiver>
 
 	<!-- /Geo components -->
 
