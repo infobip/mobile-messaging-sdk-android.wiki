@@ -116,6 +116,7 @@ final BroadcastReceiver notificationTappedReceiver = new BroadcastReceiver() {
         @Override
         public void onReceive(Context context, Intent intent) {
             Message message = Message.createFrom(intent.getExtras());
+            JSONObject customPayload = message.getCustomPayload();
             String deepLink = customPayload != null ? customPayload.optString("deeplink") : "";
 
             if (!deepLink.isEmpty()) {
