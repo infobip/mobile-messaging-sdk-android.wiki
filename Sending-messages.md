@@ -34,3 +34,7 @@ You can receive message status using two methods:
 ## Receiving messages - server implementation
 
 After you've configured desired MO actions your server is able to [receive sent inbound messages](https://dev.infobip.com/v1/docs/receive-push-message).
+
+## Troubleshooting
+
+An error "Push MO route is not available for your account. Please contact your account manager." (HTTP status code 403) may be received in response to attempt to send a message from mobile device. Contact your account manager to address the issue.
