@@ -21,36 +21,7 @@ Check latest version [here](https://github.com/infobip/mobile-messaging-sdk-andr
 > ### Notice
 > All required manifest components are merged to application manifest automatically by manifest merger. Please include [interactive-related components](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Android-Manifest-components#interactive) to manifest manually **only if manifest merger was disabled**.
 
-
-2. [Subscribe to NOTIFICATION_ACTION_TAPPED event](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Events#notification_action_tapped) and you're all set up to test predefined categories. In the event you've subscribed to you can check which action has been chosen and act upon it:
-
-```java
-// declare action tapped message receiver
-private final BroadcastReceiver actionTappedMessageReceiver = new BroadcastReceiver() {
-
-    @Override
-    public void onReceive(Context context, Intent intent) {
-        Message message = Message.createFrom(intent.getExtras());
-        NotificationAction action = NotificationAction.createFrom(intent.getExtras());
-        NotificationCategory notificationCategory = NotificationCategory.createFrom(intent.getExtras());
-
-        if (action != null && "mm_accept".equals(action.getId()) {
-            // message.getCategory() should be the same as notificationCategory.getId()
-            // TODO
-        }
-    }
-};
-
-@Override
-protected void onResume() {
-    super.onResume();
-    // subscribe to NOTIFICATION_ACTION_TAPPED event
-    LocalBroadcastManager localBroadcastManager = LocalBroadcastManager.getInstance(this);
-    localBroadcastManager.registerReceiver(actionTappedMessageReceiver, new IntentFilter(InteractiveEvent.NOTIFICATION_ACTION_TAPPED.getKey()));
-}
-```
-
-3. Use `setNotificationCategories` method to [subscribe to custom categories](#custom-categories)
+2. Use `setNotificationCategories` method to [subscribe to custom categories](#custom-categories)
 
 ## Sending interactive notification
 
@@ -153,3 +124,32 @@ private final BroadcastReceiver actionTappedMessageReceiver = new BroadcastRecei
 
 > #### Note
 > Please note that "reply"-style actions are only available in Android 7+. However, Mobile Messaging SDK will still display these actions as buttons for Android 6 and below. In this case `NOTIFICATION_ACTION_TAPPED` event will be triggered right after user presses appropriate action button, no input fields will be shown. `NotificationAction.getInputText()` will be empty. It is on your behalf to configure appropriate behaviour for Android 6 and below: either do not add such notification action through builder or provide a separate activity or dialog to enter text.
+
+## Notification action custom handling
+[Subscribe to NOTIFICATION_ACTION_TAPPED event](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Events#notification_action_tapped) and you're all set up to test predefined categories. In the event you've subscribed to you can check which action has been chosen and act upon it:
+
+```java
+// declare action tapped message receiver
+private final BroadcastReceiver actionTappedMessageReceiver = new BroadcastReceiver() {
+
+    @Override
+    public void onReceive(Context context, Intent intent) {
+        Message message = Message.createFrom(intent.getExtras());
+        NotificationAction action = NotificationAction.createFrom(intent.getExtras());
+        NotificationCategory notificationCategory = NotificationCategory.createFrom(intent.getExtras());
+
+        if (action != null && "mm_accept".equals(action.getId()) {
+            // message.getCategory() should be the same as notificationCategory.getId()
+            // TODO
+        }
+    }
+};
+
+@Override
+protected void onResume() {
+    super.onResume();
+    // subscribe to NOTIFICATION_ACTION_TAPPED event
+    LocalBroadcastManager localBroadcastManager = LocalBroadcastManager.getInstance(this);
+    localBroadcastManager.registerReceiver(actionTappedMessageReceiver, new IntentFilter(InteractiveEvent.NOTIFICATION_ACTION_TAPPED.getKey()));
+}
+```
