@@ -104,7 +104,7 @@ NotificationAction shareAction = new NotificationAction.Builder()
         .build();
 ```
 
-Mobile Messaging SDK will trigger `NOTIFICATION_ACTION_TAPPED` event when user presses send button. You can handle this action in the same way as others and read the text using `NotificationAction.getInputText()` method.
+Mobile Messaging SDK will trigger `NOTIFICATION_ACTION_TAPPED` event when user presses send button. You can handle this action in the same way as others ([Notification Action custom handling](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Interactive-notifications#notification-action-custom-handling)) and read the text using `NotificationAction.getInputText()` method.
 
 ``` java
 private final BroadcastReceiver actionTappedMessageReceiver = new BroadcastReceiver() {
