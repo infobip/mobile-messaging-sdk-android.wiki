@@ -71,6 +71,14 @@ new NotificationSettings.Builder(this)
 .build();
 ```
 
+### Heads-up notifications
+By default SDK will show [Heads-up notifications](https://developer.android.com/guide/topics/ui/notifiers/notifications.html#Heads-up) on devices running Android 5.0+. Such notifications will only be show when the app is in background or killed. You can disable heads-up notifications using method described below.
+```java
+new NotificationSettings.Builder(this)
+.withoutHeadsUpNotifications()
+.build();
+```
+
 ## Set Notification Settings
 Constructed Notification Settings can be applied via [MobileMessaging.Builder](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-sdk/src/main/java/org/infobip/mobile/messaging/MobileMessaging.java).
 ```java
