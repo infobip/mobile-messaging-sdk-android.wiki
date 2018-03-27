@@ -29,7 +29,7 @@ new NotificationSettings.Builder(this)
 It is possible to show multiple notifications in status bar through `NotificationSettings.Builder`. By default, when new notification arrives, it shows single notification which is overwritten by the new one.
 ```java
 new NotificationSettings.Builder(this)
-.withMultipleNotifications
+.withMultipleNotifications()
 .build();
 ```
 
