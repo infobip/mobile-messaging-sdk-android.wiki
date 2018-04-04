@@ -19,6 +19,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 * [Sending messages](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Sending-messages)
 * [Geofencing API](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Geofencing-API)
 * [User data](https://github.com/infobip/mobile-messaging-sdk-android/wiki/User-data)
+* [Logout user](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Logout-user)
 * [Android Manifest components](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Android-Manifest-components)
 * [Privacy settings](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Privacy-settings)
 * [Rich notifications](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Rich-notifications)
