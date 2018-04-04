@@ -65,6 +65,7 @@ Library informs you about following events using [Event](https://github.com/info
 | [`SEEN_REPORTS_SENT`](#seen_reports_sent) | It is triggered by core module when message seen is reported. Contains the list of all reported message IDs. |
 | [`USER_DATA_REPORTED`](#user_data_reported) | It is triggered by core module when user data is successfully reported. |
 | [`NOTIFICATION_TAPPED`](#notification_tapped) | It is triggered by core module when notification is tapped. |
+| [`USER_LOGGED_OUT`](#user_logged_out) | It is triggered by core module when user is logged out. |
 
 
 Following interactive events are being reported using [InteractiveEvent](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-interactive-sdk/src/main/java/org/infobip/mobile/messaging/interactive/InteractiveEvent.java) ([interactive module](https://github.com/infobip/mobile-messaging-sdk-android/tree/master/infobip-mobile-messaging-android-interactive-sdk)) class:
@@ -199,6 +200,18 @@ Action name to subscribe to: `org.infobip.mobile.messaging.NOTIFICATION_TAPPED`.
 @Override
 public void onReceive(Context context, Intent intent) {
     Message message = Message.createFrom(intent.getExtras());
+}
+```
+
+### USER_LOGGED_OUT
+
+Action name to subscribe to: `org.infobip.mobile.messaging.USER_LOGGED_OUT`. Event bundle isn't forwarded to BroadcastReceiver, but you can implement it:
+
+```java
+@Override
+public void onReceive(Context context, Intent intent) {
+    // no extras provided within this event
+    // implement your own actions here
 }
 ```
 
