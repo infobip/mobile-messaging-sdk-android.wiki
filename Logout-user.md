@@ -17,5 +17,5 @@ You can receive logged out status using two methods:
 Application users can (and probably should) be logged out if the app is meeting all the conditions below: 
 * you're syncing user data to our server
 * your application has logout option
-* you don't want new logged in user to be targeted by other user's data, e.g. first name
+* you don't want new logged in user to be targeted by other user's data (e.g. first name) and personalized messages 
 * you want logged out user to still receive broadcast notifications (if not, you need to [disable push registration](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-to-completely-stop-or-start-receiving-push-messages#disabling-the-push-registration))
