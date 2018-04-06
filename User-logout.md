@@ -6,7 +6,7 @@ MobileMessaging.getInstance(context).logout();
 
 method, meaning that the push registration along with device specific data will remain, but user's data (such as first name, custom data, etc.) will be wiped out on both mobile device and server sides.
 
-If you log out some user, there is no mechanism and no need to log him in again since he's always subscribed for broadcast notifications from your app, but you might want to sync new user data to use different target messages for this user differently.
+If you log out some user, there is no mechanism and no need to log him in again since he's already subscribed for broadcast notifications from your app, but you might want to sync new user's data that can be used for personalized targeting.
 
 ### Receiving user logged out status
 
