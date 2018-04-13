@@ -1,4 +1,4 @@
-By using Custom Payload you can send custom data together with regular push messages from [New Campaign page](https://portal.infobip.com/push/campaigns/new) on Customer portal. The custom payload can be made of key-value pairs:
+By using Custom Payload you can send custom data together with broadcast push messages from [New Broadcast page](https://portal.infobip.com/communications/broadcast/create) on Portal. The custom payload can be made of key-value pairs:
 
 <center><img src="images/CustomPayloadKeyValue.png?raw=true" alt="CUP Settings"/></center>
 
@@ -21,10 +21,10 @@ private final BroadcastReceiver messageReceiver = new BroadcastReceiver() {
         // extract your custom data
         JSONObject customPayload = message.getCustomPayload();
         if (customPayload != null) {
-            final String uri = customPayload.optString("uri", "");
+            final String url = customPayload.optString("url", "");
             final String dish = customPayload.optString("dish", "");
 
-            Log.d("CustomPayload", String.format("dish is: %s, uri is: %s", uri, dish));
+            Log.d("CustomPayload", String.format("dish is: %s, url is: %s", url, dish));
         }
     }
 }

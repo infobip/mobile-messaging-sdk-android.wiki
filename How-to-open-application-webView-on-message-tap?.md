@@ -86,7 +86,7 @@ public class WebViewActivity extends AppCompatActivity {
     }
 }
 ```
-3. Now you can send push message with custom payload and "url" field through [api](https://dev.infobip.com/docs/send-push-notifications) or [portal](https://portal.infobip.com/push)
+3. Now you can send push message with custom payload and "url" field through [api](https://dev.infobip.com/docs/send-push-notifications) or [portal](https://portal.infobip.com/broadcast)
 ```javascript
 "customPayload":{
    "url": "http://infobip.com/"

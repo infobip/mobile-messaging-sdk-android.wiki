@@ -2,9 +2,9 @@ Mobile messaging platform enables you to attach an image URL to notification sin
 
 ## Send rich notification
 
-In order to receive images through Push within Notification Centre, you need to create a [New Campaign](https://portal.infobip.com/push/campaigns/new) on Customer portal or [send a message](https://dev.infobip.com/docs/send-push-notifications) through Push API with `contentUrl` parameter.
+In order to receive images through Push within Notification Centre, you need to create a [New Campaign](https://portal.infobip.com/communications/broadcast/create) on Portal or [send a message](https://dev.infobip.com/docs/send-push-notifications) through Push API with `contentUrl` parameter.
 
-Creating campaign on Customer Portal:
+Creating campaign on Portal:
 
 <center><img src="images/RichNotifCUP.png?raw=true" alt="Rich notification - CUP"/></center>
 

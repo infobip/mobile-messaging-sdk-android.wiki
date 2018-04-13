@@ -4,8 +4,8 @@ This guide will help you get up and running with the example application provide
 
 1. Download latest version of [Mobile Messaging SDK for Android](https://github.com/infobip/mobile-messaging-sdk-android/archive/master.zip).
 2. Prepare your Google Cloud Messaging credentials as described in [Google Cloud Messaging Guide](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Google-Cloud-Messaging-guide).
-3. Prepare your [Infobip account](https://portal.infobip.com/push/) to get your Application Code:
-    1. [Create new application](https://dev.infobip.com/v1/docs/push-introduction-create-app) on Infobip Push portal.
+3. Prepare your [Infobip account](https://portal.infobip.com/) to get your Application Code:
+    1. [Create new application](https://dev.infobip.com/push-messaging/create-application) on Infobip Push portal.
     2. Navigate to your Application where you will get the Application Code.
     3. Mark the "Available on Android" checkbox.
     4. Insert previously obtained GCM Server Key.

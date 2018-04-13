@@ -118,8 +118,8 @@ userData.setCustomUserData(customDataMap);
 MobileMessaging.getInstance(this).syncUserData(userData);
 ```
 
-With this data, you can segment users by using Smart Lists and target them by their subscriptions:
-<center><img src="https://github.com/infobip/mobile-messaging-sdk-android/wiki/images/TargetSubscriptions.png" alt="Create a Smart List"/></center>
+With this data, you can segment users by using [Segments](https://portal.infobip.com/people/segments) and target them by their subscriptions:
+<center><img src="https://github.com/infobip/mobile-messaging-sdk-android/wiki/images/TargetSubscriptions.png" alt="Create a Segment"/></center>
 
 ## User data storage
 By default, user data is stored on a device, so it can be available even when the device is offline. Also, we store unreported user data, so we can automatically retry sending it to our server.

@@ -1,6 +1,6 @@
 # Welcome to the Android Mobile Messaging wiki!
 
-Mobile Messaging SDK is designed and developed to easily enable push notification channel in your mobile application. In almost no time of implementation you get push notification in your application and access to the features of [Infobip IP Messaging Platform](https://portal.infobip.com/push/).
+Mobile Messaging SDK is designed and developed to easily enable push notification channel in your mobile application. In almost no time of implementation you get push notification in your application and access to the features of [Infobip IP Messaging Platform](https://portal.infobip.com).
 
 ## Getting started guides
 * [Quick start guide](https://github.com/infobip/mobile-messaging-sdk-android#quick-start-guide)
