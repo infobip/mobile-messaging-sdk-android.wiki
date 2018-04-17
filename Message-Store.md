@@ -80,7 +80,7 @@ MobileMessaging mobileMessaging = new MobileMessaging.Builder(application)
 ### Sorting messages
 Sorting is not done by default in [SQLiteMessageStore](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-sdk/src/main/java/org/infobip/mobile/messaging/storage/SQLiteMessageStore.java) and also not implied to be done in any custom message store.
 
-But `Message` object implements [Comparable](https://docs.oracle.com/javase/7/docs/api/java/lang/Comparable.html) interface and messages are compared by the time they were sent. It means that sorting of messages can be done as easy as:
+At the same time `Message` object implements [Comparable](https://docs.oracle.com/javase/7/docs/api/java/lang/Comparable.html) interface and messages are compared by the time they were sent. It means that sorting of messages by sent time can be done as easy as:
 ```
 List<Message> messages = messageStore.findAll(context);
 Collections.sort(messages);
