@@ -34,4 +34,4 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 * [How to use custom notification sound?](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-to-use-custom-notification-sound%3F)
 
 ## Troubleshooting and possible errors
-* [Troubleshooting](https://github.com/infobip/mobile-messaging-sdk-android/wiki/FAQ#troubleshooting)
+* [Troubleshooting](https://github.com/infobip/mobile-messaging-sdk-android/wiki/troubleshooting)
