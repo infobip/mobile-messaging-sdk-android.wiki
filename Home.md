@@ -32,3 +32,6 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 * [How to open application webView on message tap?](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-to-open-application-webView-on-message-tap%3F)
 * [How can I use "deeplink" from custom payload to land user to a particular app page?](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-can-I-use-%22deeplink%22-from-custom-payload-to-land-user-to-a-particular-app-page%3F)
 * [How to use custom notification sound?](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-to-use-custom-notification-sound%3F)
+
+## Troubleshooting and possible errors
+* [Troubleshooting](https://github.com/infobip/mobile-messaging-sdk-android/wiki/FAQ#troubleshooting)
