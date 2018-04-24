@@ -44,7 +44,7 @@ MobileChat.getInstance(context).chatView().show();
 
 It will immediately open chat view activity on top of current activity:
 
-<img src="images/ChatView.png?raw=true" alt="Chat View in Android" style="width: 300px;"/>
+<img src="images/ChatView.png?raw=true" alt="Chat View in Android" width="300px"/>
 
 ## Customizing chat view
 
@@ -115,7 +115,7 @@ MobileChat.getInstance(context).chatView()
 
 Message that contains any of categories will be rendered into message with buttons in chat view with maximum of 2 buttons. Below is the example for custom category to offer your product to a user:
 
-<img src="images/MessageWithAction.png?raw=true" alt="Chat View in Android" style="width: 300px;"/>
+<img src="images/MessageWithAction.png?raw=true" alt="Chat View in Android" width="300px"/>
 
 ### Sending messages with categories from your server
 
