@@ -55,31 +55,43 @@ Library informs you about following events using [Event](https://github.com/info
 
 | Event name | Description |
 | --- | --- |
-| [`REGISTRATION_ACQUIRED`](#registration_acquired) | It is triggered by core module when GCM registration token is received (invoked each time library checks for token changes). Contains the GCM registration token. | 
-| [`REGISTRATION_CREATED`](#registration_created) | It is triggered by core module when GCM registration token successfully stored on the registration server. Contains the GCM registration token and Infobip device application instance ID (which identifies every application instance). |
-| [`MESSAGE_RECEIVED`](#message_received) | It is triggered by core module when message is received. Contains the received message information. |
-| [`MESSAGES_SENT`](#messages_sent) | It is triggered by core module when messages are sent to MO service. Contains information and about each sent message. |
-| [`API_COMMUNICATION_ERROR`](#api_communication_error) | It is triggered by core module on every error returned by API. Contains the exception information. |
-| [`API_PARAMETER_VALIDATION_ERROR`](#api_parameter_validation_error) | It is triggered by code module if error happens during validation of parameters. Contains information about which parameter was not verified and information about exception. |
-| [`DELIVERY_REPORTS_SENT`](#delivery_reports_sent) | It is triggered by core module when message delivery is reported. Contains the list of all reported message IDs. |
-| [`SEEN_REPORTS_SENT`](#seen_reports_sent) | It is triggered by core module when message seen is reported. Contains the list of all reported message IDs. |
-| [`USER_DATA_REPORTED`](#user_data_reported) | It is triggered by core module when user data is successfully reported. |
-| [`NOTIFICATION_TAPPED`](#notification_tapped) | It is triggered by core module when notification is tapped. |
-| [`USER_LOGGED_OUT`](#user_logged_out) | It is triggered by core module when user is logged out. |
+| [`REGISTRATION_ACQUIRED`](#registration_acquired) | Triggered by core module when GCM registration token is received (invoked each time library checks for token changes). Contains the GCM registration token. | 
+| [`REGISTRATION_CREATED`](#registration_created) | Triggered by core module when GCM registration token successfully stored on the registration server. Contains the GCM registration token and Infobip device application instance ID (which identifies every application instance). |
+| [`MESSAGE_RECEIVED`](#message_received) | Triggered by core module when message is received. Contains the received message information. |
+| [`MESSAGES_SENT`](#messages_sent) | Triggered by core module when messages are sent to MO service. Contains information and about each sent message. |
+| [`API_COMMUNICATION_ERROR`](#api_communication_error) | Triggered by core module on every error returned by API. Contains the exception information. |
+| [`API_PARAMETER_VALIDATION_ERROR`](#api_parameter_validation_error) | Triggered by code module if error happens during validation of parameters. Contains information about which parameter was not verified and information about exception. |
+| [`DELIVERY_REPORTS_SENT`](#delivery_reports_sent) | Triggered by core module when message delivery is reported. Contains the list of all reported message IDs. |
+| [`SEEN_REPORTS_SENT`](#seen_reports_sent) | Triggered by core module when message seen is reported. Contains the list of all reported message IDs. |
+| [`USER_DATA_REPORTED`](#user_data_reported) | Triggered by core module when user data is successfully reported. |
+| [`NOTIFICATION_TAPPED`](#notification_tapped) | Triggered by core module when notification is tapped. |
+| [`USER_LOGGED_OUT`](#user_logged_out) | Triggered by core module when user is logged out. |
 
 
 Following interactive events are being reported using [InteractiveEvent](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-interactive-sdk/src/main/java/org/infobip/mobile/messaging/interactive/InteractiveEvent.java) ([interactive module](https://github.com/infobip/mobile-messaging-sdk-android/tree/master/infobip-mobile-messaging-android-interactive-sdk)) class:
 
 | InteractiveEvent name | Description |
 | --- | --- |
-| [`NOTIFICATION_ACTION_TAPPED`](#notification_action_tapped) | It is triggered by core module when notification action is tapped. |
+| [`NOTIFICATION_ACTION_TAPPED`](#notification_action_tapped) | Triggered by core module when notification action is tapped. |
+
 
 Following geo events are being reported using [GeoEvent](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-geo-sdk/src/main/java/org/infobip/mobile/messaging/geo/GeoEvent.java) ([geo module](https://github.com/infobip/mobile-messaging-sdk-android/tree/master/infobip-mobile-messaging-android-geo-sdk)) class:
 
 | GeoEvent name | Description |
 | --- | --- |
-| [`GEOFENCE_AREA_ENTERED`](#geofence_area_entered) | It is triggered by geo module when monitored geo area is entered. |
-| [`GEOFENCE_EVENTS_REPORTED`](#geofence_events_reported) | It is triggered by geo module when geofence events are reported to the server. |
+| [`GEOFENCE_AREA_ENTERED`](#geofence_area_entered) | Triggered by geo module when monitored geo area is entered. |
+| [`GEOFENCE_EVENTS_REPORTED`](#geofence_events_reported) | Triggered by geo module when geofence events are reported to the server. |
+
+
+Following chat events are being reported using [ChatEvent](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-chat-sdk/src/main/java/org/infobip/mobile/messaging/chat/ChatEvent.java) ([chat module](https://github.com/infobip/mobile-messaging-sdk-android/tree/master/infobip-mobile-messaging-android-chat-sdk)) class:
+
+| ChatEvent name | Parameters | Description |
+| --- | --- | --- |
+| `CHAT_MESSAGE_RECEIVED` | `ChatMessage.createFrom(intent)` | Triggered by chat module when the message is received by the SDK. |
+| `CHAT_MESSAGE_SENT` | `ChatMessage.createFrom(intent)` | Triggered by chat module when the message is sent by the SDK. |
+| `CHAT_MESSAGE_TAPPED` | `ChatMessage.createFrom(intent)` | Triggered by chat module when notification for particular message is tapped by user. |
+| `CHAT_MESSAGE_VIEW_ACTION_TAPPED` | `ChatMessage.createFrom(intent)`, `intent.getStringExtra(EXTRA_ACTION_ID)` | Triggered by chat module when user presses a button on a particular message inside chat view. |
+| `CHAT_USER_INFO_SYNCHRONIZED` | `n/a` | Triggered by chat module when user profile is synchronized with servers. |
 
 
 ## Examples
