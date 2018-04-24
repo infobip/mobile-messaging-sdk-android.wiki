@@ -24,6 +24,9 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 * [Privacy settings](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Privacy-settings)
 * [Rich notifications](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Rich-notifications)
 * [Interactive notifications](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Interactive-notifications)
+* [Chat](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Chat)
+  - [Built-in Chat UI](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Chat#built-in-chat-ui)
+  - [Mobile Chat Android APIs](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Chat#mobile-chat-android-apis)
 
 ## FAQ
 * [How to display messages when app is running in the foreground?](https://github.com/infobip/mobile-messaging-sdk-android/wiki/FAQ#how-can-i-disable-displaying-notifications-when-application-is-in-foreground)
