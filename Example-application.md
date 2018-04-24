@@ -37,6 +37,6 @@ In order to run one of the flavours, select `{flavour}Debug` or `{flavour}Releas
 
 Use `chatDebug` or `chatRelease` for debug and release configurations accordingly. Once application starts, you will be able to send and receive messages.
 
-<img src="images/ExampleScreen.png" alt="Mobile Chat Example" style="width: 300px;"/>
+<img src="images/ExampleScreen.png" alt="Mobile Chat Example" width="300px"/>
 
 You can use Chat HTTP APIs to receive messages in your backend and send messages from your backend. Use copy button at the top right corner of the application to copy Push Registration ID to clipboard and to use it for targeting this device. All communication between your backend and this device will be stored on device. 
