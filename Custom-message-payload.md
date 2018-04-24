@@ -1,4 +1,4 @@
-By using Custom Payload you can send custom data together with broadcast push messages from [New Broadcast page](https://portal.infobip.com/communications/broadcast/create) on Portal. The custom payload can be made of key-value pairs:
+By using Custom Payload you can send custom data together with broadcast push messages from [New Broadcast campaign page](https://portal.infobip.com/communications/broadcast/create) on Portal. The custom payload can be made of key-value pairs:
 
 <center><img src="images/CustomPayloadKeyValue.png?raw=true" alt="CUP Settings"/></center>
 
