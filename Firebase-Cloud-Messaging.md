@@ -11,7 +11,7 @@ Firebase Cloud Messaging is a cross-platform cloud messaging service which allow
 3. Once new project is created, choose "Add Firebase to your Android app" on the overview screen.
 <center><img src="images/FirebaseConsoleChooseAndroid.png?raw=true" alt="Choose Android"/></center>
 
-4. Enter package name of your Android application and press "Add app".
+4. Enter package name of your Android application and press "Register app".
 <center><img src="images/FirebaseConsoleAndroidDetails.png?raw=true" alt="Enter Android project details"/></center>
 
 5. Now your Android app is added to Firebase Console, you can skip next screen.
