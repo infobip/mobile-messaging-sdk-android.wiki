@@ -12,8 +12,6 @@ dependencies {
 ### Send message
 After that, you just need to send a message using HTTP API or Portal and turn on in-app notification within notification settings of the message. Then the library will automatically display this message when user opens the app.
 
-<img src="images/InAppDialog.png?raw=true" alt="In app dialog in Android" width="300px"/>
-
 ## Behaviour
 In-app alert is displayed only for the last received message with in-app enabled. If the sent notification didn’t have any category, in-app alert will be shown with default actions: “Cancel”, “Open”. For interactive notifications, category actions will be displayed.
 
