@@ -1,4 +1,5 @@
-In-app notifications are alerts shown in foreground when user opens the app. Supported since 1.13.0.
+In-app notifications are alerts shown in foreground when user opens the app. 
+Supported since 1.13.0.
 
 ## Usage
 ### Include interactive module
