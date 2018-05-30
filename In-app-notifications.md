@@ -13,6 +13,43 @@ dependencies {
 ### Send message
 After that, you just need to send a message using HTTP API or Portal and turn on in-app notification within notification settings of the message. Then the library will automatically display this message when user opens the app.
 
+### Handle pressed actions
+[Subscribe to NOTIFICATION_ACTION_TAPPED event](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Events#notification_action_tapped) and you're all set up to test pressed actions.
+If the sent notification didn’t have any category, in-app alert will be shown with default actions (localized texts): 
+
+| Action | Action ID | Foreground |
+| --- | --- | --- |
+| `Cancel` | `mm_cancel` | false |
+| `Open` | `mm_open` | true |
+
+For [interactive notifications](#interactive-notifications), actions defined for category will be displayed.
+
+In the event you've subscribed to you can check which action has been chosen and act upon it:
+
+```java
+// declare action tapped message receiver
+private final BroadcastReceiver actionTappedMessageReceiver = new BroadcastReceiver() {
+
+    @Override
+    public void onReceive(Context context, Intent intent) {
+        Message message = Message.createFrom(intent.getExtras());
+        NotificationAction action = NotificationAction.createFrom(intent.getExtras());
+
+        if (action != null && "mm_open".equals(action.getId()) {
+            // TODO my business logic
+        }
+    }
+};
+
+@Override
+protected void onResume() {
+    super.onResume();
+    // subscribe to NOTIFICATION_ACTION_TAPPED event
+    LocalBroadcastManager localBroadcastManager = LocalBroadcastManager.getInstance(this);
+    localBroadcastManager.registerReceiver(actionTappedMessageReceiver, new IntentFilter(InteractiveEvent.NOTIFICATION_ACTION_TAPPED.getKey()));
+}
+```
+
 ## Behaviour
 In-app alert is displayed only for the last received message with in-app enabled. If the sent notification didn’t have any category, in-app alert will be shown with default actions: “Cancel”, “Open”. For [interactive notifications](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Interactive-notifications), actions defined for category will be displayed.
 
