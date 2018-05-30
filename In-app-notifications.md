@@ -22,7 +22,7 @@ If the sent notification didn’t have any category, in-app alert will be shown 
 | `Cancel` | `mm_cancel` | false |
 | `Open` | `mm_open` | true |
 
-For [interactive notifications](#interactive-notifications), actions defined for category will be displayed.
+For [interactive notifications](#interactive-notifications), actions defined for category will be used.
 
 In the event you've subscribed to you can check which action has been chosen and act upon it:
 
@@ -52,6 +52,13 @@ protected void onResume() {
 
 ## Behaviour
 In-app alert is displayed only for the last received message with in-app enabled. If the sent notification didn’t have any category, in-app alert will be shown with default actions: “Cancel”, “Open”. For [interactive notifications](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Interactive-notifications), actions defined for category will be displayed.
+
+Button text color on in-app dialog is managed by style attribute `colorAccent`, such as:
+```xml
+<style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
+    <item name="colorAccent">@color/colorAccent</item>
+</style>
+```
 
 ### In-app with default actions
 <img src="images/InAppDefaultActionsAndroid.png?raw=true" alt="In app dialog with default actions in Android" width="300px"/>
