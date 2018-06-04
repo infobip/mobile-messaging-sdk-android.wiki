@@ -114,8 +114,8 @@ Action name to subscribe to: `org.infobip.mobile.messaging.REGISTRATION_CREATED`
 ```java
 @Override
 public void onReceive(Context context, Intent intent) {
-    String registrationId = intent.getStringExtra(BroadcastParameter.EXTRA_GCM_TOKEN);
-    String deviceApplicationInstanceId = intent.getStringExtra(BroadcastParameter.EXTRA_INFOBIP_ID);
+    String gcmRegistrationToken = intent.getStringExtra(BroadcastParameter.EXTRA_GCM_TOKEN);
+    String pushRegistrationId = intent.getStringExtra(BroadcastParameter.EXTRA_INFOBIP_ID);
 }
 ```
 
