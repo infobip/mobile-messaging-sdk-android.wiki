@@ -15,10 +15,12 @@ MobileMessaging.getInstance(context).setAsPrimaryDevice(isPrimary, new ResultLis
     }
 });
 ```
-Or handle an event: [PRIMARY_CHANGED](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Events#primary_changed).
 
 ### Getting current setting
 Retrieving current value of the primary setting is also possible through API:
 ```java
 boolean isPrimary = MobileMessaging.getInstance(context).isPrimaryDevice();
 ```
+
+### Handling changes on server
+SDK will triggers an event whenever the setting changes on a server: [PRIMARY_CHANGED](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Events#primary_changed).
