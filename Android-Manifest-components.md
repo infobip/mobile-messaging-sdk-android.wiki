@@ -27,34 +27,50 @@ All required components are included into library manifest and manifest merger s
         <!-- Mobile Messaging components -->
         
         <receiver
-                android:name="org.infobip.mobile.messaging.gcm.MobileMessagingGcmReceiver"
-                android:exported="true"
-                android:permission="com.google.android.c2dm.permission.SEND" >
+            android:name="org.infobip.mobile.messaging.gcm.MobileMessagingGcmReceiver"
+            android:exported="true"
+            android:permission="com.google.android.c2dm.permission.SEND">
             <intent-filter>
                 <action android:name="com.google.android.c2dm.intent.RECEIVE" />
             </intent-filter>
         </receiver>
-        
+
         <service
-                android:name="org.infobip.mobile.messaging.gcm.MobileMessagingGcmIntentService"
-                android:permission="android.permission.BIND_JOB_SERVICE"
-                android:exported="false">
-        </service>
-        
-        <service
-                android:name="org.infobip.mobile.messaging.gcm.MobileMessagingInstanceIDListenerService"
-                android:exported="false">
-                <intent-filter>
-                    <action android:name="com.google.android.gms.iid.InstanceID"/>
-                    <action android:name="com.google.android.c2dm.intent.REGISTRATION"/>
-                </intent-filter>
+            android:name="org.infobip.mobile.messaging.gcm.MobileMessagingGcmIntentService"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:exported="false" >
         </service>
 
+        <service
+            android:name="org.infobip.mobile.messaging.gcm.MobileMessagingInstanceIDListenerService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.android.gms.iid.InstanceID" />
+                <!-- Intent filter is for pre-4.4 KitKat devices -->
+                <action android:name="com.google.android.c2dm.intent.REGISTRATION" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name="org.infobip.mobile.messaging.platform.MobileMessagingJobService"
+            android:enabled="false"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
         <receiver android:name="org.infobip.mobile.messaging.notification.NotificationTapReceiver" />
+
+        <receiver
+            android:name="org.infobip.mobile.messaging.MobileMessagingConnectivityReceiver"
+            android:enabled="false"
+            android:exported="false">
+            <intent-filter>
+                <!-- Intent filter is for pre-7.0 Nougat devices -->
+                <action android:name="android.net.conn.CONNECTIVITY_CHANGE" />
+            </intent-filter>
+        </receiver>
         
         <!-- /Mobile Messaging components -->
-        
-        
+     
     </application>
 </manifest>
 ```
