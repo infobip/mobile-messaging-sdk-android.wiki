@@ -67,6 +67,7 @@ Library informs you about following events using [Event](https://github.com/info
 | [`NOTIFICATION_TAPPED`](#notification_tapped) | Triggered by core module when notification is tapped. |
 | [`USER_LOGGED_OUT`](#user_logged_out) | Triggered by core module when user is logged out. |
 | [`GOOGLE_PLAY_SERVICES_ERROR`](#google_play_services_error) | Triggered when google play services are unavailable on the device. |
+| [`PRIMARY_CHANGED`](#primary_changed) | Triggered when the primary setting is changed on server for the current device. |
 
 
 Following interactive events are being reported using [InteractiveEvent](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-interactive-sdk/src/main/java/org/infobip/mobile/messaging/interactive/InteractiveEvent.java) ([interactive module](https://github.com/infobip/mobile-messaging-sdk-android/tree/master/infobip-mobile-messaging-android-interactive-sdk)) class:
@@ -216,6 +217,17 @@ public void onReceive(Context context, Intent intent) {
 }
 ```
 You will be able to use this error code to build and error dialog for the error. For more details refer to: https://developers.google.com/android/reference/com/google/android/gms/common/GoogleApiAvailability.html#isUserResolvableError(int)
+
+### PRIMARY_CHANGED
+
+Action name to subscribe to: `org.infobip.mobile.messaging.PRIMARY_CHANGED`. Receiving event data in BroadcastReceiver:
+
+```java
+@Override
+public void onReceive(Context context, Intent intent) {
+    boolean isPrimary = intent.getBooleanExtra(BroadcastParameter.EXTRA_IS_PRIMARY);
+}
+```
 
 ### NOTIFICATION_TAPPED
 
