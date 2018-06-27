@@ -1,0 +1,22 @@
+Single user profile on Infobip Portal can have one or more mobile devices with the application installed. You might want to mark one of such devices as a primary device and send push messages only to this device (i.e. receive bank authorization codes only on one device). For this particular use-case you can use APIs provided by Mobile Messaging SDK:
+
+Set primary to **true** or **false** for the current device:
+```java
+MobileMessaging.getInstance(context).setAsPrimaryDevice(true);
+```
+
+Or if you care about the result of operation, you can use a method with a callback:
+```java
+MobileMessaging.getInstance(context).setAsPrimaryDevice(isPrimary, new ResultListener<Void>() {
+    @Override
+    public void onResult(Void result) {
+        // handle result here
+    }
+});
+```
+Or handle an event: [PRIMARY_CHANGED](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Events#primary_changed).
+
+Retrieving current value of the primary setting is also possible through API:
+```java
+boolean isPrimary = MobileMessaging.getInstance(context).isPrimaryDevice();
+```
