@@ -10,7 +10,7 @@ Or if you care about the result of operation, you can use a method with a callba
 MobileMessaging.getInstance(context).setAsPrimaryDevice(isPrimary, new ResultListener<Void>() {
     @Override
     public void onResult(Void result) {
-        // handle result here
+        // setting is updated on server
     }
 });
 ```
