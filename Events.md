@@ -66,6 +66,7 @@ Library informs you about following events using [Event](https://github.com/info
 | [`USER_DATA_REPORTED`](#user_data_reported) | Triggered by core module when user data is successfully reported. |
 | [`NOTIFICATION_TAPPED`](#notification_tapped) | Triggered by core module when notification is tapped. |
 | [`USER_LOGGED_OUT`](#user_logged_out) | Triggered by core module when user is logged out. |
+| [`GOOGLE_PLAY_SERVICES_ERROR`](#google_play_services_error) | Triggered when google play services are unavailable on the device. |
 
 
 Following interactive events are being reported using [InteractiveEvent](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-interactive-sdk/src/main/java/org/infobip/mobile/messaging/interactive/InteractiveEvent.java) ([interactive module](https://github.com/infobip/mobile-messaging-sdk-android/tree/master/infobip-mobile-messaging-android-interactive-sdk)) class:
@@ -203,6 +204,18 @@ public void onReceive(Context context, Intent intent) {
     UserData userData = UserData.createFrom(intent.getExtras());
 }
 ```
+
+### GOOGLE_PLAY_SERVICES_ERROR
+
+Action name to subscribe to: `org.infobip.mobile.messaging.GOOGLE_PLAY_SERVICES_ERROR`. Receiving event data in BroadcastReceiver:
+
+```java
+@Override
+public void onReceive(Context context, Intent intent) {
+    int playServicesErrorCode = intent.getIntExtra(BroadcastParameter.EXTRA_PLAY_SERVICES_ERROR_CODE);
+}
+```
+You will be able to use this error code to build and error dialog for the error. For more details refer to: https://developers.google.com/android/reference/com/google/android/gms/common/GoogleApiAvailability.html#isUserResolvableError(int)
 
 ### NOTIFICATION_TAPPED
 
