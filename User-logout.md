@@ -9,6 +9,7 @@ method, meaning that the push registration along with device specific data will 
 If you log out some user, there is no mechanism and no need to log him in again since he's already subscribed for broadcast notifications from your app, but you might want to sync new user's data that can be used for personalized targeting.
 
 Feature is provided since MM SDK version [1.11.0](https://github.com/infobip/mobile-messaging-sdk-android/releases).
+<br>
 Logout in offline mode is supported since MM SDK version [1.14.8](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/1.14.8)
 
 ### Receiving user logged out status
