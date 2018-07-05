@@ -1,4 +1,9 @@
 ## How to display messages when app is running in the foreground?
+
+### Using built-in in-app feature
+Mobile Messaging SDK has a built-in logic to display in-app messages with a minimum development effort, more details here: [In-app notifications](https://github.com/infobip/mobile-messaging-sdk-android/wiki/In-app-notifications)
+
+### Writing custom handler
 MobileMessaging library provides ```NotificationSettings``` configuration class which configures how notification will look like if the library is displaying it. To display messages when app is running in the foreground, you have to:
 
 1. Disable displaying foreground notifications by calling ```withoutForegroundNotification()``` method:
