@@ -25,4 +25,12 @@ boolean isPrimary = MobileMessaging.getInstance(context).isPrimaryDevice();
 ```
 
 ### Handling changes on server
-SDK will triggers an event whenever the setting changes on a server: [PRIMARY_CHANGED](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Events#primary_changed).
+SDK will trigger an event whenever the setting changes on a server: [PRIMARY_CHANGED](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Events#primary_changed).
+
+It is also possible to force re-sync with server if you want to reflect the most recent changes in UI. In this case you will have to first call following method:
+```java
+MobileMessaging.getInstance(context).syncPrimaryDeviceSettingWithServer();
+```
+And then wait for the corresponding [PRIMARY_CHANGED](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Events#primary_changed) event and update UI accordingly.
+
+> Note that multiple calls to re-sync API will not necessarily result in multiple calls to the server. SDK will internally throttle multiple invocations if they were done in a short period of time. Number of calls to the server will also be potentially reduced.
