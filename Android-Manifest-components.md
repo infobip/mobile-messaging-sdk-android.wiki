@@ -70,6 +70,8 @@ All required components are included into library manifest and manifest merger s
             </intent-filter>
         </receiver>
         
+         <receiver android:name="org.infobip.mobile.messaging.interactive.notification.NotificationActionTapReceiver" />
+
         <!-- /Mobile Messaging components -->
      
     </application>
@@ -140,15 +142,3 @@ All required components are included into library manifest and manifest merger s
 </manifest>
 ```
 **NOTE:** [RECEIVE_BOOT_COMPLETED](https://developer.android.com/reference/android/Manifest.permission.html#RECEIVE_BOOT_COMPLETED) permission is required in order to properly handle delayed monitoring of geofencing campaigns on a device.
-
-# Interactive
-```xml  
-<manifest>
-    <application>
-
-        <receiver android:name="org.infobip.mobile.messaging.interactive.notification.NotificationActionTapReceiver" />
-
-    </application>
-
-</manifest>
-```
