@@ -56,6 +56,16 @@ Display of interactive notifications with predefined categories in notification 
 > ### Note
 > Mobile Messaging SDK provides localization for action button titles of predefined categories. Titles are localized for the following languages: Arabic, Czech, Danish, German, English, Spanish (Latin America), Spanish, Finnish, French, Hebrew, Croatian, Hungarian, Indonesian, Italian, Japanese, Korean, Malay, Norwegian, Dutch, Polish, Portuguese (Portugal), Portuguese, Romanian, Russian, Slovak, Swedish, Thai, Turkish, Vietnamese, Chinese (Simplified), Chinese (Traditional), Hindi.
 
+> ### Note
+> You can exclude unnecessary resources from your application if you don't use predefined notification actions:
+> ```
+> compile ('org.infobip.mobile.messaging.api:infobip-mobile-messaging-android-sdk:1.+@aar') {
+>    transitive = true;
+>    exclude group: 'org.infobip.mobile.messaging.api', module: 'infobip-mobile-messaging-android-resources' 
+> }
+> ```
+> All localized strings and additional icons will be excluded from your application and predefined actions won't be available.
+
 ## Custom categories
 
 Setting up custom categories enables you to configure interactive notification categories along with their actions. 
