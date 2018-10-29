@@ -27,29 +27,18 @@ All required components are included into library manifest and manifest merger s
  
         <!-- Mobile Messaging components -->
         
-        <receiver
-            android:name="org.infobip.mobile.messaging.gcm.MobileMessagingGcmReceiver"
-            android:exported="true"
-            android:permission="com.google.android.c2dm.permission.SEND">
-            <intent-filter>
-                <action android:name="com.google.android.c2dm.intent.RECEIVE" />
-            </intent-filter>
-        </receiver>
-
         <service
-            android:name="org.infobip.mobile.messaging.gcm.MobileMessagingGcmIntentService"
-            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:name="org.infobip.mobile.messaging.cloud.firebase.MobileMessagingFirebaseService"
             android:exported="false" >
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT"/>
+            </intent-filter>
         </service>
 
         <service
-            android:name="org.infobip.mobile.messaging.gcm.MobileMessagingInstanceIDListenerService"
-            android:exported="false">
-            <intent-filter>
-                <action android:name="com.google.android.gms.iid.InstanceID" />
-                <!-- Intent filter is for pre-4.4 KitKat devices -->
-                <action android:name="com.google.android.c2dm.intent.REGISTRATION" />
-            </intent-filter>
+            android:name="org.infobip.mobile.messaging.cloud.MobileMessagingCloudService"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:exported="false" >
         </service>
 
         <service
