@@ -37,6 +37,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 * [How can I use "deeplink" from custom payload to land user to a particular app page?](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-can-I-use-%22deeplink%22-from-custom-payload-to-land-user-to-a-particular-app-page%3F)
 * [How to use custom notification sound?](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-to-use-custom-notification-sound%3F)
 * [How do I get Infobip's unique (push registration) ID?](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-do-I-get-Infobip's-unique-(push-registration)-ID%3F)
+* [How can I achieve handling by Infobip's Firebase and my Firebase messaging service?](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-can-I-achieve-handling-by-Infobip's-Firebase-and-my-Firebase-messaging-service%3F)
 
 ## Troubleshooting and possible errors
 * [Troubleshooting](https://github.com/infobip/mobile-messaging-sdk-android/wiki/troubleshooting)
