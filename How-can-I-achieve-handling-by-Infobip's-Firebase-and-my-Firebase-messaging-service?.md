@@ -1,4 +1,4 @@
-Let's assume that you use FCM to process push from native backend and you don't want to migrate all the code to use Infobip. In that case you have your own service that extends `FirebaseMessagingService`. Infobip's SDK also extends the same service and if your service is registered in manifest, Infobip's service won't be used for message handling (won't be able to receive notifications). 
+Let's assume that you use FCM to process push from native backend and you don't want to migrate all the code to use Infobip but there's still some use case where you want to send notifications directly to Firebase. In that case you have your own service that extends `FirebaseMessagingService`. Infobip's SDK also extends the same service and if your service is registered in manifest, Infobip's service won't be used for message handling (won't be able to receive notifications). 
 
 To solve this issue implement the following code in your Firebase messaging service:
 
