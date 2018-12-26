@@ -47,7 +47,7 @@ public class MyActivity extends AppCompatActivity {
         new IntentFilter(Event.MESSAGE_RECEIVED.getKey()));
         isReceiverRegistered = true;
     }
-}}
+}
 ```
 
 ## Event list
@@ -56,7 +56,8 @@ Library informs you about following events using [Event](https://github.com/info
 | Event name | Description |
 | --- | --- |
 | [`REGISTRATION_ACQUIRED`](#registration_acquired) | Triggered by core module when GCM registration token is received (invoked each time library checks for token changes). Contains the GCM registration token. | 
-| [`REGISTRATION_CREATED`](#registration_created) | Triggered by core module when GCM registration token successfully stored on the registration server. Contains the GCM registration token and Infobip device application instance ID (which identifies every application instance). |
+| [`INSTALLATION_CREATED`](#installation_created) | Triggered by core module when GCM registration token successfully stored on the registration server and the installation is created on a server. |
+| [`INSTALLATION_UPDATED`](#installation_updated) | Triggered by core module when installation is updated on a server. |
 | [`MESSAGE_RECEIVED`](#message_received) | Triggered by core module when message is received. Contains the received message information. |
 | [`MESSAGES_SENT`](#messages_sent) | Triggered by core module when messages are sent to MO service. Contains information and about each sent message. |
 | [`API_COMMUNICATION_ERROR`](#api_communication_error) | Triggered by core module on every error returned by API. Contains the exception information. |
@@ -64,6 +65,7 @@ Library informs you about following events using [Event](https://github.com/info
 | [`DELIVERY_REPORTS_SENT`](#delivery_reports_sent) | Triggered by core module when message delivery is reported. Contains the list of all reported message IDs. |
 | [`SEEN_REPORTS_SENT`](#seen_reports_sent) | Triggered by core module when message seen is reported. Contains the list of all reported message IDs. |
 | [`USER_DATA_REPORTED`](#user_data_reported) | Triggered by core module when user data is successfully reported. |
+| [`USER_DATA_ACQUIRED`](#user_data_acquired) | Triggered by core module when user data is fetched from the server. |
 | [`NOTIFICATION_TAPPED`](#notification_tapped) | Triggered by core module when notification is tapped. |
 | [`USER_LOGGED_OUT`](#user_logged_out) | Triggered by core module when user is logged out. |
 | [`GOOGLE_PLAY_SERVICES_ERROR`](#google_play_services_error) | Triggered when google play services are unavailable on the device. |
@@ -109,15 +111,25 @@ public void onReceive(Context context, Intent intent) {
 }
 ```
 
-### REGISTRATION_CREATED
+### INSTALLATION_CREATED
 
-Action name to subscribe to: `org.infobip.mobile.messaging.REGISTRATION_CREATED`. Receiving event bundle in BroadcastReceiver:
+Action name to subscribe to: `org.infobip.mobile.messaging.INSTALLATION_CREATED`. Receiving event bundle in BroadcastReceiver:
 
 ```java
 @Override
 public void onReceive(Context context, Intent intent) {
-    String gcmRegistrationToken = intent.getStringExtra(BroadcastParameter.EXTRA_GCM_TOKEN);
-    String pushRegistrationId = intent.getStringExtra(BroadcastParameter.EXTRA_INFOBIP_ID);
+    Installation installation = Installation.createFrom(intent.getExtras());
+}
+```
+
+### INSTALLATION_UPDATED
+
+Action name to subscribe to: `org.infobip.mobile.messaging.INSTALLATION_UPDATED`. Receiving event bundle in BroadcastReceiver:
+
+```java
+@Override
+public void onReceive(Context context, Intent intent) {
+    Installation installation = Installation.createFrom(intent.getExtras());
 }
 ```
 
@@ -198,6 +210,17 @@ public void onReceive(Context context, Intent intent) {
 ### USER_DATA_REPORTED
 
 Action name to subscribe to: `org.infobip.mobile.messaging.USER_DATA_REPORTED`. Receiving event data in BroadcastReceiver:
+
+```java
+@Override
+public void onReceive(Context context, Intent intent) {
+    UserData userData = UserData.createFrom(intent.getExtras());
+}
+```
+
+### USER_DATA_ACQUIRED
+
+Action name to subscribe to: `org.infobip.mobile.messaging.USER_DATA_ACQUIRED`. Receiving event data in BroadcastReceiver:
 
 ```java
 @Override
