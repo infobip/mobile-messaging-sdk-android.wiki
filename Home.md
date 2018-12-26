@@ -17,7 +17,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 * [Notification settings](Notification-settings)
 * [Sending messages](Sending-messages)
 * [Geofencing API](Geofencing-API)
-* User
+* [User](User-profile)
   - [Users and installations](Users-and-installations)
   - [Logout](Logout)
 * [Android Manifest components](Android-Manifest-components)
