@@ -1,7 +1,17 @@
 [User Data](https://github.com/infobip/mobile-messaging-sdk-android/wiki/User-data) synced over MobileMessaging SDK is by default associated with a push registration stored on our server. The SDK gives you ability to log out your user with
 
 ```java
-MobileMessaging.getInstance(context).logout();
+MobileMessaging.getInstance(context).logout(new MobileMessaging.ResultListener<SuccessPending>() {
+    @Override
+    public void onResult(SuccessPending result) {
+        
+    }
+
+    @Override
+    public void onError(MobileMessagingError e) {
+        // handle error
+    }
+});
 ```
 
 method, meaning that the push registration along with device specific data will remain, but user's data (such as first name, custom data, etc.) will be wiped out on both mobile device and server sides.
