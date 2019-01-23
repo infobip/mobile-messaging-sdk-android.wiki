@@ -6,6 +6,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 * [Quick start guide](https://github.com/infobip/mobile-messaging-sdk-android#quick-start-guide)
 * [Firebase Cloud Messaging guide](Firebase-Cloud-Messaging)
 * [Example application](Example-application)
+* [Migration guide (from 1.x to 2.x)](Migration-guide)
 
 ## Features and APIs
 * [Events](Events)
@@ -19,7 +20,6 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 * [Geofencing API](Geofencing-API)
 * [User](User-profile)
   - [Users and installations](Users-and-installations)
-  - [Logout](Logout)
 * [Android Manifest components](Android-Manifest-components)
 * [Privacy settings](Privacy-settings)
 * [Rich notifications](Rich-notifications)
@@ -28,7 +28,6 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
   - [Built-in Chat UI](Chat#built-in-chat-ui)
   - [Mobile Chat Android APIs](Chat#mobile-chat-android-apis)
 * [In-app notifications](In-app-notifications)
-* [Primary device](Configuring-device-as-a-primary-one)
 
 ## FAQ
 * [How to display messages when app is running in the foreground?](How-to-display-messages-when-app-is-running-in-the-foreground%3F)

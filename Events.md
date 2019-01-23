@@ -55,8 +55,8 @@ Library informs you about following events using [Event](https://github.com/info
 
 | Event name | Description |
 | --- | --- |
-| [`REGISTRATION_ACQUIRED`](#registration_acquired) | Triggered by core module when GCM registration token is received (invoked each time library checks for token changes). Contains the GCM registration token. | 
-| [`INSTALLATION_CREATED`](#installation_created) | Triggered by core module when GCM registration token successfully stored on the registration server and the installation is created on a server. |
+| [`TOKEN_RECEIVED`](#token_received) | Triggered by core module when cloud token is received (invoked each time library checks for token changes). Contains the cloud registration token. | 
+| [`REGISTRATION_CREATED`](#registration_created) | Triggered by core module when cloud registration token successfully stored on the registration server and the registration is created on a server. |
 | [`INSTALLATION_UPDATED`](#installation_updated) | Triggered by core module when installation is updated on a server. |
 | [`MESSAGE_RECEIVED`](#message_received) | Triggered by core module when message is received. Contains the received message information. |
 | [`MESSAGES_SENT`](#messages_sent) | Triggered by core module when messages are sent to MO service. Contains information and about each sent message. |
@@ -64,13 +64,11 @@ Library informs you about following events using [Event](https://github.com/info
 | [`API_PARAMETER_VALIDATION_ERROR`](#api_parameter_validation_error) | Triggered by code module if error happens during validation of parameters. Contains information about which parameter was not verified and information about exception. |
 | [`DELIVERY_REPORTS_SENT`](#delivery_reports_sent) | Triggered by core module when message delivery is reported. Contains the list of all reported message IDs. |
 | [`SEEN_REPORTS_SENT`](#seen_reports_sent) | Triggered by core module when message seen is reported. Contains the list of all reported message IDs. |
-| [`USER_DATA_REPORTED`](#user_data_reported) | Triggered by core module when user data is successfully reported. |
-| [`USER_DATA_ACQUIRED`](#user_data_acquired) | Triggered by core module when user data is fetched from the server. |
 | [`NOTIFICATION_TAPPED`](#notification_tapped) | Triggered by core module when notification is tapped. |
-| [`USER_LOGGED_OUT`](#user_logged_out) | Triggered by core module when user is logged out. |
 | [`GOOGLE_PLAY_SERVICES_ERROR`](#google_play_services_error) | Triggered when google play services are unavailable on the device. |
-| [`PRIMARY_CHANGED`](#primary_changed) | Triggered when the primary setting is changed on server for the current device. |
-
+| [`USER_UPDATED`](#user_updated) | Triggered when user data is updated on the server. |
+| [`PERSONALIZED`](#personalized) | Triggered when installation is successfully personalized on a server. |
+| [`DEPERSONALIZED`](#depersonalized) | Triggered when installation is depersonalized. |
 
 Following interactive events are being reported using [InteractiveEvent](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-interactive-sdk/src/main/java/org/infobip/mobile/messaging/interactive/InteractiveEvent.java) ([interactive module](https://github.com/infobip/mobile-messaging-sdk-android/tree/master/infobip-mobile-messaging-android-interactive-sdk)) class:
 
@@ -100,20 +98,20 @@ Following chat events are being reported using [ChatEvent](https://github.com/in
 
 ## Examples
 
-### REGISTRATION_ACQUIRED
+### TOKEN_RECEIVED
 
-Action name to subscribe to: `org.infobip.mobile.messaging.REGISTRATION_ACQUIRED`. Receiving event bundle in BroadcastReceiver:
+Action name to subscribe to: `org.infobip.mobile.messaging.TOKEN_RECEIVED`. Receiving event bundle in BroadcastReceiver:
 
 ```java
 @Override
 public void onReceive(Context context, Intent intent) {
-    String gcmRegistrationToken = intent.getStringExtra(BroadcastParameter.EXTRA_GCM_TOKEN);
+    String cloudToken = intent.getStringExtra(BroadcastParameter.EXTRA_CLOUD_TOKEN);
 }
 ```
 
-### INSTALLATION_CREATED
+### REGISTRATION_CREATED
 
-Action name to subscribe to: `org.infobip.mobile.messaging.INSTALLATION_CREATED`. Receiving event bundle in BroadcastReceiver:
+Action name to subscribe to: `org.infobip.mobile.messaging.REGISTRATION_CREATED`. Receiving event bundle in BroadcastReceiver:
 
 ```java
 @Override
@@ -207,28 +205,6 @@ public void onReceive(Context context, Intent intent) {
 }
 ```
 
-### USER_DATA_REPORTED
-
-Action name to subscribe to: `org.infobip.mobile.messaging.USER_DATA_REPORTED`. Receiving event data in BroadcastReceiver:
-
-```java
-@Override
-public void onReceive(Context context, Intent intent) {
-    UserData userData = UserData.createFrom(intent.getExtras());
-}
-```
-
-### USER_DATA_ACQUIRED
-
-Action name to subscribe to: `org.infobip.mobile.messaging.USER_DATA_ACQUIRED`. Receiving event data in BroadcastReceiver:
-
-```java
-@Override
-public void onReceive(Context context, Intent intent) {
-    UserData userData = UserData.createFrom(intent.getExtras());
-}
-```
-
 ### GOOGLE_PLAY_SERVICES_ERROR
 
 Action name to subscribe to: `org.infobip.mobile.messaging.GOOGLE_PLAY_SERVICES_ERROR`. Receiving event data in BroadcastReceiver:
@@ -241,17 +217,6 @@ public void onReceive(Context context, Intent intent) {
 ```
 You will be able to use this error code to build and error dialog for the error. For more details refer to: https://developers.google.com/android/reference/com/google/android/gms/common/GoogleApiAvailability.html#isUserResolvableError(int)
 
-### PRIMARY_CHANGED
-
-Action name to subscribe to: `org.infobip.mobile.messaging.PRIMARY_CHANGED`. Receiving event data in BroadcastReceiver:
-
-```java
-@Override
-public void onReceive(Context context, Intent intent) {
-    boolean isPrimary = intent.getBooleanExtra(BroadcastParameter.EXTRA_IS_PRIMARY);
-}
-```
-
 ### NOTIFICATION_TAPPED
 
 Action name to subscribe to: `org.infobip.mobile.messaging.NOTIFICATION_TAPPED`. Receiving event bundle in BroadcastReceiver:
@@ -260,18 +225,6 @@ Action name to subscribe to: `org.infobip.mobile.messaging.NOTIFICATION_TAPPED`.
 @Override
 public void onReceive(Context context, Intent intent) {
     Message message = Message.createFrom(intent.getExtras());
-}
-```
-
-### USER_LOGGED_OUT
-
-Action name to subscribe to: `org.infobip.mobile.messaging.USER_LOGGED_OUT`. Event bundle isn't forwarded to BroadcastReceiver, but you can implement it:
-
-```java
-@Override
-public void onReceive(Context context, Intent intent) {
-    // no extras provided within this event
-    // implement your own actions here
 }
 ```
 
@@ -308,5 +261,38 @@ Action name to subscribe to: `org.infobip.mobile.messaging.geo.GEOFENCE_EVENTS_R
 @Override
 public void onReceive(Context context, Intent intent) {
     List<GeoReport> geoReports = GeoReport.createFrom(intent.getExtras());
+}
+```
+
+### USER_UPDATED
+
+Action name to subscribe to: `org.infobip.mobile.messaging.USER_UPDATED`. Receiving event data in BroadcastReceiver:
+
+```java
+@Override
+public void onReceive(Context context, Intent intent) {
+    User user = User.createFrom(intent.getExtras());
+}
+```
+
+### PERSONALIZED
+
+Action name to subscribe to: `org.infobip.mobile.messaging.PERSONALIZED`. Receiving event data in BroadcastReceiver:
+
+```java
+@Override
+public void onReceive(Context context, Intent intent) {
+    User user = User.createFrom(intent.getExtras());
+}
+```
+
+### DEPERSONALIZED
+
+Action name to subscribe to: `org.infobip.mobile.messaging.DEPERSONALIZED`. Receiving event data in BroadcastReceiver:
+
+```java
+@Override
+public void onReceive(Context context, Intent intent) {
+    User user = User.createFrom(intent.getExtras());
 }
 ```
