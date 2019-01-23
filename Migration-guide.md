@@ -14,11 +14,11 @@ New versions of the SDK introduced breaking changes in API. New APIs were implem
 ### MobileMessaging API
 | Old API | New API |
 | --- | --- |
-| `mobileMessaging.enablePushRegistration()` <br> `mobileMessaging.disablePushRegistration()` <br> `mobileMessaging.isPushRegistrationEnabled()` | configure new value via `installation.setPushRegistrationEnabled(...)` and save installation. Get the setting via `installation.isPushRegistrationEnabled()`. For more details see [Users and installations](Users-and-installations.md) |
-| `mobileMessaging.getPushRegistrationId()` | Get the setting via `installation.isPushRegistrationEnabled()`. For more details see [Users and installations](Users-and-installations.md) |
-| `mobileMessaging.isPrimaryDevice` <br> `mobileMessaging.setAsPrimaryDevice()` <br> `mobileMessaging.getPrimaryDeviceSetting()`| set new value via `installation.setPrimaryDevice(...)` and save installation. Get the value via `installation.isPrimaryDevice()`. For more details see [Users and installations](Users-and-installations.md) |
-| `mobileMessaging.logout(...)` | `mobileMessaging.depersonalize(...)`, for more details see [Users and installations](Users-and-installations.md) |
-| `mobileMessaging.syncUserData(...)` <br> `mobileMessaging.fetchUserData(...)` <br> `mobileMessaging.getUserData()` | `mobileMessaging.saveUser(...)`, `mobileMessaging.fetchUser(...)`, `mobileMessaging.getUser(...)` for more details see [Users and installations](Users-and-installations.md) |
+| `mobileMessaging.enablePushRegistration()` <br> `mobileMessaging.disablePushRegistration()` <br> `mobileMessaging.isPushRegistrationEnabled()` | configure new value via `installation.setPushRegistrationEnabled(...)` and save installation. Get the setting via `installation.isPushRegistrationEnabled()`. For more details see [Users and installations](Users-and-installations) |
+| `mobileMessaging.getPushRegistrationId()` | Get the setting via `installation.isPushRegistrationEnabled()`. For more details see [Users and installations](Users-and-installations) |
+| `mobileMessaging.isPrimaryDevice` <br> `mobileMessaging.setAsPrimaryDevice()` <br> `mobileMessaging.getPrimaryDeviceSetting()`| set new value via `installation.setPrimaryDevice(...)` and save installation. Get the value via `installation.isPrimaryDevice()`. For more details see [Users and installations](Users-and-installations) |
+| `mobileMessaging.logout(...)` | `mobileMessaging.depersonalize(...)`, for more details see [Users and installations](Users-and-installations) |
+| `mobileMessaging.syncUserData(...)` <br> `mobileMessaging.fetchUserData(...)` <br> `mobileMessaging.getUserData()` | `mobileMessaging.saveUser(...)`, `mobileMessaging.fetchUser(...)`, `mobileMessaging.getUser(...)` for more details see [Users and installations](Users-and-installations) |
 
 ### User API
 | Old API | New API |
@@ -28,4 +28,4 @@ New versions of the SDK introduced breaking changes in API. New APIs were implem
 | `userData.getEmail()` (returns `String`) | `user.getEmails()` (returns `Set<String>`) |
 | `userData.getBirthdate()` | `user.getBirthday()` |
 | `userData.getPredefinedUserData()` | Obsolete, use `User` properties |
-| `userData.setCustomUserData(...)` <br> `userData.getCustomUserData(...)` <br> `userData.setCustomUserDataElement(...)` <br> `userData.getCustomUserDataValue(...)` <br> `userData.removeCustomUserDataElement(...)` | This same functionality is now covered by custom attributes within `Installation`. Historically, the custom data was stored on the server within Destination model which is not the case now. We highly encourage you to use now custom attributes both at `User` and `Installation` level. For more details see [Users and installations](Users-and-installations.md) |
+| `userData.setCustomUserData(...)` <br> `userData.getCustomUserData(...)` <br> `userData.setCustomUserDataElement(...)` <br> `userData.getCustomUserDataValue(...)` <br> `userData.removeCustomUserDataElement(...)` | This same functionality is now covered by custom attributes within `Installation`. Historically, the custom data was stored on the server within Destination model which is not the case now. We highly encourage you to use now custom attributes both at `User` and `Installation` level. For more details see [Users and installations](Users-and-installations) |
