@@ -1,0 +1,264 @@
+## Terms
+
+Mobile Messaging SDK employs specific terms in order to address different type of information that you can synchronize towards Infobip Platform. You will see `User` and `Installation` terms in the SDK similarly to what you can see at [People section](https://portal.infobip.com/people/people) at Infobip Portal.
+
+<center><img src="images/UserAndInstallation.png" alt="Seaching for user profile"></center>
+
+* `Installation` is a specific installation of your application. You can see it as a `Push` destination under "Destinations" tab of a user profile. A single user can have zero or more installations of different applications. You can change some specific settings of each installation of a user, add `Custom attributes` to it or do a remote `Logout` of a specific installation.
+* `User` represents a single person profile with has `Standard attributes`, `Custom attributes` and `Tags` which you can set via the SDK.
+
+Both user and installation objects being initialized once Mobile Messaging SDK successfuly started.
+
+## Installation
+`Installation` is a specific installation (or instance) of your application on a user's device. One user can have multiple installations.
+You can get current installation details from server:
+```java
+MobileMessaging.getInstance(context).fetchInstallation(new ResultListener<Installation>() {
+    @Override
+    public void onResult(Result<Installation, MobileMessagingError> result) {
+        
+    }
+});
+```
+
+All the current users installations are also available under user profile:
+```java
+User user = ...;
+List<Installation> installations = user.getInstallations();
+```
+
+### Enabling/disabling push registration
+You can temporarily "disable" your installation if you don't want to receive push notifications:
+```java
+Installation installation = new Installation();
+installation.setPushRegistrationEnabled(false);
+MobileMessaging.getInstance(context).saveInstallation(installation, new ResultListener<Installation>() {
+    @Override
+    public void onResult(Result<Installation, MobileMessagingError> result) {
+
+    }
+});
+```
+
+### Setting installation as primary
+Since a single user profile on Infobip Portal can have one or more mobile devices with the application installed,y ou might want to mark one of such devices as a primary device and send push messages only to this device (i.e. receive bank authorization codes only on one device). For this particular use-case and other similar use-cases you can use APIs provided by Mobile Messaging SDK.
+```java
+Installation installation = new Installation();
+installation.setPrimaryDevice(true);
+MobileMessaging.getInstance(context).saveInstallation(installation, new ResultListener<Installation>() {
+    @Override
+    public void onResult(Result<Installation, MobileMessagingError> result) {
+
+    }
+});
+```
+
+You can set/reset primary setting for any other installation of a current user:
+```java
+String pushRegId = < Push Registration ID of another installation >;
+MobileMessaging.getInstance(context).setInstallationAsPrimary(pushRegId, true, new ResultListener<List<Installation>>() {
+    @Override
+    public void onResult(Result<List<Installation>, MobileMessagingError> result) {
+        
+    }
+});
+```
+
+### Custom attributes
+An `Installation` can have custom attributes in the same way as `User` does, so that you would be able to reach only a specific installation of a user.
+```java
+Installation installation = new Installation();
+installation.setCustomAttribute("OneTimePasswords", new CustomAttributeValue(true));
+MobileMessaging.getInstance(context).saveInstallation(installation, new ResultListener<Installation>() {
+    @Override
+    public void onResult(Result<Installation, MobileMessagingError> result) {
+
+    }
+});
+```
+
+These custom attributes can be seen under push destination card on a portal:
+<center><img src="images/InstallationCustomAttributes.png" alt="Custom attributes of an installation"/></center>
+
+### Application User Id
+If you have a users database where every user has a unique identifier, you would leverage our External User Id API to gather and link all users devices where your application is installed. However if you have several different applications that share a common user data base you would need to separate one push message destination from another (applications may be considered as destinations here). In order to do such message destination separation, you would need to provide us with a unique Application User Id:
+```java
+Installation installation = new Installation();
+installation.setApplicationUserId(< your application user id >);
+MobileMessaging.getInstance(context).saveInstallation(installation, new ResultListener<Installation>() {
+    @Override
+    public void onResult(Result<Installation, MobileMessagingError> result) {
+
+    }
+});
+```
+
+## User
+You can provide additional user's data to the server, so that you will be able to send personalised targeted messages to exact user and have other nice features. Library supports a set of predefined attributes as well as custom ones.
+
+You can always get current user data from server via the SDK API. The request produce an HTTP call, so make sure to handle failures if any.
+```java
+MobileMessaging.getInstance(context).fetchUser(new MobileMessaging.ResultListener<User>() {
+    @Override
+    public void onResult(Result<User, MobileMessagingError> result) {
+        
+    }
+});
+```
+
+### Personalization: phone numbers, emails and external user ID
+Each user can have `Phone numbers`, `Emails` and `External user ID`. These fields are unique identifiers of a user profile on Infobip platform and provide capability to **personalize** any app installation with a user profile. The platform provides data grouping functions based on these parameters. For example, if two installations of a particular app will try to save the same `Phone number`, then both of them will be collected under a single user. `Phone number`, `Email` and `External user ID` are also widely used when targeting users with messages across different channels via Infobip platform.
+
+Following restrictions apply:
+
+* Phone number (string, https://en.wikipedia.org/wiki/E.164, i.e. `"79210000000"`)
+* Email (string, format described in https://tools.ietf.org/html/rfc2822, i.e. `"user@mail.com"`)
+
+```java
+User user = new User();
+user.setPhones(CollectionUtils.setOf("79210000000"));
+user.setEmails(CollectionUtils.setOf("paolo.gavocanov@infobip.com"));
+user.setExternalUserId("ExternalId");
+
+MobileMessaging.getInstance(context).saveUser(user, new MobileMessaging.ResultListener<User>() {
+    @Override
+    public void onResult(Result<User, MobileMessagingError> result) {
+
+    }
+});
+```
+
+Please note that `saveUser()` may return a `USER_MERGE_INTERRUPTED` error in case you provided already existing Phone number, Email or External User Id that are already taken by another existing user profile, in other words, installation with particular phone/email/externalUserId personalized with a user profile. If you really want to personalize the app installation with another existing user, i.e. merge current user with another one, please use our Personalize API:
+```java
+UserIdentity userIdentity = new UserIdentity();
+userIdentity.setPhones(CollectionUtils.setOf("79210000000"));
+userIdentity.setEmails(CollectionUtils.setOf("paolo.gavocanov@infobip.com"));
+userIdentity.setExternalUserId("ExternalId");
+MobileMessaging.getInstance(context).personalize(userIdentity, null, new ResultListener<User>() {
+    @Override
+    public void onResult(Result<User, MobileMessagingError> result) {
+        
+    }
+});
+```
+
+#### External User ID
+You can use External User ID to uniquely target your user. External User ID is meant to be an ID of a user in an external (non-Infobip) service. It can be any string and can be shared across different instances of your app, so that a user with multiple devices can still be targeted as a single user of your app.
+
+#### Depersonalization
+You can `depersonalize` current installation to detach it from current user profile so that the user won't receive messages when targeted by any person attribute:
+```java
+MobileMessaging.getInstance(context).depersonalize(new ResultListener<SuccessPending>() {
+    @Override
+    public void onResult(Result<SuccessPending, MobileMessagingError> result) {
+        
+    }
+});
+```
+
+You also can depersonalize any installation that is personalized with the current user:
+```java
+String pushRegId = < push reg id of another installation of user >
+MobileMessaging.getInstance(context).depersonalizeInstallation(pushRegId, new ResultListener<List<Installation>>() {
+    @Override
+    public void onResult(Result<List<Installation>, MobileMessagingError> result) {
+        
+    }
+});
+```
+**Q: When should I log out my users?**
+**A: Application users can (and probably should) be logged out if the app meets all the following conditions:**
+* you leverage user attributes functionality
+* your application has "log out"/"sign out" feature
+* you don't want a newly logged in (signed up) user to be targeted by other user's data (such as phone numbers, first name, custom attributes etc.) and receive personalized messages
+* you want logged out (signed out) user to still receive broadcast notifications (if not, you need to [disable push registration](#enabling-disabling-push-registration))
+
+#### Personalize with force depersonalization
+If you want previous personalization to be reset, in other words, you want current users other installations to depersonalized, provide a special argument `forceDepersonalize`:
+```java
+UserIdentity userIdentity = new UserIdentity();
+userIdentity.setPhones(CollectionUtils.setOf("79210000000"));
+userIdentity.setEmails(CollectionUtils.setOf("paolo.gavocanov@infobip.com"));
+userIdentity.setExternalUserId("ExternalId");
+MobileMessaging.getInstance(context).personalize(userIdentity, null, true, new ResultListener<User>() {
+    @Override
+    public void onResult(Result<User, MobileMessagingError> result) {
+        
+    }
+});
+```
+
+### Standard attributes
+You can set different standard attributes of a user, such as `First name`, `Last name`, `Birthday` etc.:
+```java
+User user = new User();
+user.setFirstName("Paolo");
+user.setLastName("Gavocanov");
+user.setGender(User.Gender.Male);
+user.setBirthday(new SimpleDateFormat("yyyy-MM-dd").parse("1968-02-10"));
+
+MobileMessaging.getInstance(context).saveUser(user, new MobileMessaging.ResultListener<User>() {
+    @Override
+    public void onResult(Result<User, MobileMessagingError> result) {
+        
+    }
+});
+```
+
+### Custom attributes
+Apart from a list of standard attributes, each `User` can have a set of custom ones. These are commonly used to cover any use-cases about targeting and segmentation, which are not covered by the platform out of the box. Custom attributes are key (`string`) and value (`string`, `number`, `boolean` or `date`) pairs.
+
+You can easily update custom attributes of a user with the same api:
+```java
+User user = new User();
+user.setCustomAttribute("favouriteMeal", new CustomAttributeValue("pizza"));
+user.setCustomAttribute("bootSize", new CustomAttributeValue(9));
+user.setCustomAttribute("installationDate", new CustomAttributeValue(new Date()));
+user.setCustomAttribute("isSubscribed", new CustomAttributeValue(true));
+user.removeCustomAttribute("height");
+
+MobileMessaging.getInstance(context).saveUser(user, new MobileMessaging.ResultListener<User>() {
+    @Override
+    public void onResult(Result<User, MobileMessagingError> result) {
+
+    }
+});
+```
+
+And you can get current values of the custom attributes as well:
+```java
+User user = MobileMessaging.getInstance(context).getUser();
+String favoriteMeal = user.getCustomAttributeValue("favoriteMeal").stringValue();
+Integer bootSize = user.getCustomAttributeValue("bootSize").numberValue().intValue();
+Boolean isSubscribed = user.getCustomAttributeValue("isSubscribed").booleanValue();
+Date installationDate = user.getCustomAttributeValue("installationDate").dateValue();
+```
+
+With this data, you can segment users by using [Segments](https://portal.infobip.com/people/segments) and target them by their custom attribute values:
+<center><img src="images/TargetSubscriptions.png" alt="Create a Segment"/></center>
+
+### Tags
+You can add or remove `Tags` from users based on their preferences or interests. Using `Tags` you can easily segment users which are interested in any specific topic and send messages only to such users.
+```java
+User user = new User();
+user.setTags(CollectionUtils.setOf("Promotions", "Transactions"));
+
+MobileMessaging.getInstance(context).saveUser(user, new MobileMessaging.ResultListener<User>() {
+    @Override
+    public void onResult(Result<User, MobileMessagingError> result) {
+
+    }
+});
+```
+
+Afterwards you will see these tags in a user profile and will be able to segment such users when sending targeted messages or campaigns.
+<center><img src="images/BroadcastByTag.png" alt="Broadcast by tag"/></center>
+
+### User data storage
+By default, user data is stored on a device, so it can be available even when the device is offline. Also, we store unreported user data, so we can automatically retry sending it to our server.
+In order to change default behaviour and disable storing user data, do as follows:
+```java
+new MobileMessaging.Builder(application)
+         .withoutStoringUserData()
+         .build();
+```

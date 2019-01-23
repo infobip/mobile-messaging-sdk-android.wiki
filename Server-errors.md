@@ -1,17 +1,18 @@
 The MobileMessaging SDK provides an `MobileMessagingError` representation for the server error data.
 The following example demonstrates how an error code and a message attributes may be retrieved from the error object:
 ```java
-UserData userData = new UserData();
-userData.setMsisdn("_&*70318xxxxx3");
-MobileMessaging.getInstance(this).syncUserData(userData, new MobileMessaging.ResultListener<UserData>() {
+User user = new User();
+user.setPhones(CollectionUtils.setOf("_&*70318xxxxx3"));
+MobileMessaging.getInstance(this).saveUser(user, new MobileMessaging.ResultListener<User>() {
     @Override
-    public void onResult(UserData result) {
-        // user data saved
-    }
-    @Override
-    public void onError(MobileMessagingError e) {
-        Log.e(TAG, e.getCode()); // should print "5"
-        Log.e(TAG, e.getMessage()); // should print "Invalid MSISDN format [10005]"
+    public void onResult(Result<User, MobileMessagingError> result) {
+
+    	if (result.isSuccess()) {
+    		// user saved
+    	} else {
+	        Log.e(TAG, result.getError().getCode()); // should print "5"
+	        Log.e(TAG, result.getError().getMessage()); // should print "Invalid MSISDN format [10005]"
+	    }
     }
 });
 ```
