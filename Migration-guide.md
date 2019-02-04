@@ -18,7 +18,8 @@ New versions of the SDK introduced breaking changes in API. New APIs were implem
 | `mobileMessaging.getPushRegistrationId()` | Get the setting via `installation.isPushRegistrationEnabled()`. For more details see [Users and installations](Users-and-installations) |
 | `mobileMessaging.isPrimaryDevice` <br> `mobileMessaging.setAsPrimaryDevice()` <br> `mobileMessaging.getPrimaryDeviceSetting()`| set new value via `installation.setPrimaryDevice(...)` and save installation. Get the value via `installation.isPrimaryDevice()`. For more details see [Users and installations](Users-and-installations) |
 | `mobileMessaging.logout(...)` | `mobileMessaging.depersonalize(...)`, for more details see [Users and installations](Users-and-installations) |
-| `mobileMessaging.syncUserData(...)` <br> `mobileMessaging.fetchUserData(...)` <br> `mobileMessaging.getUserData()` | `mobileMessaging.saveUser(...)`, `mobileMessaging.fetchUser(...)`, `mobileMessaging.getUser(...)` for more details see [Users and installations](Users-and-installations) |
+| `mobileMessaging.syncUserData(...)` | Logic was decoupled into `mobileMessaging.saveUser(...)` and `mobileMessaging.personalize(...)` methods to avoid potential problems with person merging and to clarify the intent of explicitly attaching existing device to the person, for more details see [here](Users-and-installations#user) |
+| `mobileMessaging.fetchUserData(...)` <br> `mobileMessaging.getUserData()` | `mobileMessaging.fetchUser(...)`, `mobileMessaging.getUser(...)` for more details see [Users and installations](Users-and-installations) |
 
 ### User API
 | Old API | New API |
