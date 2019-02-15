@@ -3,7 +3,7 @@ Supported since 1.13.0.
 
 ## Usage
 ### Send message
-After you integrated Mobile Messaging SDK into your app, you just need to send a message using PUSH or OMNI HTTP API, or Portal providing the desired `inAppStyle` notification option - either `MODAL` or `BANNER`. The Mobile Messaging SDK will automatically display the message with appropriate style.
+After you integrated Mobile Messaging SDK into your app, you just need to send a message using Push HTTP [single](https://dev.infobip.com/docs/send-push-notifications), [bulk](https://dev.infobip.com/push-messaging/send-bulk-push-notifications) or [OMNI](https://dev.infobip.com/omni-channel/push-example) API or Portal providing the desired `inAppStyle` notification option - either `MODAL` or `BANNER`. The Mobile Messaging SDK will automatically display the message with appropriate style.
 
 ## Modal
 When `inAppStyle` notification option is set to `MODAL` for API call or in Portal campaign settings, the in-app notification will be shown up in the following cases:
@@ -17,7 +17,7 @@ Modal In-app notification displays only the most recently received message with 
 
 <img src="images/InAppDefaultActionsAndroid.png?raw=true" alt="In app dialog with default actions in Android" width="300px"/>
 
-For [interactive notifications](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Interactive-notifications), actions defined for category will be displayed.
+For [interactive notifications](#interactive-notifications), actions defined for category will be displayed.
 
 <img src="images/InAppPredefinedActionsAndroid.png?raw=true" alt="In app dialog with predefined actions (interactive) in Android" width="300px"/>
 
@@ -37,7 +37,7 @@ If the sent notification didn’t have any category, in-app alert will be shown 
 | `Cancel` | `mm_cancel` | false |
 | `Open` | `mm_open` | true |
 
-For [interactive notifications](#interactive-notifications), actions defined for category will be used.
+As already mentioned, for interactive notifications actions defined for category will be used.
 
 In the event you've subscribed to you can check which action has been chosen and act upon it:
 
@@ -68,3 +68,5 @@ protected void onResume() {
 ## Banner
 Temporary banners will simply appear at the top of your screen and then disappear after few seconds. When `inAppStyle` notification option is set to `BANNER` for API call or in Portal campaign settings, the in-app notification will be shown up in the following cases:
 - notification is received when application is in foreground state.
+
+<img src="images/InAppStyleBanner.png?raw=true" alt="In app banner in Android" width="300px"/>
