@@ -69,4 +69,4 @@ protected void onResume() {
 Temporary banners will simply appear at the top of your screen and then disappear after few seconds. When `inAppStyle` notification option is set to `BANNER` for API call or in Portal campaign settings, the in-app notification will be shown up in the following cases:
 - notification is received when application is in foreground state.
 
-<img src="images/InAppStyleBanner.png?raw=true" alt="In app banner in Android" width="300px"/>
+<img src="images/InAppBanner.png?raw=true" alt="In app banner in Android" width="300px"/>
