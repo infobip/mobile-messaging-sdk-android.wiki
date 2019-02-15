@@ -14,9 +14,11 @@ When `inAppStyle` notification option is set to `MODAL` for API call or in Porta
 Modal In-app notification is supported for silent push notifications as well as for cases when the end user opted out from push notifications at OS level, so that mobile users can be targeted with in-app message waiting them in the application and not get disturbed with notification on lock screen.
 
 Modal In-app notification displays only the most recently received message with in-app enabled. In case of non-interactive messages, modal in-app alert will have default actions: "Cancel" and "Open".
+
 <img src="images/InAppDefaultActionsAndroid.png?raw=true" alt="In app dialog with default actions in Android" width="300px"/>
 
 For [interactive notifications](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Interactive-notifications), actions defined for category will be displayed.
+
 <img src="images/InAppPredefinedActionsAndroid.png?raw=true" alt="In app dialog with predefined actions (interactive) in Android" width="300px"/>
 
 Button text color on in-app dialog is managed by style attribute `colorAccent`, such as:
