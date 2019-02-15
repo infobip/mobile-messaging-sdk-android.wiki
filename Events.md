@@ -61,7 +61,6 @@ Library informs you about following events using [Event](https://github.com/info
 | [`MESSAGE_RECEIVED`](#message_received) | Triggered by core module when message is received. Contains the received message information. |
 | [`MESSAGES_SENT`](#messages_sent) | Triggered by core module when messages are sent to MO service. Contains information and about each sent message. |
 | [`API_COMMUNICATION_ERROR`](#api_communication_error) | Triggered by core module on every error returned by API. Contains the exception information. |
-| [`API_PARAMETER_VALIDATION_ERROR`](#api_parameter_validation_error) | Triggered by code module if error happens during validation of parameters. Contains information about which parameter was not verified and information about exception. |
 | [`DELIVERY_REPORTS_SENT`](#delivery_reports_sent) | Triggered by core module when message delivery is reported. Contains the list of all reported message IDs. |
 | [`SEEN_REPORTS_SENT`](#seen_reports_sent) | Triggered by core module when message seen is reported. Contains the list of all reported message IDs. |
 | [`NOTIFICATION_TAPPED`](#notification_tapped) | Triggered by core module when notification is tapped. |
@@ -167,19 +166,6 @@ public void onReceive(Context context, Intent intent) {
     MobileMessagingError mobileMessagingError = (MobileMessagingError) intent.getSerializableExtra(BroadcastParameter.EXTRA_EXCEPTION);
     String errorCode = mobileMessagingError.getCode();
     String errorMessage = mobileMessagingError.getMessage();
-}
-```
-
-### API_PARAMETER_VALIDATION_ERROR
-
-Action name to subscribe to: `org.infobip.mobile.messaging.API_PARAMETER_VALIDATION_ERROR`. Receiving event bundle in BroadcastReceiver:
-
-```java
-@Override
-public void onReceive(Context context, Intent intent) {
-    String parameterName = intent.getStringExtra(BroadcastParameter.EXTRA_PARAMETER_NAME);
-    long msisdn = intent.getLongExtra(BroadcastParameter.EXTRA_MSISDN, 0);
-    MobileMessagingError mobileMessagingError = (MobileMessagingError) intent.getSerializableExtra(BroadcastParameter.EXTRA_EXCEPTION);
 }
 ```
 
