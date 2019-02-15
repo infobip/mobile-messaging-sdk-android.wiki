@@ -1,5 +1,3 @@
-## Getting started guides
-
 ## Features and APIs
 * [Events](Events)
 * [Server errors](Server-errors)
