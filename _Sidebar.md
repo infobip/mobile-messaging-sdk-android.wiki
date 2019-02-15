@@ -1,7 +1,7 @@
 ## Features and APIs
 * [Events](Events)
 * [Server errors](Server-errors)
-* [User](User-profile)
+* [User profile](User-profile)
   - [Users and installations](Users-and-installations)
 * Messages and notifications management
   - [Message seen status](Message-seen-status)
