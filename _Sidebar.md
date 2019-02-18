@@ -19,4 +19,6 @@
   - [Built-in Chat UI](Chat#built-in-chat-ui)
   - [Mobile Chat Android APIs](Chat#mobile-chat-android-apis)
 
-## [FAQ](faq)
+#### [Getting started guides](https://github.com/infobip/mobile-messaging-sdk-android/wiki#getting-started-guides)
+
+#### [FAQ](https://github.com/infobip/mobile-messaging-sdk-android/wiki#faq)
