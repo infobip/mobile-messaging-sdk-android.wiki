@@ -1,4 +1,4 @@
-In-app notifications are alerts shown in foreground when user opens the app. Modal supported since 1.13.0. Banner supported since 2.0.0.
+In-app notifications are alerts shown in foreground when user opens the app. [Modal](Modal) supported since 1.13.0. [Banner](Banner) supported since 2.0.0.
 
 ## Usage
 ### Send message
