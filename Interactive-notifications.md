@@ -1,6 +1,6 @@
 Interactive notifications are push notifications that provide an option for end user to interact with application through button tap action. This interaction can be accomplished by using our [predefined categories](#predefined-categories) or [creating your own](#custom-categories). 
 
-Feature is provided since MM SDK version 1.6.16 but we recommend using latest MM SDK version since it's a part of the core library.
+Feature is provided since MM SDK version 1.6.16.
 
 Each category has its own ID and actions with their IDs. `mm_` prefix is reserved for all predefined IDs and cannot be used for custom actions. Actions may bring app to foreground or leave it in the background. 
 
