@@ -7,7 +7,7 @@ Mobile messaging platform enables you to attach an image URL to notification sin
 * supported: image, gif
     * file formats: JPEG, PNG, GIF (only **static image** is shown if gif is provided)
 * [valid URL provided](#send-rich-notification)
-* by Google, recommended aspect ratio for images is 2:1. Android scales, centres and sometimes crops the image, so try to position [image content](#receive-it-on-device) in the centre, and use landscape. You might also check image preview if you’re using push [broadcast campaigns](https://portal.infobip.com/communications/broadcast/create) on our "Analyze" page 
+* by Google, recommended aspect ratio for images is approximately 2:1. Android scales, centres and sometimes crops the image, so try to position [image content](#receive-it-on-device) in the centre, and use landscape. You might also check image preview if you’re using push [broadcast campaigns](https://portal.infobip.com/communications/broadcast/create) on our "Analyze" page 
 * message text is shown as a one-liner with big image preview - make it short and put focus on the image
 
 ## Send rich notification
