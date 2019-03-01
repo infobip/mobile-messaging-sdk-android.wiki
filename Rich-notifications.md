@@ -1,3 +1,7 @@
+- [Requirements](#requirements)
+- [Send rich notification](#send-rich-notification)
+- [Receive it on device](#receive-it-on-device)
+
 Mobile messaging platform enables you to attach an image URL to notification since MM SDK version 1.6.4.
 
 ## Requirements
