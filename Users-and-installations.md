@@ -5,7 +5,7 @@
   * [Setting installation as primary](#setting-installation-as-primary)
   * [Custom attributes](#custom-attributes)
 - [User](#user)
-  * [Personalization: phone numbers, emails and external user ID](#personalization--phone-numbers--emails-and-external-user-id)
+  * [Personalization: phone numbers, emails and external user ID](#personalization-phone-numbers-emails-and-external-user-id)
     + [External User ID](#external-user-id)
     + [Depersonalization](#depersonalization)
     + [Personalize with force depersonalization](#personalize-with-force-depersonalization)
