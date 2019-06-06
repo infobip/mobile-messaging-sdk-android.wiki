@@ -115,7 +115,7 @@ Action name to subscribe to: `org.infobip.mobile.messaging.REGISTRATION_CREATED`
 ```java
 @Override
 public void onReceive(Context context, Intent intent) {
-    Installation installation = Installation.createFrom(intent.getExtras());
+    String pushRegistrationId = intent.getStringExtra(BroadcastParameter.EXTRA_INFOBIP_ID);
 }
 ```
 
