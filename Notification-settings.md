@@ -13,16 +13,24 @@ new NotificationSettings.Builder(context)
 Default notification title is application name (_R.string.app_name_). However custom notification title can also be used in notifications.
 ```java
 new NotificationSettings.Builder(this)
-.withDefaultTitle("MyCustomNotificationTitle")
-.build();
+    .withDefaultTitle("MyCustomNotificationTitle")
+    .build();
 ```
 
 ### Notification Icon
 Default notification icon is launcher icon (_R.mipmap.ic_launcher_). Custom icon resource id can also be supplied to overwrite default behavior. If supplied, the icon should follow guidelines described here (under `Size and Format` section): https://developer.android.com/guide/practices/ui_guidelines/icon_design_status_bar.html
 ```java
 new NotificationSettings.Builder(this)
-.withDefaultIcon(R.drawable.ic_my_notification_icon)
-.build();
+    .withDefaultIcon(R.drawable.ic_my_notification_icon)
+    .build();
+```
+
+### Notification accent color
+Option for setting notification [accent color](https://developer.android.com/reference/android/app/Notification.html#color) is available since Android 6, API level 23.
+```java
+new NotificationSettings.Builder(this)
+    .withColor(ContextCompat.getColor(this, R.color.red))
+    .build();
 ```
 
 ### Multiple notifications
