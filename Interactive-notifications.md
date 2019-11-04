@@ -11,7 +11,7 @@ Starting in Android N, actions are shown without icons in order to accommodate m
 1. Add dependency to `build.gradle` file. Interactive messages require only core module library to be included, all other dependencies will be linked transitively. Configuration below should be the right one:
 
 ```xml
-compile ('org.infobip.mobile.messaging.api:infobip-mobile-messaging-android-sdk:1.+@aar') {
+implementation ('org.infobip.mobile.messaging.api:infobip-mobile-messaging-android-sdk:2.+@aar') {
     transitive = true;
 }
 ```
@@ -59,7 +59,7 @@ Display of interactive notifications with predefined categories in notification 
 > ### Note
 > You can exclude unnecessary resources from your application if you don't use predefined notification actions:
 > ```
-> compile ('org.infobip.mobile.messaging.api:infobip-mobile-messaging-android-sdk:1.+@aar') {
+> implementation ('org.infobip.mobile.messaging.api:infobip-mobile-messaging-android-sdk:2.+@aar') {
 >    transitive = true;
 >    exclude group: 'org.infobip.mobile.messaging.api', module: 'infobip-mobile-messaging-android-resources' 
 > }
