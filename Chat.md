@@ -26,7 +26,7 @@ Once Mobile Messaging SDK is up and running, enabling Mobile Chat SDK is easy. A
 ```
 dependencies {
     ...
-    implementation "org.infobip.mobile.messaging.api:infobip-mobile-messaging-android-chat-sdk:1.12.+@aar"
+    implementation "org.infobip.mobile.messaging.api:infobip-mobile-messaging-android-chat-sdk:2.+@aar"
 }
 ```
 Now you can start sending messages: 
