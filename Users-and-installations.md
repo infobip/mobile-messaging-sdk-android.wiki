@@ -114,8 +114,9 @@ Each user can have `Phone numbers`, `Emails` and `External user ID`. These field
 
 Following restrictions apply:
 
-* Phone number (string, https://en.wikipedia.org/wiki/E.164, i.e. `"79210000000"`)
-* Email (string, format described in https://tools.ietf.org/html/rfc2822, i.e. `"user@mail.com"`)
+* Phone number: string, https://en.wikipedia.org/wiki/E.164, i.e. `"79210000000"`)
+* Email: string, format described in https://tools.ietf.org/html/rfc2822, i.e. `"user@mail.com"`)
+* External User Id: any string, except any form of "null", "Null", "NULL" etc are not supported and would be considered as JSON ```null```
 
 ```java
 User user = new User();
