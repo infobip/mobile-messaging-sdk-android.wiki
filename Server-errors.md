@@ -2,7 +2,7 @@ The MobileMessaging SDK provides `MobileMessagingError` representation for the s
 The following example demonstrates how an error code and message attributes may be retrieved from the error object:
 ```java
 User user = new User();
-user.setPhones(CollectionUtils.setOf("_&*70318xxxxx3"));
+user.setPhones(new HashSet<>(Arrays.asList("_&*70318xxxxx3"));
 MobileMessaging.getInstance(this).saveUser(user, new MobileMessaging.ResultListener<User>() {
     @Override
     public void onResult(Result<User, MobileMessagingError> result) {
