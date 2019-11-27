@@ -1,8 +1,8 @@
 Infobip platform creates an empty user profile as soon as device registers on the platform. You can enrich this user profile using the SDK APIs. Example below explains how to set `firstName`, `lastName`, `email` and `phoneNumber` using user personalization:
 ```java
 UserIdentity userIdentity = new UserIdentity();
-userIdentity.setPhones(CollectionUtils.setOf("79210000000"));
-userIdentity.setEmails(CollectionUtils.setOf("paolo.gavocanov@infobip.com"));
+userIdentity.setPhones(new HashSet<>(Arrays.asList("79210000000"));
+userIdentity.setEmails(new HashSet<>(Arrays.asList("paolo.gavocanov@infobip.com"));
 
 UserAttributes userAttributes = new UserAttributes();
 userAttributes.setFirstName("Paolo");
