@@ -120,8 +120,8 @@ Following restrictions apply:
 
 ```java
 User user = new User();
-user.setPhones(CollectionUtils.setOf("79210000000"));
-user.setEmails(CollectionUtils.setOf("paolo.gavocanov@infobip.com"));
+user.setPhones(new HashSet<>(Arrays.asList("79210000000"));
+user.setEmails(new HashSet<>(Arrays.asList("paolo.gavocanov@infobip.com"));
 user.setExternalUserId("ExternalId");
 
 MobileMessaging.getInstance(context).saveUser(user, new MobileMessaging.ResultListener<User>() {
@@ -135,8 +135,8 @@ MobileMessaging.getInstance(context).saveUser(user, new MobileMessaging.ResultLi
 Please note that `saveUser()` may return a `USER_MERGE_INTERRUPTED` error in case you provided already existing Phone number, Email or External User Id that are already taken by another existing user profile, in other words, installation with particular phone/email/externalUserId personalized with a user profile. If you really want to personalize the app installation with another existing user, i.e. merge current user with another one, please use our Personalize API:
 ```java
 UserIdentity userIdentity = new UserIdentity();
-userIdentity.setPhones(CollectionUtils.setOf("79210000000"));
-userIdentity.setEmails(CollectionUtils.setOf("paolo.gavocanov@infobip.com"));
+userIdentity.setPhones(new HashSet<>(Arrays.asList("79210000000"));
+userIdentity.setEmails(new HashSet<>(Arrays.asList("paolo.gavocanov@infobip.com"));
 userIdentity.setExternalUserId("ExternalId");
 MobileMessaging.getInstance(context).personalize(userIdentity, null, new ResultListener<User>() {
     @Override
@@ -181,8 +181,8 @@ MobileMessaging.getInstance(context).depersonalizeInstallation(pushRegId, new Re
 If you want previous personalization to be reset, in other words, you want current users other installations to depersonalized, provide a special argument `forceDepersonalize`:
 ```java
 UserIdentity userIdentity = new UserIdentity();
-userIdentity.setPhones(CollectionUtils.setOf("79210000000"));
-userIdentity.setEmails(CollectionUtils.setOf("paolo.gavocanov@infobip.com"));
+userIdentity.setPhones(new HashSet<>(Arrays.asList("79210000000"));
+userIdentity.setEmails(Cnew HashSet<>(Arrays.asList("paolo.gavocanov@infobip.com"));
 userIdentity.setExternalUserId("ExternalId");
 MobileMessaging.getInstance(context).personalize(userIdentity, null, true, new ResultListener<User>() {
     @Override
@@ -245,7 +245,7 @@ With this data, you can segment users by using [Segments](https://portal.infobip
 You can add or remove `Tags` from users based on their preferences or interests. Using `Tags` you can easily segment users which are interested in any specific topic and send messages only to such users.
 ```java
 User user = new User();
-user.setTags(CollectionUtils.setOf("Promotions", "Transactions"));
+user.setTags(new HashSet<>(Arrays.asList("Promotions", "Transactions"));
 
 MobileMessaging.getInstance(context).saveUser(user, new MobileMessaging.ResultListener<User>() {
     @Override
