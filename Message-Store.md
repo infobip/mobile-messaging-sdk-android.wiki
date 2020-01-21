@@ -9,17 +9,6 @@ public class MyMessageStore implements MessageStore {
 
     private static List<Message> messages = new ArrayList<>();
 
-   /**
-     * Binds message list to the message store
-     *
-     * @param context current context
-     * @return immutable list of all stored messages
-     */
-    @Override
-    public List<Message> bind(Context context) {
-        return messages;
-    }
-
     /**
      * Finds all stored messages
      *
