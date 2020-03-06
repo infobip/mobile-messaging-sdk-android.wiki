@@ -3,7 +3,7 @@
 * get insights about user behaviour.
 
 ## Create event definition
-The Event needs to be first defined on the [Portal](https://portal.infobip.com/people/events/definitions). Once defined on Portal side, it can be accepted from Mobile Messaging SDK integrated with your mobile app.
+The Event needs to be first defined on the [Portal](https://portal.infobip.com/people/events/definitions). Once defined on Portal side, it can be accepted by Mobile Messaging SDK integrated within your mobile app.
 <center><img src="https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Images/event_definition_page.png?raw=true" alt="Event Definition page on Portal"/></center>
 
 ## Submit event
@@ -17,7 +17,6 @@ properties.put("purchaseDate", new CustomAttributeValue(new Date()));
 properties.put("isPremiumUser", new CustomAttributeValue(true));
 
 CustomEvent event = new CustomEvent(definitionId, properties);
-
 ```
 
 In order to send the event to the server, you have two options to choose from:
