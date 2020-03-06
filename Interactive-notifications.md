@@ -53,10 +53,10 @@ Display of interactive notifications with predefined categories in notification 
 || mm_decline | Decline | false | true |
 
 
-> ### Note
+> ### Notice
 > Mobile Messaging SDK provides localization for action button titles of predefined categories. Titles are localized for the following languages: Arabic, Czech, Danish, German, English, Spanish (Latin America), Spanish, Finnish, French, Hebrew, Croatian, Hungarian, Indonesian, Italian, Japanese, Korean, Malay, Norwegian, Dutch, Polish, Portuguese (Portugal), Portuguese, Romanian, Russian, Slovak, Swedish, Thai, Turkish, Vietnamese, Chinese (Simplified), Chinese (Traditional), Hindi.
 
-> ### Note
+> ### Notice
 > You can exclude unnecessary resources from your application if you don't use predefined notification actions:
 > ```
 > implementation ('org.infobip.mobile.messaging.api:infobip-mobile-messaging-android-sdk:2.+@aar') {
@@ -131,7 +131,7 @@ private final BroadcastReceiver actionTappedMessageReceiver = new BroadcastRecei
 };
 ```
 
-> #### Note
+> #### Notice
 > Please note that "reply"-style actions are only available in Android 7+. However, Mobile Messaging SDK will still display these actions as buttons for Android 6 and below. In this case `NOTIFICATION_ACTION_TAPPED` event will be triggered right after user presses appropriate action button, no input fields will be shown. `NotificationAction.getInputText()` will be empty. It is on your behalf to configure appropriate behaviour for Android 6 and below: either do not add such notification action through builder or provide a separate activity or dialog to enter text.
 
 ## Notification action custom handling
