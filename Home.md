@@ -9,7 +9,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 * [Migration guide (from 1.x to 2.x)](Migration-guide)
 
 ## Features and APIs
-* [Library events](Library events)
+* [Library events](Library-events)
 * [Server errors](Server-errors)
 * [User profile](User-profile)
   - [Users and installations](Users-and-installations)
