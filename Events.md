@@ -19,7 +19,7 @@ Custom events are those that you have defined yourself and want to track via Mob
 
 ### Create event definition
 The Event needs to be first defined on the [Portal](https://portal.infobip.com/people/events/definitions). Once defined on Portal side, it can be accepted by Mobile Messaging SDK integrated within your mobile app.
-<center><img src="https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Images/event_definition_page.png?raw=true" alt="Event Definition page on Portal"/></center>
+<center><img src="/images/EventDefinitionPage.png?raw=true" alt="Event Definition page on Portal"/></center>
 
 ### Submit event
 According to this event definition, the resulting event can be initialized within your app as follows:
@@ -57,7 +57,7 @@ In order to send the event to the server, you have two options to choose from:
     in this case the Mobile Messaging SDK will eventually send the event to the server, it will also handle possible errors and do retries for you.
 
 After the succesfull submission, the new event will appear in the Person screen, under the Events tab:
-<center><img src="https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Images/event_tab_person.png?raw=true" alt="Person events"/></center>
+<center><img src="/images/EventTabPerson.png?raw=true" alt="Person events"/></center>
 
 > ### Notice
 > Please note the "App Launch" and "Install" events on the screenshot above - these events are not custom ones but our **internal standard** events, the Mobile Messaging SDK submits them automatically for you.
