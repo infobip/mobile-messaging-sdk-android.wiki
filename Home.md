@@ -26,9 +26,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 * [Geofencing API](Geofencing-API)
 * [Android Manifest components](Android-Manifest-components)
 * [Privacy settings](Privacy-settings)
-* [Chat](Chat)
-  - [Built-in Chat UI](Chat#built-in-chat-ui)
-  - [Mobile Chat Android APIs](Chat#mobile-chat-android-apis)
+* [In-app chat](In-app-chat)
 
 ## FAQ
 * [How to display messages when app is running in the foreground?](How-to-display-messages-when-app-is-running-in-the-foreground%3F)
