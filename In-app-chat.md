@@ -1,10 +1,7 @@
 - [Intro](#intro)
 - [Display In-app chat view](#display-in-app-chat-view)
 - [Customizing chat view](#customizing-chat-view)
-  * [Title](#title)
-  * [Theme](#theme)
 - [Handling notification taps](#handling-notification-taps)
-  * [Tap behavior](#tap-behavior)
 - [Events](#events)
 
 # Intro
