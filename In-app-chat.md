@@ -28,9 +28,7 @@ Mobile Messaging In-app SDK provides a built-in chat view which you can quickly 
 InAppChat.getInstance(context).inAppChatView().show();
 ```
 
-It will immediately open chat view activity on top of current activity:
-
-<img src="images/ChatView.png?raw=true" alt="Chat View in Android" width="300px"/>
+It will immediately open chat view activity on top of current activity.
 
 ## Customizing in-app chat view
 
