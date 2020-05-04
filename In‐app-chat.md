@@ -1,6 +1,6 @@
 - [Intro](#intro)
 - [Display In-app chat view](#display-in-app-chat-view)
-- [Customizing chat view](#customizing-chat-view)
+- [Customizing In-app chat view](#customizing-in-app-chat-view)
 - [Handling notification taps](#handling-notification-taps)
 - [Events](#events)
 
@@ -27,7 +27,7 @@ InAppChat.getInstance(context).inAppChatView().show();
 
 It will immediately open chat view activity on top of current activity.
 
-## Customizing in-app chat view
+## Customizing In-app chat view
 
 Certain attributes of built-in chat view are customizable through resources.
 
