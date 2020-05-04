@@ -105,8 +105,6 @@ Mobile Chat library supports a set of [events](https://github.com/infobip/mobile
 | `CHAT_MESSAGE_RECEIVED` | `ChatMessage.createFrom(intent)` | Triggered when the message is received by the SDK |
 | `CHAT_MESSAGE_SENT` | `ChatMessage.createFrom(intent)` | Triggered when the message is sent by the SDK |
 | `CHAT_MESSAGE_TAPPED` | `ChatMessage.createFrom(intent)` | Triggered when notification for particular message is tapped by user |
-| `CHAT_MESSAGE_VIEW_ACTION_TAPPED` | `ChatMessage.createFrom(intent)`, `intent.getStringExtra(EXTRA_ACTION_ID)` | Triggered when user presses a button on a particular message inside chat view |
-| `CHAT_USER_INFO_SYNCHRONIZED` | `n/a` | Triggered when user profile is synchronized with servers |
 
 You will need to register receiver for each event of interest. In your receiver you will be able to process parameters according to the table above, for example:
 
