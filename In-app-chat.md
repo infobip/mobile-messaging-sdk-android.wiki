@@ -64,32 +64,7 @@ You can define your own custom theme for the chat view in `styles.xml` and chang
 </resources>
 ```
 
- Note that `actionMenuTextColor` and `windowActionModeOverlay` should be defined inside this theme for compatibility. This requirement will be removed in future release.
-
-### Handling message actions
-
-In order to handle button taps for chat messages, you should create your broadcast receiver:
-
-```java
-private final BroadcastReceiver actionReceiver = new BroadcastReceiver() {
-    @Override
-    public void onReceive(Context context, Intent intent) {
-        ChatMessage message = ChatMessage.createFrom(intent);
-        String actionId = intent.getStringExtra(MobileChat.EXTRA_ACTION_ID);
-        
-        // process tapped action
-    }
-};
-
-```
-
-And don't forget to register it for `"org.infobip.mobile.messaging.chat.CHAT_MESSAGE_VIEW_ACTION_TAPPED"` action 
-
-```java
-LocalBroadcastManager.getInstance(context).registerReceiver(actionReceiver, new IntentFilter(Event.CHAT_MESSAGE_VIEW_ACTION_TAPPED.getKey()));
-```
-
-Note that you can also register receiver at context level or inside your `AndroidManifest.xml`.
+Note that `actionMenuTextColor` and `windowActionModeOverlay` should be defined inside this theme for compatibility. This requirement will be removed in future release.
 
 ## Handling notification taps
 
