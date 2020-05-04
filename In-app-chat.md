@@ -11,7 +11,7 @@
 
 In-app chat SDK is built on top of [Mobile Messaging SDK](https://github.com/infobip/mobile-messaging-sdk-android) and that's why Mobile Messaging should be included into your application and properly configured. If you haven't used Mobile Messaging SDK in you application yet, then please follow [Quick start guide](https://github.com/infobip/mobile-messaging-sdk-android#quick-start-guide) to enable it. 
 
-Once Mobile Messaging SDK is up and running, enabling Mobile Chat SDK is easy. Add dependency to your app's `build.gradle` file:
+Once Mobile Messaging SDK is up and running, enabling In-app chat SDK is easy. Add dependency to your app's `build.gradle` file:
 ```
 dependencies {
     ...
@@ -96,7 +96,7 @@ ChatMessage message = ChatMessage.createFrom(intent);
 
 ## Events
 
-Mobile Chat library supports a set of [events](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-chat-sdk/src/main/java/org/infobip/mobile/messaging/chat/ChatEvent.java) which you can receive with intents in broadcast receivers:
+In-app chat library supports a set of [events](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-chat-sdk/src/main/java/org/infobip/mobile/messaging/chat/ChatEvent.java) which you can receive with intents in broadcast receivers:
 
 | Event | Parameters | Description |
 | --- | --- | --- |
