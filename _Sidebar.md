@@ -16,7 +16,7 @@
 * [Geofencing API](Geofencing-API)
 * [Android Manifest components](Android-Manifest-components)
 * [Privacy settings](Privacy-settings)
-* [In-app chat](In-app-chat)
+* [In-app chat](In‐app-chat)
 
 #### [Getting started guides](https://github.com/infobip/mobile-messaging-sdk-android/wiki#getting-started-guides)
 
