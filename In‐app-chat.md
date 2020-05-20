@@ -70,7 +70,7 @@ Mobile Messaging SDK triggers [`CHAT_MESSAGE_TAPPED`](#events) event when user t
 private final BroadcastReceiver tapReceiver = new BroadcastReceiver() {
     @Override
     public void onReceive(Context context, Intent intent) {
-        ChatMessage message = ChatMessage.createFrom(intent);
+        Message message = Message.createFrom(intent);
         
         // process message
     }
@@ -87,10 +87,10 @@ The default behavior of Mobile Messaging SDK is to open default launcher activit
 InAppChat.getInstance(context).setActivitiesToStartOnMessageTap(FirstActivity.class, SecondActivity.class);
 ```
 
-In this case library will create a stack of activities in the order specified in method call: `SecondActivity` will be on the top and then `FirstActivity`. Each activity will receive an intent with `ChatMessage` inside:
+In this case library will create a stack of activities in the order specified in method call: `SecondActivity` will be on the top and then `FirstActivity`. Each activity will receive an intent with `Message` inside:
 
 ```java
-ChatMessage message = ChatMessage.createFrom(intent);
+Message message = Message.createFrom(intent);
 ```
 
 ## Events
@@ -99,9 +99,9 @@ In-app chat library supports a set of [events](https://github.com/infobip/mobile
 
 | Event | Parameters | Description |
 | --- | --- | --- |
-| `CHAT_MESSAGE_RECEIVED` | `ChatMessage.createFrom(intent)` | Triggered when the message is received by the SDK |
-| `CHAT_MESSAGE_SENT` | `ChatMessage.createFrom(intent)` | Triggered when the message is sent by the SDK |
-| `CHAT_MESSAGE_TAPPED` | `ChatMessage.createFrom(intent)` | Triggered when notification for particular message is tapped by user |
+| `CHAT_MESSAGE_RECEIVED` | `Message.createFrom(intent)` | Triggered when the message is received by the SDK |
+| `CHAT_MESSAGE_SENT` | `Message.createFrom(intent)` | Triggered when the message is sent by the SDK |
+| `CHAT_MESSAGE_TAPPED` | `Message.createFrom(intent)` | Triggered when notification for particular message is tapped by user |
 
 You will need to register receiver for each event of interest. In your receiver you will be able to process parameters according to the table above, for example:
 
@@ -109,7 +109,7 @@ You will need to register receiver for each event of interest. In your receiver 
 private final BroadcastReceiver messageReceiver = new BroadcastReceiver() {
     @Override
     public void onReceive(Context context, Intent intent) {
-        ChatMessage message = ChatMessage.createFrom(intent);
+        Message message = Message.createFrom(intent);
         
         // process message
     }
