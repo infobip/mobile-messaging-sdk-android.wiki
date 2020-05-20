@@ -17,6 +17,8 @@ dependencies {
 ```
 Now you can start sending messages.
 
+#### Find more info about Live chat product on [Infobip docs](https://www.infobip.com/docs/live-chat).
+
 # Display In-app chat view
 
 Mobile Messaging In-app SDK provides a built-in chat view which you can quickly embed into your own application. You can start chat view with just one line of code:
