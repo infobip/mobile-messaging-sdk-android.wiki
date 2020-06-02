@@ -1,3 +1,5 @@
+**Find more info about Live chat product on [Infobip docs](https://www.infobip.com/docs/live-chat).**
+
 - [Intro](#intro)
 - [Display In-app chat view](#display-in-app-chat-view)
 - [Customize In-app chat view](#customize-in-app-chat-view)
@@ -16,8 +18,6 @@ dependencies {
 }
 ```
 Now you can start sending messages.
-
-#### Find more info about Live chat product on [Infobip docs](https://www.infobip.com/docs/live-chat).
 
 # Display In-app chat view
 
