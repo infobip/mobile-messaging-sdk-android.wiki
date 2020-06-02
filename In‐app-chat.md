@@ -39,33 +39,29 @@ You can supply your custom title for chat activity via `mm_in_app_chat_view_titl
 
 ```xml
 <resources>
-    <string name="mm_in_app_chat_view_title">My Chat</string>
+    <string name="ib_chat_view_title">My Chat</string>
 </resources>
 ```
 
 ### Theme
 
-You can define your own custom theme for the chat view in `styles.xml` and change action bar and notification bar colors, `colorPrimary` and `colorPrimaryDark` respectively. Use `mm_in_app_chat_view_theme` name for this theme.
+You can define your own custom theme for the chat view in `styles.xml` and change action bar / toolbar and notification bar colors, `colorPrimary` and `colorPrimaryDark` respectively. Use `IB_AppTheme.Chat` name for this theme.
 
 
 ```xml
 <resources>
-    <style name="mm_in_app_chat_view_theme" parent="Theme.AppCompat.Light.NoActionBar">
-        <item name="colorPrimary">#DF531B</item>
-        <item name="colorPrimaryDark">#D84315</item>
-
-        <!-- Lines below are needed for compatibility and won't be necessary for future releases -->
-        <item name="actionMenuTextColor">@android:color/white</item>
-        <item name="windowActionModeOverlay">true</item>
+    <style name="IB_AppTheme.Chat">
+        <item name="colorPrimary">@color/colorPrimary</item> <!-- color of toolbar background and send chat button tint -->
+        <item name="colorPrimaryDark">@color/colorPrimaryDark</item> <!-- color of status / notification bar -->
+        <item name="colorControlNormal">@android:color/white</item> <!-- color of navigation icon in toolbar -->
+        <item name="titleTextColor">@android:color/white</item> <!-- color of toolbar title text -->
     </style>
 </resources>
 ```
 
-Note that `actionMenuTextColor` and `windowActionModeOverlay` should be defined inside this theme for compatibility. This requirement will be removed in future release.
-
 ## Handling notification taps
 
-Mobile Messaging SDK triggers [`CHAT_MESSAGE_TAPPED`](#events) event when user taps on chat message notification. You can register broadcast receiver for this event and process corresponding message:
+Mobile Messaging SDK triggers [`NOTIFICATION_TAPPED`](#events) event when user taps on chat message notification. You can register broadcast receiver for this event and process corresponding message:
 ```java
 private final BroadcastReceiver tapReceiver = new BroadcastReceiver() {
     @Override
@@ -76,7 +72,7 @@ private final BroadcastReceiver tapReceiver = new BroadcastReceiver() {
     }
 };
 
-LocalBroadcastManager.getInstance(context).registerReceiver(tapReceiver, new IntentFilter(Event.CHAT_MESSAGE_TAPPED.getKey()));
+LocalBroadcastManager.getInstance(context).registerReceiver(tapReceiver, new IntentFilter(Event.NOTIFICATION_TAPPED.getKey()));
 ```
 
 ### Tap behavior
@@ -95,13 +91,12 @@ Message message = Message.createFrom(intent);
 
 ## Events
 
-In-app chat library supports a set of [events](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-chat-sdk/src/main/java/org/infobip/mobile/messaging/chat/ChatEvent.java) which you can receive with intents in broadcast receivers:
+In-app chat library supports the same set of [events](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-chat-sdk/src/main/java/org/infobip/mobile/messaging/Event.java) as core SDK which you can receive with intents in broadcast receivers:
 
 | Event | Parameters | Description |
 | --- | --- | --- |
-| `CHAT_MESSAGE_RECEIVED` | `Message.createFrom(intent)` | Triggered when the message is received by the SDK |
-| `CHAT_MESSAGE_SENT` | `Message.createFrom(intent)` | Triggered when the message is sent by the SDK |
-| `CHAT_MESSAGE_TAPPED` | `Message.createFrom(intent)` | Triggered when notification for particular message is tapped by user |
+| `MESSAGE_RECEIVED` | `Message.createFrom(intent)` | Triggered when the message is received by the SDK |
+| `NOTIFICATION_TAPPED` | `Message.createFrom(intent)` | Triggered when notification for particular message is tapped by user |
 
 You will need to register receiver for each event of interest. In your receiver you will be able to process parameters according to the table above, for example:
 
@@ -115,5 +110,5 @@ private final BroadcastReceiver messageReceiver = new BroadcastReceiver() {
     }
 };
 
-LocalBroadcastManager.getInstance(context).registerReceiver(messageReceiver, new IntentFilter(Event.CHAT_MESSAGE_RECEIVED.getKey()));
+LocalBroadcastManager.getInstance(context).registerReceiver(messageReceiver, new IntentFilter(Event.MESSAGE_RECEIVED.getKey()));
 ```
