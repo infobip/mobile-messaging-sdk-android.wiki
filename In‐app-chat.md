@@ -23,11 +23,11 @@ Now you can start sending messages.
 
 Mobile Messaging In-app SDK provides a built-in chat view which you can quickly embed into your own application. You need to register activity in AndroidManifest.xml like:
 ```java
-        <activity
-            android:name="org.infobip.mobile.messaging.chat.view.InAppChatActivity"
-            android:noHistory="false"
-            android:screenOrientation="portrait"
-            android:theme="@style/IB_AppTheme.Chat"/>
+<activity
+    android:name="org.infobip.mobile.messaging.chat.view.InAppChatActivity"
+    android:noHistory="false"
+    android:screenOrientation="portrait"
+    android:theme="@style/IB_AppTheme.Chat"/>
 ```
 
 and then start chat view with just one line of code:
