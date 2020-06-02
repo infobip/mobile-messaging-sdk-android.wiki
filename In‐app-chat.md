@@ -35,7 +35,7 @@ Certain attributes of built-in chat view are customizable through resources.
 
 ### Title
 
-You can supply your custom title for chat activity via `mm_in_app_chat_view_title` string in `strings.xml`:
+You can supply your custom title for chat activity via `ib_chat_view_title` string in `strings.xml`:
 
 ```xml
 <resources>
