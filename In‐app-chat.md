@@ -96,7 +96,7 @@ Message message = Message.createFrom(intent);
 
 ## Events
 
-In-app chat library supports the same set of [events](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-chat-sdk/src/main/java/org/infobip/mobile/messaging/Event.java) as core SDK which you can receive with intents in broadcast receivers:
+In-app chat library supports the same set of [events](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Events) as core SDK which you can receive with intents in broadcast receivers:
 
 | Event | Parameters | Description |
 | --- | --- | --- |
