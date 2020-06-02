@@ -1,7 +1,7 @@
 - [Intro](#intro)
 - [Display In-app chat view](#display-in-app-chat-view)
-- [Customizing In-app chat view](#customizing-in-app-chat-view)
-- [Handling notification taps](#handling-notification-taps)
+- [Customize In-app chat view](#customize-in-app-chat-view)
+- [Handle notification taps](#handle-notification-taps)
 - [Library events](#library-events)
 
 # Intro
@@ -21,16 +21,7 @@ Now you can start sending messages.
 
 # Display In-app chat view
 
-Mobile Messaging In-app SDK provides a built-in chat view which you can quickly embed into your own application. You need to register activity in AndroidManifest.xml like:
-```java
-<activity
-    android:name="org.infobip.mobile.messaging.chat.view.InAppChatActivity"
-    android:noHistory="false"
-    android:screenOrientation="portrait"
-    android:theme="@style/IB_AppTheme.Chat"/>
-```
-
-and then start chat view with just one line of code:
+Mobile Messaging In-app SDK provides a built-in chat view which you can quickly embed into your own application. You need to start chat view with just one line of code:
 
 ```java
 InAppChat.getInstance(context).inAppChatView().show();
@@ -38,7 +29,7 @@ InAppChat.getInstance(context).inAppChatView().show();
 
 It will immediately open chat view activity on top of current activity.
 
-## Customizing In-app chat view
+## Customize In-app chat view
 
 Certain attributes of built-in chat view are customizable through resources.
 
@@ -68,7 +59,7 @@ You can define your own custom theme for the chat view in `styles.xml` and chang
 </resources>
 ```
 
-## Handling notification taps
+## Handle notification taps
 
 Mobile Messaging SDK triggers [`NOTIFICATION_TAPPED`](#events) event when user taps on chat message notification. 
 Note that chat messages may be recognized by `Message.isChatMessage()` attribute:
