@@ -2,7 +2,7 @@
 - [Display In-app chat view](#display-in-app-chat-view)
 - [Customizing In-app chat view](#customizing-in-app-chat-view)
 - [Handling notification taps](#handling-notification-taps)
-- [Events](#events)
+- [Library events](#library-events)
 
 # Intro
 
@@ -94,9 +94,9 @@ In this case library will create a stack of activities in the order specified in
 Message message = Message.createFrom(intent);
 ```
 
-## Events
+## Library events
 
-In-app chat library supports the same set of [events](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Events) as core SDK which you can receive with intents in broadcast receivers:
+In-app chat library supports following set of [library events](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Library-events) related to messages as core SDK which you can receive with intents in broadcast receivers:
 
 | Event | Parameters | Description |
 | --- | --- | --- |
