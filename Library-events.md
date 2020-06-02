@@ -84,15 +84,12 @@ Following geo events are being reported using [GeoEvent](https://github.com/info
 | [`GEOFENCE_EVENTS_REPORTED`](#geofence_events_reported) | Triggered by geo module when geofence events are reported to the server. |
 
 
-Following chat events are being reported using [ChatEvent](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-chat-sdk/src/main/java/org/infobip/mobile/messaging/chat/ChatEvent.java) ([chat module](https://github.com/infobip/mobile-messaging-sdk-android/tree/master/infobip-mobile-messaging-android-chat-sdk)) class:
+Following chat events are being reported using [Event](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-sdk/src/main/java/org/infobip/mobile/messaging/Event.java) ([core module](https://github.com/infobip/mobile-messaging-sdk-android/tree/master/infobip-mobile-messaging-android-sdk)) class:
 
-| ChatEvent name | Parameters | Description |
+| Event name | Parameters | Description |
 | --- | --- | --- |
-| `CHAT_MESSAGE_RECEIVED` | `ChatMessage.createFrom(intent)` | Triggered by chat module when the message is received by the SDK. |
-| `CHAT_MESSAGE_SENT` | `ChatMessage.createFrom(intent)` | Triggered by chat module when the message is sent by the SDK. |
-| `CHAT_MESSAGE_TAPPED` | `ChatMessage.createFrom(intent)` | Triggered by chat module when notification for particular message is tapped by user. |
-| `CHAT_MESSAGE_VIEW_ACTION_TAPPED` | `ChatMessage.createFrom(intent)`, `intent.getStringExtra(EXTRA_ACTION_ID)` | Triggered by chat module when user presses a button on a particular message inside chat view. |
-| `CHAT_USER_INFO_SYNCHRONIZED` | `n/a` | Triggered by chat module when user profile is synchronized with servers. |
+| `MESSAGE_RECEIVED` | `Message.createFrom(intent)` | Triggered by chat module when the message is received by the SDK. |
+| `NOTIFICATION_TAPPED` | `Message.createFrom(intent)` | Triggered by chat module when notification for particular message is tapped by user. |
 
 
 ## Examples
