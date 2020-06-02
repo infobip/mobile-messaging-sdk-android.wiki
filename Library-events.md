@@ -88,8 +88,8 @@ Following chat events are being reported using [Event](https://github.com/infobi
 
 | Event name | Parameters | Description |
 | --- | --- | --- |
-| `MESSAGE_RECEIVED` | `Message.createFrom(intent)` | Triggered by chat module when the message is received by the SDK. |
-| `NOTIFICATION_TAPPED` | `Message.createFrom(intent)` | Triggered by chat module when notification for particular message is tapped by user. |
+| [`MESSAGE_RECEIVED`](#message_received) | `Message.createFrom(intent)` | Triggered by chat module when the message is received by the SDK. |
+| [`NOTIFICATION_TAPPED`](#notification_tapped) | `Message.createFrom(intent)` | Triggered by chat module when notification for particular message is tapped by user. |
 
 
 ## Examples
