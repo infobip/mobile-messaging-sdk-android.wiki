@@ -61,14 +61,19 @@ You can define your own custom theme for the chat view in `styles.xml` and chang
 
 ## Handling notification taps
 
-Mobile Messaging SDK triggers [`NOTIFICATION_TAPPED`](#events) event when user taps on chat message notification. You can register broadcast receiver for this event and process corresponding message:
+Mobile Messaging SDK triggers [`NOTIFICATION_TAPPED`](#events) event when user taps on chat message notification. 
+Note that chat messages may be recognized by `Message.isChatMessage()` attribute:
+
+You can register broadcast receiver for this event and process corresponding message:
 ```java
 private final BroadcastReceiver tapReceiver = new BroadcastReceiver() {
     @Override
     public void onReceive(Context context, Intent intent) {
         Message message = Message.createFrom(intent);
         
-        // process message
+        if (message.isChatMessage()) {
+            // process message
+        }
     }
 };
 
