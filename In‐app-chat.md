@@ -5,6 +5,7 @@
 - [Customize In-app chat view](#customize-in-app-chat-view)
 - [Handle notification taps](#handle-notification-taps)
 - [Library events](#library-events)
+- [Sending attachments](#sending-attachments)
 
 # Intro
 
@@ -116,4 +117,15 @@ private final BroadcastReceiver messageReceiver = new BroadcastReceiver() {
 };
 
 LocalBroadcastManager.getInstance(context).registerReceiver(messageReceiver, new IntentFilter(Event.MESSAGE_RECEIVED.getKey()));
+```
+
+# Sending attachments
+
+Starting from [3.1.0 SDK version](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/3.1.0), we've added sending attachments feature.
+In order to be able to capture photo and video you will need to declare uses-permission in `Manifest.xml`. Add camera permission inside <manifest> tag.
+```
+<manifest ...>
+...
+    <uses-permission android:name="android.permission.CAMERA" />
+...
 ```
