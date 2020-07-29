@@ -5,6 +5,6 @@ String pushRegistrationId = MobileMessaging.getInstance(Context).getInstallation
 ```
 
 This identifier:
-- matches one to one with FCM(GCM) cloud token of the particular application installation
+- matches one to one with FCM(HMS) cloud token of the particular application installation
 - is only available after [REGISTRATION_CREATED](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Events#registration_created) event
 - does not change for the whole lifetime of the application installation
