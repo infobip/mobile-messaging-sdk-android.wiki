@@ -2,11 +2,11 @@
 - [Send rich notification](#send-rich-notification)
 - [Receive it on device](#receive-it-on-device)
 
-Mobile messaging platform enables you to attach an image URL to notification since MM SDK version 1.6.4.
+Mobile messaging platform enables you to attach an image URL to notification since MM SDK version 1.6.4, [Huawei SDK 1.0.0](https://github.com/infobip/mobile-messaging-sdk-huawei).
 
 ## Requirements
 
-* Android MM SDK 1.6.4+
+* Android MM SDK 1.6.4 and above or Huawei SDK 1.0.0 and above
 * for expanded, big picture view use Android version 4.1+ (Jelly Bean, API Level 16). image in normal notification view is supported on all Android versions
 * supported: image, gif
     * file formats: JPEG, PNG, GIF (only **static image** is shown if gif is provided)
