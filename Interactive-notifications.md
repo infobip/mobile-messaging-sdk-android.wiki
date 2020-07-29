@@ -8,17 +8,7 @@ Starting in Android N, actions are shown without icons in order to accommodate m
 
 ## Configure project to use interactive notifications
 
-1. Add dependency to `build.gradle` file. Interactive messages require only core module library to be included, all other dependencies will be linked transitively. Configuration below should be the right one:
-
-```xml
-implementation ('org.infobip.mobile.messaging.api:infobip-mobile-messaging-android-sdk:2.+@aar') {
-    transitive = true;
-}
-```
-Check latest version [here](https://github.com/infobip/mobile-messaging-sdk-android/releases).
-
-> ### Notice
-> All required manifest components are merged to application manifest automatically by manifest merger. Please include [push-related components](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Android-Manifest-components#push-notifications) to manifest manually **only if manifest merger was disabled**.
+1. Add MM SDK dependency to `build.gradle` file following quick start guide. Interactive messages require only core module library to be included, all other dependencies will be linked transitively.
 
 2. Use `setNotificationCategories` method to [subscribe to custom categories](#custom-categories)
 
