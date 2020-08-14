@@ -104,12 +104,8 @@ public class DeepLinkLandingActivity extends AppCompatActivity {
 After that `DeepLinkLandingActivity` will be able to process deep links and to create stack of screens that we registered earlier. The only thing left is to create deep link and send it.
 
 **4. Now we can send the message with deep link inside.**
-Such deep link can be sent as part of a custom payload via [Portal](https://portal.infobip.com/communications/flow/create) or [HTTP API](https://dev.infobip.com/#programmable-communications/mobile-app-messaging/send-single-push-notification):
-```json
-"customPayload": {
-    "deeplink": "com.infobip.mobilemessaging://deeplink/redScreen/greenScreen/blueScreen"
-}
-```
+Such deep link can be sent via [Portal](https://portal.infobip.com/communications/flow/create) or [HTTP API](https://dev.infobip.com/#programmable-communications/mobile-app-messaging/send-single-push-notification), for our example `deeplink` parameter will be following "com.infobip.mobilemessaging://deeplink/redScreen/greenScreen/blueScreen".
+
 Then we can handle [messageTapped](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Events#notification_tapped) event and initiate processing of a deep link:
 ```java
 final BroadcastReceiver notificationTappedReceiver = new BroadcastReceiver() {
