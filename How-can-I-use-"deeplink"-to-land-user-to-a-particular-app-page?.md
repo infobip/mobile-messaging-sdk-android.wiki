@@ -1,9 +1,19 @@
 This page describes one of the approaches of handling deep links in your app when user taps on a notification. 
 
+- [How to send deep link within the message](#How-to-send-deep-link-within-the-message)
+- [Example of the code implementation](#Example-of-the-code-implementation)
+- [Registering of the custom URL scheme](#Registering-of-the-custom-URL-scheme)
+
+# How to send deep link within the message
+
 First you will need to identify the schema for your deep link, usually it is reverse DNS notation:
 `com.infobip.mobilemessaging://deeplink/`. And also define screens that you want to open as part of deep link such as `redScreen`, `greenScreen`, `blueScreen`. And then it will be possible to send deep link with message and to handle `messageTapped` event.
 
-**1. Let's create a simple activity that will receive `Message` together with intent and display message text in the middle of the screen.** With following layout:
+To send message with `deeplink` parameter you can use [Portal](https://portal.infobip.com/broadcast/) or [HTTP API](https://dev.infobip.com/#programmable-communications/mobile-app-messaging/send-single-push-notification), ask your account manager in case of further questions. For our example deep link parameter will be following `com.infobip.mobilemessaging://deeplink/redScreen/greenScreen/blueScreen`
+
+# Example of the code implementation
+
+1. Let's create a simple activity that will receive `Message` together with intent and display message text in the middle of the screen. With following layout:
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -47,7 +57,7 @@ class RedScreenActivity extends AppCompatActivity {
 }
 ```
 
-**2. Then we will create a list of such screens and assign appropriate identifiers for the screens**
+2. Then we will create a list of such screens and assign appropriate identifiers for the screens
 ```java
 final Map<String, Class<? extends Activity>> activityMap = new HashMap<String, Class<? extends Activity>>() {{
     put("redScreen", RedScreenActivity.class);
@@ -57,7 +67,7 @@ final Map<String, Class<? extends Activity>> activityMap = new HashMap<String, C
 ```
 where `RedScreenActivity.class`, `GreenScreenActivity.class`, `BlueScreenActivity.class` are simple activity screens that vary only by background color. 
 
-**3. Now let's register deep link in the manifest so that your application can handle it.**
+3. Now let's register deep link in the manifest so that your application can handle it.
 Make sure to register your proprietary deep link in your activity, `com.infobip.mobilemessaging://deeplink` is here just as an example.
 ```xml
 <activity
@@ -103,7 +113,7 @@ public class DeepLinkLandingActivity extends AppCompatActivity {
 
 After that `DeepLinkLandingActivity` will be able to process deep links and to create stack of screens that we registered earlier. The only thing left is to create deep link and send it.
 
-**4. Now we can send the message with deep link inside.**
+4. Now we can send the message with deep link inside.
 Such deep link can be sent via [Portal](https://portal.infobip.com/communications/flow/create) or [HTTP API](https://dev.infobip.com/#programmable-communications/mobile-app-messaging/send-single-push-notification), for our example `deeplink` parameter will be following "com.infobip.mobilemessaging://deeplink/redScreen/greenScreen/blueScreen".
 
 Then we can handle [messageTapped](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Events#notification_tapped) event and initiate processing of a deep link:
