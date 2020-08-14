@@ -104,7 +104,7 @@ public class DeepLinkLandingActivity extends AppCompatActivity {
 After that `DeepLinkLandingActivity` will be able to process deep links and to create stack of screens that we registered earlier. The only thing left is to create deep link and send it.
 
 **4. Now we can send the message with deep link inside.**
-Such deep link can be sent as part of a custom payload via [Portal](https://portal.infobip.com/broadcast/) or [HTTP API](https://dev.infobip.com/docs/send-push-notifications):
+Such deep link can be sent as part of a custom payload via [Portal](https://portal.infobip.com/communications/flow/create) or [HTTP API](https://dev.infobip.com/#programmable-communications/mobile-app-messaging/send-single-push-notification):
 ```json
 "customPayload": {
     "deeplink": "com.infobip.mobilemessaging://deeplink/redScreen/greenScreen/blueScreen"
