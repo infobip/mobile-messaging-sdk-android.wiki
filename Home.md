@@ -33,7 +33,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 * [How to completely stop or start receiving push messages?](How-to-completely-stop-or-start-receiving-push-messages)
 * [How to retrieve a message in my Activity when user taps on a notification?](How-to-retrieve-a-message-in-my-Activity-when-user-taps-on-a-notification%3F)
 * [How to open application webView on message tap?](How-to-open-application-webView-on-message-tap%3F)
-* [How can I use "deeplink" from custom payload to land user to a particular app page?](How-can-I-use-%22deeplink%22-from-custom-payload-to-land-user-to-a-particular-app-page%3F)
+* [How can I use "deeplink" to land user to a particular app page?](How-can-I-use-"deeplink"-to-land-user-to-a-particular-app-page%3F)
 * [How to use custom notification sound?](How-to-use-custom-notification-sound%3F)
 * [How do I get Infobip's unique (push registration) ID?](How-do-I-get-Infobip's-unique-(push-registration)-ID%3F)
 * [How can I achieve handling by Infobip's Firebase and my Firebase messaging service?](How-can-I-achieve-handling-by-Infobip's-Firebase-and-my-Firebase-messaging-service%3F)
