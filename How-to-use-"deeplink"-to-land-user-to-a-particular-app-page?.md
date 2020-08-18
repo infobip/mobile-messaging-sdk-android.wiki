@@ -2,7 +2,6 @@ This page describes one of the approaches of handling deep links in your app whe
 
 - [How to send deep link within the message](#How-to-send-deep-link-within-the-message)
 - [Example of the code implementation](#Example-of-the-code-implementation)
-- [Registering of the custom URL scheme](#Registering-of-the-custom-URL-scheme)
 
 # How to send deep link within the message
 
@@ -111,12 +110,9 @@ public class DeepLinkLandingActivity extends AppCompatActivity {
 }
 ```
 
-After that `DeepLinkLandingActivity` will be able to process deep links and to create stack of screens that we registered earlier. The only thing left is to create deep link and send it.
+After that `DeepLinkLandingActivity` will be able to process deep links and to create stack of screens that we registered earlier.
 
-4. Now we can send the message with deep link inside.
-Such deep link can be sent via [Portal](https://portal.infobip.com/communications/flow/create) or [HTTP API](https://dev.infobip.com/#programmable-communications/mobile-app-messaging/send-single-push-notification), for our example `deeplink` parameter will be following "com.infobip.mobilemessaging://deeplink/redScreen/greenScreen/blueScreen".
-
-Then we can handle [messageTapped](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Events#notification_tapped) event and initiate processing of a deep link:
+4. Let's implement [messageTapped](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Events#notification_tapped) event handling and initiate processing of a deep link:
 ```java
 final BroadcastReceiver notificationTappedReceiver = new BroadcastReceiver() {
         @Override
@@ -135,7 +131,6 @@ final BroadcastReceiver notificationTappedReceiver = new BroadcastReceiver() {
         }
     };
 ```
-
-Afterwards, `notificationTapped` event will be processed and several activities will be opened one on top of another accordingly to the sequence of screens in the deep link.
+The only thing left is to create deep link and send it. When `notificationTapped` event will be processed, several activities will be opened one on top of another accordingly to the sequence of screens in the deep link.
 
 Full source code can be found in [example application](https://github.com/infobip/mobile-messaging-sdk-android/tree/master/infobip-mobile-messaging-android-demo/src/deeplink).
