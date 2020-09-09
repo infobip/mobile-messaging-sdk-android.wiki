@@ -129,3 +129,8 @@ In order to be able to capture photo and video you will need to declare uses-per
     <uses-permission android:name="android.permission.CAMERA" />
 ...
 ```
+
+# Attachments preview
+
+Starting from [3.4.0 SDK version](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/3.4.0), we added attachments preview feature.
+Supported file types are Images, Videos and PDFs.
