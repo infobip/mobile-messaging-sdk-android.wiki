@@ -6,6 +6,7 @@
 - [Handle notification taps](#handle-notification-taps)
 - [Library events](#library-events)
 - [Sending attachments](#sending-attachments)
+- [Attachments preview](#attachments-preview)
 
 # Intro
 
@@ -133,4 +134,4 @@ In order to be able to capture photo and video you will need to declare uses-per
 # Attachments preview
 
 Starting from [3.4.0 SDK version](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/3.4.0), we added attachments preview feature.
-Supported file types are Images, Videos and PDFs.
+Supported file types are Images and Videos.
