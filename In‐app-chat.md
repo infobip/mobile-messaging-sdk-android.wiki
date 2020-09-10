@@ -7,6 +7,7 @@
 - [Library events](#library-events)
 - [Sending attachments](#sending-attachments)
 - [Attachments preview](#attachments-preview)
+- [Supported attachment types](#supported-attachment-types)
 
 # Intro
 
@@ -134,4 +135,17 @@ In order to be able to capture photo and video you will need to declare uses-per
 # Attachments preview
 
 Starting from [3.4.0 SDK version](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/3.4.0), we added attachments preview feature.
-Supported file types are Images and Videos.
+In order to be able to save attachment you will need to declare uses-permission in `Manifest.xml`. Add WRITE_EXTERNAL_STORAGE permission inside <manifest> tag.
+```
+<manifest ...>
+...
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+...
+```
+
+# Supported attachment types
+
+| Media type | File size | File format |
+| --- | --- | --- |
+|image|10MB|JPG, JPEG, PNG|
+|video|10MB|MP4|
