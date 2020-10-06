@@ -20,6 +20,11 @@ dependencies {
     implementation "org.infobip.mobile.messaging.api:infobip-mobile-messaging-android-chat-sdk:3.+@aar"
 }
 ```
+Starting from [4.0.0](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/4.0.0) version method for activation of in-app chat service should be called before opening chat screen:
+```
+   InAppChat.getInstance(context).activate();
+```
+
 Now you can start sending messages.
 
 # Display In-app chat view
