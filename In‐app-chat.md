@@ -70,7 +70,7 @@ You can define your own custom theme for the chat view in `styles.xml` and chang
 ```xml
 <resources>
     <style name="IB_AppTheme.ChatAttach">
-        <item name="colorPrimary">@color/colorPrimary</item> <!-- color of toolbar background and send chat button tint -->
+        <item name="colorPrimary">@color/colorPrimary</item> <!-- color of toolbar background -->
         <item name="colorPrimaryDark">@color/colorPrimaryDark</item> <!-- color of status / notification bar -->
         <item name="colorControlNormal">@android:color/white</item> <!-- color of navigation icon in toolbar -->
         <item name="titleTextColor">@android:color/white</item> <!-- color of toolbar title text -->
