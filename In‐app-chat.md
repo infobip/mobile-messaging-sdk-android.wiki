@@ -53,12 +53,23 @@ You can supply your custom title for chat activity via `ib_chat_view_title` stri
 
 ### Theme
 
-You can define your own custom theme for the chat view in `styles.xml` and change action bar / toolbar and notification bar colors, `colorPrimary` and `colorPrimaryDark` respectively. Use `IB_AppTheme.Chat` name for this theme.
+You can define your own custom theme for the chat view in `styles.xml` and change action bar / toolbar and notification bar colors, `colorPrimary` and `colorPrimaryDark` respectively. Use `IB_AppTheme.Chat` name for this chat view theme and `IB_AppTheme.ChatAttach` name for chat attachments preview theme.
 
 
 ```xml
 <resources>
     <style name="IB_AppTheme.Chat">
+        <item name="colorPrimary">@color/colorPrimary</item> <!-- color of toolbar background and send chat button tint -->
+        <item name="colorPrimaryDark">@color/colorPrimaryDark</item> <!-- color of status / notification bar -->
+        <item name="colorControlNormal">@android:color/white</item> <!-- color of navigation icon in toolbar -->
+        <item name="titleTextColor">@android:color/white</item> <!-- color of toolbar title text -->
+    </style>
+</resources>
+```
+
+```xml
+<resources>
+    <style name="IB_AppTheme.ChatAttach">
         <item name="colorPrimary">@color/colorPrimary</item> <!-- color of toolbar background and send chat button tint -->
         <item name="colorPrimaryDark">@color/colorPrimaryDark</item> <!-- color of status / notification bar -->
         <item name="colorControlNormal">@android:color/white</item> <!-- color of navigation icon in toolbar -->
