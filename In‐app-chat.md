@@ -148,6 +148,8 @@ In order to be able to capture photo and video you will need to declare uses-per
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
 ...
 ```
+> ### Notice:
+> Images captured from camera are resized to `MAX_HEIGHT = 1280.0f` and `MAX_WIDTH = 720.0f` and saved to `/Pictures/<Your app name>/InAppChat` folder.
 
 # Attachments preview
 
