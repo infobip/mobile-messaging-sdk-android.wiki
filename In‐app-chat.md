@@ -140,18 +140,19 @@ LocalBroadcastManager.getInstance(context).registerReceiver(messageReceiver, new
 # Sending attachments
 
 Starting from [3.1.0 SDK version](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/3.1.0), we've added sending attachments feature.
-In order to be able to capture photo and video you will need to declare uses-permission in `Manifest.xml`. Add camera permission inside <manifest> tag.
+In order to be able to capture photo and video you will need to declare uses-permission in `Manifest.xml`. Add CAMERA and WRITE_EXTERNAL_STORAGE permission inside <manifest> tag.
 ```
 <manifest ...>
 ...
     <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
 ...
 ```
 
 # Attachments preview
 
 Starting from [3.4.0 SDK version](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/3.4.0), we added attachments preview feature.
-In order to be able to save attachment you will need to declare uses-permission in `Manifest.xml`. Add WRITE_EXTERNAL_STORAGE permission inside <manifest> tag.
+In order to be able to save attachment you will need to declare uses-permission in `Manifest.xml`. Add WRITE_EXTERNAL_STORAGE permission inside <manifest> tag if it's not added on previous step.
 ```
 <manifest ...>
 ...
