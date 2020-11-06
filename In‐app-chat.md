@@ -13,11 +13,12 @@
 
 In-app chat SDK is built on top of [Mobile Messaging SDK](https://github.com/infobip/mobile-messaging-sdk-android) and that's why Mobile Messaging should be included into your application and properly configured. If you haven't used Mobile Messaging SDK in you application yet, then please follow [Quick start guide](https://github.com/infobip/mobile-messaging-sdk-android#quick-start-guide) to enable it. 
 
-Once Mobile Messaging SDK is up and running, enabling In-app chat SDK is easy. Add dependency to your app's `build.gradle` file:
+Once Mobile Messaging SDK is up and running, enabling In-app chat SDK is easy. Add dependencies to your app's `build.gradle` file:
 ```
 dependencies {
     ...
     implementation "org.infobip.mobile.messaging.api:infobip-mobile-messaging-android-chat-sdk:4.+@aar"
+    implementation 'androidx.exifinterface:exifinterface:1.1.0'
 }
 ```
 Starting from [4.0.0](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/4.0.0) version method for activation of in-app chat service should be called after initializing MobileMessaging SDK:
