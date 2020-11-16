@@ -15,7 +15,7 @@ WebView will be opened automatically without additional coding, but theme could 
 
 ### Opening of the external web content in device browser
 
-Will be opened automatically without additional coding for both iOS and Android platforms
+Will be opened automatically without additional coding.
 
 ### Opening of particular mobile app screen over deeplink
 
