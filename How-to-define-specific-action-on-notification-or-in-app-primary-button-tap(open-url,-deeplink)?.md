@@ -20,3 +20,13 @@ Will be opened automatically without additional coding.
 ### Opening of particular mobile app screen over deeplink
 
 Example can be found by the link - [How to use "deeplink" to land user to a particular app page?](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-to-use-%22deeplink%22-to-land-user-to-a-particular-app-page%3F)
+
+## `Message` object
+
+`Message` object can contain following fields, depending on action, which is used.
+
+```java
+String webViewUrl = message.setWebViewUrl(); // URL, url to display in webView
+String browserUrl = message.setBrowserUrl(); // URL, url to open in browser
+String deepLink = message.getDeeplink(); // URL, deeplink url
+```
