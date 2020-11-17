@@ -26,7 +26,7 @@ Example can be found by the link - [How to use "deeplink" to land user to a part
 `Message` object can contain following fields, depending on action, which is used.
 
 ```java
-String webViewUrl = message.setWebViewUrl(); // URL, url to display in webView
-String browserUrl = message.setBrowserUrl(); // URL, url to open in browser
+String webViewUrl = message.getWebViewUrl(); // URL, url to display in webView
+String browserUrl = message.getBrowserUrl(); // URL, url to open in browser
 String deepLink = message.getDeeplink(); // URL, deeplink url
 ```
