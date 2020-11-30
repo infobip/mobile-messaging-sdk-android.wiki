@@ -133,4 +133,4 @@ final BroadcastReceiver notificationTappedReceiver = new BroadcastReceiver() {
 ```
 The only thing left is to create deep link and send it. When `notificationTapped` event will be processed, several activities will be opened one on top of another accordingly to the sequence of screens in the deep link.
 
-Full source code can be found in [example application](https://github.com/infobip/mobile-messaging-sdk-android/tree/master/infobip-mobile-messaging-android-demo/src/deeplink).
+Full source code can be found in [Firebase example application](https://github.com/infobip/mobile-messaging-sdk-android/tree/master/infobip-mobile-messaging-android-demo/src/deeplink) and [Huawei example application](https://github.com/infobip/mobile-messaging-sdk-huawei/wiki/Example-application).
