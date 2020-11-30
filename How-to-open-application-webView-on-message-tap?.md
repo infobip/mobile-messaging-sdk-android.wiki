@@ -18,4 +18,4 @@ You can define your own custom theme for the webView in `styles.xml` and change 
 </resources>
 ```
 
-Theme usage example you can find in our [example application](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Example-application), provided with SDK.
+Theme usage example you can find in our [Firebase example application](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Example-application) and [Huawei example application](https://github.com/infobip/mobile-messaging-sdk-huawei/wiki/Example-application), provided with SDK.
