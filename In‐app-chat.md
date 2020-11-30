@@ -18,7 +18,7 @@ Once Mobile Messaging SDK is up and running, enabling In-app chat SDK is easy. A
 dependencies {
     ...
     implementation "org.infobip.mobile.messaging.api:infobip-mobile-messaging-android-chat-sdk:4.+@aar"
-    implementation 'androidx.exifinterface:exifinterface:1.1.0'  // 1.1.0 is an example, can be any 1.+ version
+    implementation 'androidx.exifinterface:exifinterface:1.1.0'  // can be any 1.+ version, 1.1.0 is an example
 }
 ```
 Starting from [4.0.0](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/4.0.0) version method for activation of in-app chat service should be called after initializing MobileMessaging SDK:
