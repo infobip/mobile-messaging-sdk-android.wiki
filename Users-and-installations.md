@@ -266,7 +266,7 @@ Detailed description on what list of objects is, some common use cases and how t
 Mobile implementation specifics:
 - as provided in the upper example of updating custom attributes, list of objects can be set as a custom attribute, but this type is more complex
 - list of objects needs to be created on web
-- it needs to have the same structure as on web when it's provided from SDK
+- it needs to have the same structure as on web when it's provided from SDK, otherwise error will be returned as an error response
 - supported types are: `string`, `number`, `boolean`, `date` and `datetime`
 
 ### Tags
