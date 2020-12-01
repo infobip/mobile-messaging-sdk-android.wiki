@@ -210,7 +210,9 @@ MobileMessaging.getInstance(context).saveUser(user, new MobileMessaging.ResultLi
 ```
 
 ### Custom attributes
-Apart from a list of standard attributes, each `User` can have a set of custom ones. These are commonly used to cover any use-cases about targeting and segmentation, which are not covered by the platform out of the box. Custom attributes are key (`string`) and value (`string`, `number`, `boolean`, `date`, `datetime` or `list of objects`) pairs.
+Apart from a list of standard attributes, each `User` can have a set of custom ones. These are commonly used to cover any use-cases about targeting and segmentation, which are not covered by the platform out of the box. Custom attributes are key-value pairs. Keys are of `string` type, values can be of `string`, `number`, `boolean`, `date`, `datetime` or `list of objects` data type. 
+
+Difference between `date` and `datetime` types is that usage of `date` doesn't sync time to the server (e.g. "2020-11-30"), but with `datetime` we provide timestamp as well that can be visible on web. 
 
 You can easily update custom attributes of a user with the same api:
 ```java
