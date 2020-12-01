@@ -210,17 +210,35 @@ MobileMessaging.getInstance(context).saveUser(user, new MobileMessaging.ResultLi
 ```
 
 ### Custom attributes
-Apart from a list of standard attributes, each `User` can have a set of custom ones. These are commonly used to cover any use-cases about targeting and segmentation, which are not covered by the platform out of the box. Custom attributes are key (`string`) and value (`string`, `number`, `boolean` or `date`) pairs.
+Apart from a list of standard attributes, each `User` can have a set of custom ones. These are commonly used to cover any use-cases about targeting and segmentation, which are not covered by the platform out of the box. Custom attributes are key (`string`) and value (`string`, `number`, `boolean`, `date`, `datetime` or `list of objects`) pairs.
 
 You can easily update custom attributes of a user with the same api:
 ```java
 User user = new User();
 user.setCustomAttribute("favouriteMeal", new CustomAttributeValue("pizza"));
 user.setCustomAttribute("bootSize", new CustomAttributeValue(9));
-user.setCustomAttribute("installationDate", new CustomAttributeValue(new Date()));
 user.setCustomAttribute("isSubscribed", new CustomAttributeValue(true));
-user.removeCustomAttribute("height");
+user.setCustomAttribute("installationDate", new CustomAttributeValue(new Date()));
+user.setCustomAttribute("lastVisitDateTime", new CustomAttributeValue(new CustomAttributeValue.DateTime(new Date())));
+user.removeCustomAttribute("height"); // this way data will be erased on server
 
+// add list of objects as a custom attribute
+ArrayList<ListCustomAttributeItem> favsList = new ArrayList<>();
+ListCustomAttributeItem listCustomAttributeItem1 = ListCustomAttributeItem.builder()
+    .putString("id", "1")
+    .putNumber("price", 99.99)
+    .putBoolean("sale", true)
+    .build();     
+ListCustomAttributeItem listCustomAttributeItem2 = ListCustomAttributeItem.builder()
+    .putString("id", "2")
+    .putNumber("price", 149.99)
+    .putBoolean("sale", false)
+    .build();
+favsList.add(listCustomAttributeItem1);
+favsList.add(listCustomAttributeItem2);
+user.setListCustomAttribute("favsList", new ListCustomAttributeValue(favsList));
+
+// save data to server
 MobileMessaging.getInstance(context).saveUser(user, new MobileMessaging.ResultListener<User>() {
     @Override
     public void onResult(Result<User, MobileMessagingError> result) {
@@ -236,10 +254,20 @@ String favoriteMeal = user.getCustomAttributeValue("favoriteMeal").stringValue()
 Integer bootSize = user.getCustomAttributeValue("bootSize").numberValue().intValue();
 Boolean isSubscribed = user.getCustomAttributeValue("isSubscribed").booleanValue();
 Date installationDate = user.getCustomAttributeValue("installationDate").dateValue();
+CustomAttributeValue.DateTime lastVisitDateTime = user.getCustomAttributeValue("lastVisitDateTime").dateTimeValue();
+List<ListCustomAttributeItem> favsList2 = user.getListCustomAttributeItems("favsList");
 ```
 
 With this data, you can segment users by using [Segments](https://portal.infobip.com/people/segments) and target them by their custom attribute values:
 <center><img src="images/TargetSubscriptions.png" alt="Create a Segment"/></center>
+
+#### List of objects
+Detailed description on what list of objects is, some common use cases and how to set it on web are provided (here)[https://www.infobip.com/docs/people/lists]. 
+Mobile implementation specifics:
+- as provided in the upper example of updating custom attributes, list of objects can be set as a custom attribute, but this type is more complex
+- list of objects needs to be created on web
+- it needs to have the same structure as on web when it's provided from SDK
+- supported types are: `string`, `number`, `boolean`, `date` and `datetime`
 
 ### Tags
 You can add or remove `Tags` from users based on their preferences or interests. Using `Tags` you can easily segment users which are interested in any specific topic and send messages only to such users.
