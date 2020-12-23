@@ -82,6 +82,3 @@ protected void onResume() {
 
 </p>
 </details>
-
-</p>
-</details>

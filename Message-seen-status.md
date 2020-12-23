@@ -49,6 +49,3 @@ new MobileMessaging.Builder(application)
 
 </p>
 </details>
-
-</p>
-</details>
