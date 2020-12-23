@@ -463,6 +463,9 @@ public void onReceive(Context context, Intent intent) {
 </p>
 </details>
 
+</p>
+</details>
+
 ### PERSONALIZED
 
 Action name to subscribe to: `org.infobip.mobile.messaging.PERSONALIZED`. Receiving event data in BroadcastReceiver:
