@@ -18,10 +18,45 @@ Check latest version [here](https://github.com/infobip/mobile-messaging-sdk-andr
 ## Enabling the Geofencing service
 In order to enable the Geofencing service, use the following option:
 
+```kotlin
+MobileGeo.getInstance(this).activateGeofencing()
+```
+<details><summary>expand to see Java code</summary>
+<p>
+
 ```java
 MobileGeo.getInstance(this).activateGeofencing();
 ```
+
+</p>
+</details>
 Geofencing service requires location permission. For Android versions bigger than 6.0 Marshmallow, it's important to [request location permission](https://developer.android.com/training/permissions/requesting.html) from user manually, or system may throw `SecurityException` if permission is not accepted already:
+
+```kotlin
+override fun onCreate(savedInstanceState: Bundle) {
+    if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+        val permissions = arrayOf(Manifest.permission.ACCESS_FINE_LOCATION)
+        ActivityCompat.requestPermissions(this, permissions, LOCATION_PERMISSION_REQUEST_CODE)
+        return
+    }
+    MobileGeo.getInstance(this).activateGeofencing()
+}
+
+  ...
+
+open fun onRequestPermissionsResult(requestCode: Int, @NonNull permissions: Array<String>, @NonNull grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            return
+        }
+        if (requestCode != LOCATION_PERMISSION_REQUEST_CODE) {
+            return
+        }
+        MobileGeo.getInstance(this).activateGeofencing()
+    }
+```
+<details><summary>expand to see Java code</summary>
+<p>
 
 ```java
 @Override
@@ -53,8 +88,23 @@ public void onRequestPermissionsResult(int requestCode, @NonNull String[] permis
 
 ```
 
+</p>
+</details>
+
 ## Handle area entered event
 When geofence area is entered, `GeoEvent.GEOFENCE_AREA_ENTERED` event is triggered. You can handle geofence area details using [Geo](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-geo-sdk/src/main/java/org/infobip/mobile/messaging/geo/Geo.java) object and campaign details using [GeoMessage](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-geo-sdk/src/main/java/org/infobip/mobile/messaging/geo/GeoMessage.java) object:
+```kotlin
+val geofenceAreaEnteredReceiver: BroadcastReceiver = object : BroadcastReceiver() {
+    override fun onReceive(context: Context?, intent: Intent) {
+        val geoMessage: GeoMessage = GeoMessage.createFrom(intent.extras)
+        val geo = geoMessage.geo
+        // do something...
+    }
+}
+```
+<details><summary>expand to see Java code</summary>
+<p>
+
 ```java
 private final BroadcastReceiver geofenceAreaEnteredReceiver = new BroadcastReceiver() {
     @Override
@@ -66,12 +116,26 @@ private final BroadcastReceiver geofenceAreaEnteredReceiver = new BroadcastRecei
 };
 ```
 
+</p>
+</details>
+
 Don't forget to register your `BroadcastReceiver` to `GEOFENCE_AREA_ENTERED` event:
+```kotlin
+val localBroadcastManager = LocalBroadcastManager.getInstance(this)
+localBroadcastManager.registerReceiver(geofenceAreaEnteredReceiver,
+        IntentFilter(GeoEvent.GEOFENCE_AREA_ENTERED.key))
+```
+<details><summary>expand to see Java code</summary>
+<p>
+
 ```java
 LocalBroadcastManager localBroadcastManager = LocalBroadcastManager.getInstance(this);
 localBroadcastManager.registerReceiver(geofenceAreaEnteredReceiver,
         new IntentFilter(GeoEvent.GEOFENCE_AREA_ENTERED.getKey()));
 ```
+
+</p>
+</details>
 
 
 ## Choose the optimal radius for your geofence

@@ -40,6 +40,27 @@ As already mentioned, for interactive notifications actions defined for category
 
 In the event you've subscribed to you can check which action has been chosen and act upon it:
 
+```kotlin
+private val actionTappedMessageReceiver = object: BroadcastReceiver() {
+    override fun onReceive(context:Context, intent: Intent) {
+        val message = Message.createFrom(intent.extras)
+        val action = NotificationAction.createFrom(intent.extras)
+        if (action?.id == "mm_open") {
+            // TODO my business logic
+        }
+    }
+}
+    
+override fun onResume() {
+    super.onResume()
+    // subscribe to NOTIFICATION_ACTION_TAPPED event
+    val localBroadcastManager = LocalBroadcastManager.getInstance(this)
+    localBroadcastManager.registerReceiver(actionTappedMessageReceiver, IntentFilter(InteractiveEvent.NOTIFICATION_ACTION_TAPPED.key))
+} 
+```
+<details><summary>expand to see Java code</summary>
+<p>
+
 ```java
 // declare action tapped message receiver
 private final BroadcastReceiver actionTappedMessageReceiver = new BroadcastReceiver() {
@@ -63,6 +84,9 @@ protected void onResume() {
     localBroadcastManager.registerReceiver(actionTappedMessageReceiver, new IntentFilter(InteractiveEvent.NOTIFICATION_ACTION_TAPPED.getKey()));
 }
 ```
+
+</p>
+</details>
 
 ## Banner
 Temporary banners will simply appear at the top of your screen and then disappear after few seconds. When `inAppStyle` notification option is set to `BANNER` for API call or in Portal campaign settings, the in-app notification will be shown up in the following cases:

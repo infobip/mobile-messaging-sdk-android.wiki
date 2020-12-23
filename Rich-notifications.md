@@ -38,6 +38,26 @@ Provided image will be displayed in the notification drawer where default rich n
 
 The following example shows how you can retrieve the content url from within your application by [subscribing to message received Event](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Events):
 
+```kotlin
+// declare message receiver
+private val messageReceiver = object: BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        val message = Message.createFrom(intent.extras)
+        val myImage = message.contentUrl
+        // your additional code
+    }
+}
+
+override fun onResume() {
+    super.onResume()
+    // subscribe to MESSAGE_RECEIVED event
+    val localBroadcastManager = LocalBroadcastManager.getInstance(this)
+    localBroadcastManager.registerReceiver(messageReceiver, IntentFilter(Event.MESSAGE_RECEIVED.key))
+}
+```
+<details><summary>expand to see Java code</summary>
+<p>
+
 ```java
 // declare message receiver
 private final BroadcastReceiver messageReceiver = new BroadcastReceiver() {
@@ -59,3 +79,6 @@ protected void onResume() {
     localBroadcastManager.registerReceiver(messageReceiver, new IntentFilter(Event.MESSAGE_RECEIVED.getKey()));
 }
 ```
+
+</p>
+</details>

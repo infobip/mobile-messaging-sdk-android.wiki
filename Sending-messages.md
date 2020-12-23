@@ -10,6 +10,22 @@ Once your server receives an MO message, it’s up to its' logic to identify the
 ### Sending messages with custom payload
 
 Following example code shows how you can send MO messages from mobile device:
+```kotlin
+val message = Message()
+message.destination = "jgbh-r#HJbtyx7ny3ugd-34fhj3LKjl"
+message.body = "This is my mobile-originated message!"
+
+val customPayload = JSONObject()
+customPayload.put("order_name", "pizza_capriciossa")
+customPayload.put("rushed_delivery", true)
+customPayload.put("coupon_number", 44869320)
+message.customPayload = customPayload
+
+MobileMessaging.getInstance(context).sendMessages(message)
+```
+<details><summary>expand to see Java code</summary>
+<p>
+
 ```java
 Message message = new Message();
 message.setDestination("jgbh-r#HJbtyx7ny3ugd-34fhj3LKjl");
@@ -23,6 +39,9 @@ message.setCustomPayload(customPayload);
 
 MobileMessaging.getInstance(context).sendMessages(message);
 ```
+
+</p>
+</details>
 
 ### Receiving sent message status
 

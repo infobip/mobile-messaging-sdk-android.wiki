@@ -1,4 +1,21 @@
 Infobip platform creates an empty user profile as soon as device registers on the platform. You can enrich this user profile using the SDK APIs. Example below explains how to set `firstName`, `lastName`, `email` and `phoneNumber` using user personalization:
+```kotlin
+val userIdentity = UserIdentity()
+userIdentity.phones = HashSet(listOf("79210000000"))
+userIdentity.emails = HashSet(listOf("paolo.gavocanov@infobip.com"))
+            
+val userAttributes = UserAttributes()
+userAttributes.firstName = "Paolo"
+userAttributes.lastName = "Gavocanov"
+            
+MobileMessaging.getInstance(context).personalize(userIdentity, userAttributes, object: MobileMessaging.ResultListener<User>() {
+    override fun onResult(result:Result<User, MobileMessagingError>) {
+    }
+})
+```
+<details><summary>expand to see Java code</summary>
+<p>
+
 ```java
 UserIdentity userIdentity = new UserIdentity();
 userIdentity.setPhones(new HashSet<>(Arrays.asList("79210000000"));
@@ -15,6 +32,9 @@ MobileMessaging.getInstance(context).personalize(userIdentity, userAttributes, n
     }
 });
 ```
+
+</p>
+</details>
 
 > ### Notice
 > Personalizing relates to user login functionality, while saving user data relates to user's app registration process as it requires non-assigned user identity. Read more [here](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Users-and-installations#personalization-phone-numbers-emails-and-external-user-id).

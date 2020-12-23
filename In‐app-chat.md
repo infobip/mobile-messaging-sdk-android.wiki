@@ -22,9 +22,18 @@ dependencies {
 }
 ```
 Starting from [4.0.0](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/4.0.0) version method for activation of in-app chat service should be called after initializing MobileMessaging SDK:
+```kotlin
+    InAppChat.getInstance(context).activate()
 ```
+<details><summary>expand to see Java code</summary>
+<p>
+
+```java
    InAppChat.getInstance(context).activate();
 ```
+
+</p>
+</details>
 
 Now you can start sending messages.
 
@@ -32,9 +41,18 @@ Now you can start sending messages.
 
 Mobile Messaging In-app SDK provides a built-in chat view which you can quickly embed into your own application. You need to start chat view with just one line of code:
 
+```kotlin
+InAppChat.getInstance(context).inAppChatView().show()
+```
+<details><summary>expand to see Java code</summary>
+<p>
+
 ```java
 InAppChat.getInstance(context).inAppChatView().show();
 ```
+
+</p>
+</details>
 
 It will immediately open chat view activity on top of current activity.
 
@@ -85,6 +103,20 @@ Mobile Messaging SDK triggers [`NOTIFICATION_TAPPED`](#events) event when user t
 Note that chat messages may be recognized by `Message.isChatMessage()` attribute:
 
 You can register broadcast receiver for this event and process corresponding message:
+```kotlin
+val tapReceiver = object: BroadcastReceiver() {
+    override fun onReceive(context:Context, intent: Intent) {
+        val message = Message.createFrom(intent)
+        if (message.isChatMessage()) {
+            // process message
+        }
+    }
+}
+LocalBroadcastManager.getInstance(context).registerReceiver(tapReceiver, IntentFilter(Event.NOTIFICATION_TAPPED.key))
+```
+<details><summary>expand to see Java code</summary>
+<p>
+
 ```java
 private final BroadcastReceiver tapReceiver = new BroadcastReceiver() {
     @Override
@@ -100,19 +132,40 @@ private final BroadcastReceiver tapReceiver = new BroadcastReceiver() {
 LocalBroadcastManager.getInstance(context).registerReceiver(tapReceiver, new IntentFilter(Event.NOTIFICATION_TAPPED.getKey()));
 ```
 
+</p>
+</details>
+
 ### Tap behavior
 
 The default behavior of Mobile Messaging SDK is to open default launcher activity when user taps on chat message notification. But you can also specify your own activity stack to use:
+
+```kotlin
+InAppChat.getInstance(context).setActivitiesToStartOnMessageTap(FirstActivity::class.java, SecondActivity::class.java)
+```
+<details><summary>expand to see Java code</summary>
+<p>
 
 ```java
 InAppChat.getInstance(context).setActivitiesToStartOnMessageTap(FirstActivity.class, SecondActivity.class);
 ```
 
+</p>
+</details>
+
 In this case library will create a stack of activities in the order specified in method call: `SecondActivity` will be on the top and then `FirstActivity`. Each activity will receive an intent with `Message` inside:
+
+```kotlin
+val message: Message = Message.createFrom(intent)
+```
+<details><summary>expand to see Java code</summary>
+<p>
 
 ```java
 Message message = Message.createFrom(intent);
 ```
+
+</p>
+</details>
 
 ## Library events
 
@@ -124,6 +177,18 @@ In-app chat library supports following set of [library events](https://github.co
 | `NOTIFICATION_TAPPED` | `Message.createFrom(intent)` | Triggered when notification for particular message is tapped by user |
 
 You will need to register receiver for each event of interest. In your receiver you will be able to process parameters according to the table above, for example:
+
+```kotlin
+private val messageReceiver = object: BroadcastReceiver() {
+    override fun onReceive(context:Context, intent: Intent) {
+        val message = Message.createFrom(intent)
+        // process message
+    }
+}
+LocalBroadcastManager.getInstance(context).registerReceiver(messageReceiver, IntentFilter(Event.MESSAGE_RECEIVED.key))
+```
+<details><summary>expand to see Java code</summary>
+<p>
 
 ```java
 private final BroadcastReceiver messageReceiver = new BroadcastReceiver() {
@@ -137,6 +202,9 @@ private final BroadcastReceiver messageReceiver = new BroadcastReceiver() {
 
 LocalBroadcastManager.getInstance(context).registerReceiver(messageReceiver, new IntentFilter(Event.MESSAGE_RECEIVED.getKey()));
 ```
+
+</p>
+</details>
 
 # Sending attachments
 
