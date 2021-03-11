@@ -35,8 +35,4 @@ In order to run one of the flavours, select `{flavour}Debug` or `{flavour}Releas
 
 ### Running chat example
 
-Use `chatDebug` or `chatRelease` for debug and release configurations accordingly. Once application starts, you will be able to send and receive messages.
-
-<img src="images/ExampleScreen.png" alt="Mobile Chat Example" width="300px"/>
-
-You can use Chat HTTP APIs to [receive messages](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Receive-chat-message) in your backend and [send messages](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Send-chat-message) from your backend. Use copy button at the top right corner of the application to copy Push Registration ID to clipboard and to use it for targeting this device. All communication between your backend and this device will be stored on device. 
+Use `chatDebug` or `chatRelease` for debug and release configurations accordingly. Once application starts, there is a button that leads you to the chat activity where you'll be able to send and receive messages.

@@ -12,6 +12,45 @@ You can register receivers at the application level by adding specific event to 
 
 or register receivers in you Activity by adding:
 
+```kotlin
+class MyActivity : AppCompatActivity() {
+    private var isReceiverRegistered = false
+    private val messageReceiver: BroadcastReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            val message = Message.createFrom(intent.extras)
+            //... process your message here
+        }
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        registerReceiver()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        registerReceiver()
+    }
+
+    override fun onPause() {
+        LocalBroadcastManager.getInstance(this).unregisterReceiver(messageReceiver)
+        isReceiverRegistered = false
+        super.onPause()
+    }
+
+    private fun registerReceiver() {
+        if (isReceiverRegistered) {
+            return
+        }
+        LocalBroadcastManager.getInstance(this).registerReceiver(messageReceiver,
+                IntentFilter(Event.MESSAGE_RECEIVED.key))
+        isReceiverRegistered = true
+    }
+}
+```
+<details><summary>expand to see Java code</summary>
+<p>
+
 ```java
 public class MyActivity extends AppCompatActivity {
 
@@ -50,6 +89,9 @@ public class MyActivity extends AppCompatActivity {
 }
 ```
 
+</p>
+</details>
+
 ## Event list
 Library informs you about following events using [Event](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-sdk/src/main/java/org/infobip/mobile/messaging/Event.java) ([core module](https://github.com/infobip/mobile-messaging-sdk-android/tree/master/infobip-mobile-messaging-android-sdk)) class:
 
@@ -64,6 +106,7 @@ Library informs you about following events using [Event](https://github.com/info
 | [`DELIVERY_REPORTS_SENT`](#delivery_reports_sent) | Triggered by core module when message delivery is reported. Contains the list of all reported message IDs. |
 | [`SEEN_REPORTS_SENT`](#seen_reports_sent) | Triggered by core module when message seen is reported. Contains the list of all reported message IDs. |
 | [`NOTIFICATION_TAPPED`](#notification_tapped) | Triggered by core module when notification is tapped. |
+| [`NOTIFICATION_DISPLAYED`](#notification_displayed) | Triggered by core module when notification is displayed. Silent notifications will never be displayed. |
 | [`GOOGLE_PLAY_SERVICES_ERROR`](#google_play_services_error) | Triggered when google play services are unavailable on the device. |
 | [`USER_UPDATED`](#user_updated) | Triggered when user data is updated on the server. |
 | [`PERSONALIZED`](#personalized) | Triggered when installation is successfully personalized on a server. |
@@ -84,15 +127,12 @@ Following geo events are being reported using [GeoEvent](https://github.com/info
 | [`GEOFENCE_EVENTS_REPORTED`](#geofence_events_reported) | Triggered by geo module when geofence events are reported to the server. |
 
 
-Following chat events are being reported using [ChatEvent](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-chat-sdk/src/main/java/org/infobip/mobile/messaging/chat/ChatEvent.java) ([chat module](https://github.com/infobip/mobile-messaging-sdk-android/tree/master/infobip-mobile-messaging-android-chat-sdk)) class:
+Following chat events are being reported using [Event](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-sdk/src/main/java/org/infobip/mobile/messaging/Event.java) ([core module](https://github.com/infobip/mobile-messaging-sdk-android/tree/master/infobip-mobile-messaging-android-sdk)) class:
 
-| ChatEvent name | Parameters | Description |
+| Event name | Parameters | Description |
 | --- | --- | --- |
-| `CHAT_MESSAGE_RECEIVED` | `ChatMessage.createFrom(intent)` | Triggered by chat module when the message is received by the SDK. |
-| `CHAT_MESSAGE_SENT` | `ChatMessage.createFrom(intent)` | Triggered by chat module when the message is sent by the SDK. |
-| `CHAT_MESSAGE_TAPPED` | `ChatMessage.createFrom(intent)` | Triggered by chat module when notification for particular message is tapped by user. |
-| `CHAT_MESSAGE_VIEW_ACTION_TAPPED` | `ChatMessage.createFrom(intent)`, `intent.getStringExtra(EXTRA_ACTION_ID)` | Triggered by chat module when user presses a button on a particular message inside chat view. |
-| `CHAT_USER_INFO_SYNCHRONIZED` | `n/a` | Triggered by chat module when user profile is synchronized with servers. |
+| [`MESSAGE_RECEIVED`](#message_received) | `Message.createFrom(intent)` | Triggered by chat module when the message is received by the SDK. |
+| [`NOTIFICATION_TAPPED`](#notification_tapped) | `Message.createFrom(intent)` | Triggered by chat module when notification for particular message is tapped by user. |
 
 
 ## Examples
@@ -101,6 +141,14 @@ Following chat events are being reported using [ChatEvent](https://github.com/in
 
 Action name to subscribe to: `org.infobip.mobile.messaging.TOKEN_RECEIVED`. Receiving event bundle in BroadcastReceiver:
 
+```kotlin
+override fun onReceive(context: Context?, intent: Intent) {
+    val cloudToken = intent.getStringExtra(BroadcastParameter.EXTRA_CLOUD_TOKEN)
+}
+```
+<details><summary>expand to see Java code</summary>
+<p>
+
 ```java
 @Override
 public void onReceive(Context context, Intent intent) {
@@ -108,9 +156,20 @@ public void onReceive(Context context, Intent intent) {
 }
 ```
 
+</p>
+</details>
+
 ### REGISTRATION_CREATED
 
 Action name to subscribe to: `org.infobip.mobile.messaging.REGISTRATION_CREATED`. Receiving event bundle in BroadcastReceiver:
+
+```kotlin
+override fun onReceive(context: Context, intent: Intent) {
+    val pushRegistrationId = intent.getStringExtra(BroadcastParameter.EXTRA_INFOBIP_ID)
+}
+```
+<details><summary>expand to see Java code</summary>
+<p>
 
 ```java
 @Override
@@ -119,9 +178,20 @@ public void onReceive(Context context, Intent intent) {
 }
 ```
 
+</p>
+</details>
+
 ### INSTALLATION_UPDATED
 
 Action name to subscribe to: `org.infobip.mobile.messaging.INSTALLATION_UPDATED`. Receiving event bundle in BroadcastReceiver:
+
+```kotlin
+override fun onReceive(context: Context?, intent: Intent) {
+    val installation = Installation.createFrom(intent.extras)
+}
+```
+<details><summary>expand to see Java code</summary>
+<p>
 
 ```java
 @Override
@@ -130,9 +200,21 @@ public void onReceive(Context context, Intent intent) {
 }
 ```
 
+</p>
+</details>
+
 ### MESSAGE_RECEIVED
 
 Action name to subscribe to: `org.infobip.mobile.messaging.MESSAGE_RECEIVED`. Receiving event bundle in BroadcastReceiver:
+
+```kotlin
+override fun onReceive(context: Context?, intent: Intent) {
+    val message = Message.createFrom(intent.extras)
+    val customPayload: JSONObject = message.customPayload
+}
+```
+<details><summary>expand to see Java code</summary>
+<p>
 
 ```java
 @Override
@@ -142,9 +224,23 @@ public void onReceive(Context context, Intent intent) {
 }
 ```
 
+</p>
+</details>
+
 ### MESSAGES_SENT
 
 Action name to subscribe to: `org.infobip.mobile.messaging.MESSAGES_SENT`. Receiving event bundle in BroadcastReceiver:
+
+```kotlin
+override fun onReceive(context: Context?, intent: Intent) {
+    val messages = Message.createFrom(intent.getParcelableArrayListExtra(BroadcastParameter.EXTRA_MESSAGES))
+    for (message in messages) {
+        // ... process message here
+    }
+}
+```
+<details><summary>expand to see Java code</summary>
+<p>
 
 ```java
 @Override
@@ -156,9 +252,22 @@ public void onReceive(Context context, Intent intent) {
 }
 ```
 
+</p>
+</details>
+
 ### API_COMMUNICATION_ERROR
 
 Action name to subscribe to: `org.infobip.mobile.messaging.API_COMMUNICATION_ERROR`. Receiving event bundle in BroadcastReceiver:
+
+```kotlin
+override fun onReceive(context: Context?, intent: Intent) {
+    val mobileMessagingError = intent.getSerializableExtra(BroadcastParameter.EXTRA_EXCEPTION) as MobileMessagingError
+    val errorCode = mobileMessagingError.code
+    val errorMessage = mobileMessagingError.message
+}
+```
+<details><summary>expand to see Java code</summary>
+<p>
 
 ```java
 @Override
@@ -169,9 +278,20 @@ public void onReceive(Context context, Intent intent) {
 }
 ```
 
+</p>
+</details>
+
 ### DELIVERY_REPORTS_SENT
 
 Action name to subscribe to: `org.infobip.mobile.messaging.DELIVERY_REPORTS_SENT`. Receiving event bundle in BroadcastReceiver:
+
+```kotlin
+override fun onReceive(context: Context?, intent: Intent) {
+    val messageIDs = intent.getStringArrayExtra(BroadcastParameter.EXTRA_MESSAGE_IDS)
+}
+```
+<details><summary>expand to see Java code</summary>
+<p>
 
 ```java
 @Override
@@ -179,11 +299,22 @@ public void onReceive(Context context, Intent intent) {
     String[] messageIDs = intent.getStringArrayExtra(BroadcastParameter.EXTRA_MESSAGE_IDS);
 }
 ```
+
+</p>
+</details>
 
 ### SEEN_REPORTS_SENT
 
 Action name to subscribe to: `org.infobip.mobile.messaging.SEEN_REPORTS_SENT`. Receiving event bundle in BroadcastReceiver:
 
+```kotlin
+override fun onReceive(context: Context?, intent: Intent) {
+    val messageIDs = intent.getStringArrayExtra(BroadcastParameter.EXTRA_MESSAGE_IDS)
+}
+```
+<details><summary>expand to see Java code</summary>
+<p>
+
 ```java
 @Override
 public void onReceive(Context context, Intent intent) {
@@ -191,9 +322,20 @@ public void onReceive(Context context, Intent intent) {
 }
 ```
 
+</p>
+</details>
+
 ### GOOGLE_PLAY_SERVICES_ERROR
 
 Action name to subscribe to: `org.infobip.mobile.messaging.GOOGLE_PLAY_SERVICES_ERROR`. Receiving event data in BroadcastReceiver:
+
+```kotlin
+override fun onReceive(context: Context?, intent: Intent) {
+    val playServicesErrorCode = intent.getIntExtra(BroadcastParameter.EXTRA_PLAY_SERVICES_ERROR_CODE)
+}
+```
+<details><summary>expand to see Java code</summary>
+<p>
 
 ```java
 @Override
@@ -201,11 +343,34 @@ public void onReceive(Context context, Intent intent) {
     int playServicesErrorCode = intent.getIntExtra(BroadcastParameter.EXTRA_PLAY_SERVICES_ERROR_CODE);
 }
 ```
+
+</p>
+</details>
 You will be able to use this error code to build and error dialog for the error. For more details refer to: https://developers.google.com/android/reference/com/google/android/gms/common/GoogleApiAvailability.html#isUserResolvableError(int)
+
+### NOTIFICATION_DISPLAYED
+
+Action name to subscribe to: `org.infobip.mobile.messaging.NOTIFICATION_DISPLAYED`. Receiving event bundle in BroadcastReceiver:
+
+```java
+@Override
+public void onReceive(Context context, Intent intent) {
+    Message message = Message.createFrom(intent.getExtras());
+    int notificationId = intent.getIntExtra(BroadcastParameter.EXTRA_NOTIFICATION_ID, BroadcastParameter.NOTIFICATION_NOT_DISPLAYED_ID);
+}
+```
 
 ### NOTIFICATION_TAPPED
 
 Action name to subscribe to: `org.infobip.mobile.messaging.NOTIFICATION_TAPPED`. Receiving event bundle in BroadcastReceiver:
+
+```kotlin
+override fun onReceive(context: Context?, intent: Intent) {
+    val message = Message.createFrom(intent.extras)
+}
+```
+<details><summary>expand to see Java code</summary>
+<p>
 
 ```java
 @Override
@@ -214,9 +379,22 @@ public void onReceive(Context context, Intent intent) {
 }
 ```
 
+</p>
+</details>
+
 ### NOTIFICATION_ACTION_TAPPED
 
 Action name to subscribe to: `org.infobip.mobile.messaging.interactive.NOTIFICATION_ACTION_TAPPED`. Receiving event bundle in BroadcastReceiver:
+
+```kotlin
+override fun onReceive(context: Context?, intent: Intent) {
+    val message = Message.createFrom(intent.extras)
+    val notificationAction = NotificationAction.createFrom(intent.extras)
+    val notificationCategory = NotificationCategory.createFrom(intent.extras)
+}
+```
+<details><summary>expand to see Java code</summary>
+<p>
 
 ```java
 @Override
@@ -227,9 +405,21 @@ public void onReceive(Context context, Intent intent) {
 }
 ```
 
+</p>
+</details>
+
 ### GEOFENCE_AREA_ENTERED
 
 Action name to subscribe to: `org.infobip.mobile.messaging.geo.GEOFENCE_AREA_ENTERED`. Receiving event bundle in BroadcastReceiver:
+
+```kotlin
+override fun onReceive(context: Context?, intent: Intent) {
+    val geoMessage = GeoMessage.createFrom(intent.extras)
+    val geo = geoMessage.geo
+}
+```
+<details><summary>expand to see Java code</summary>
+<p>
 
 ```java
 @Override
@@ -239,9 +429,20 @@ public void onReceive(Context context, Intent intent) {
 }
 ```
 
+</p>
+</details>
+
 ### GEOFENCE_EVENTS_REPORTED
 
 Action name to subscribe to: `org.infobip.mobile.messaging.geo.GEOFENCE_EVENTS_REPORTED`. Receiving event bundle in BroadcastReceiver:
+
+```kotlin
+override fun onReceive(context: Context?, intent: Intent) {
+    val geoReports = GeoReport.createFrom(intent.extras)
+}
+```
+<details><summary>expand to see Java code</summary>
+<p>
 
 ```java
 @Override
@@ -250,9 +451,20 @@ public void onReceive(Context context, Intent intent) {
 }
 ```
 
+</p>
+</details>
+
 ### USER_UPDATED
 
 Action name to subscribe to: `org.infobip.mobile.messaging.USER_UPDATED`. Receiving event data in BroadcastReceiver:
+
+```kotlin
+override fun onReceive(context: Context?, intent: Intent) {
+    val user = User.createFrom(intent.extras)
+}
+```
+<details><summary>expand to see Java code</summary>
+<p>
 
 ```java
 @Override
@@ -260,25 +472,50 @@ public void onReceive(Context context, Intent intent) {
     User user = User.createFrom(intent.getExtras());
 }
 ```
+
+</p>
+</details>
 
 ### PERSONALIZED
 
 Action name to subscribe to: `org.infobip.mobile.messaging.PERSONALIZED`. Receiving event data in BroadcastReceiver:
 
+```kotlin
+override fun onReceive(context: Context?, intent: Intent) {
+    val user = User.createFrom(intent.extras)
+}
+```
+<details><summary>expand to see Java code</summary>
+<p>
+
 ```java
 @Override
 public void onReceive(Context context, Intent intent) {
     User user = User.createFrom(intent.getExtras());
 }
 ```
+
+</p>
+</details>
 
 ### DEPERSONALIZED
 
 Action name to subscribe to: `org.infobip.mobile.messaging.DEPERSONALIZED`. Receiving event data in BroadcastReceiver:
 
+```kotlin
+override fun onReceive(context: Context, intent: Intent) {
+    val user = User.createFrom(intent.extras)
+}
+```
+<details><summary>expand to see Java code</summary>
+<p>
+
 ```java
 @Override
 public void onReceive(Context context, Intent intent) {
     User user = User.createFrom(intent.getExtras());
 }
 ```
+
+</p>
+</details>

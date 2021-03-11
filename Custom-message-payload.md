@@ -8,7 +8,32 @@ or plain JSON:
 
 It is also possible to send Custom Payload using [Single PUSH message](https://dev.infobip.com/docs/send-push-notifications) and [Multiple PUSH messages](https://dev.infobip.com/docs/send-bulk-push-notifications) APIs.
 
-The following example code shows how you can retrieve the custom payload bundle from within your application by [subscribing to message received Event](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Events):
+The following example code shows how you can retrieve the custom payload bundle from within your application by [subscribing to message received Event](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Library-events):
+
+```kotlin
+// declare message receiver
+private val messageReceiver = object: BroadcastReceiver() {
+    override fun onReceive(context:Context, intent: Intent) {
+        val message = Message.createFrom(intent.extras)
+        // extract your custom data
+        val customPayload = message.customPayload
+        if (customPayload != null) {
+            val url = customPayload.optString("url", "")
+            val dish = customPayload.optString("dish", "")
+            Log.d("CustomPayload", String.format("dish is: %s, url is: %s", url, dish))
+        }
+    }
+}
+
+override fun onResume() {
+    super.onResume()
+    // subscribe to MESSAGE_RECEIVED event
+    val localBroadcastManager = LocalBroadcastManager.getInstance(this)
+    localBroadcastManager.registerReceiver(messageReceiver, IntentFilter(Event.MESSAGE_RECEIVED.key))
+}
+```
+<details><summary>expand to see Java code</summary>
+<p>
 
 ```java
 // declare message receiver
@@ -37,3 +62,6 @@ protected void onResume() {
     localBroadcastManager.registerReceiver(messageReceiver, new IntentFilter(Event.MESSAGE_RECEIVED.getKey()));
 }
 ```
+
+</p>
+</details>

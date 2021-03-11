@@ -1,5 +1,15 @@
 MobileMessaging SDK has several options to provide different levels of users' privacy for your application. The settings, enabled by default, are available through `MobileMessaging.Builder` class and may be modified as follows:
 
+```kotlin
+MobileMessaging.Builder(application)
+                .withoutCarrierInfo()
+                .withoutSystemInfo()
+                .withoutStoringUserData()
+                .withoutStoringApplicationCode(MyApplicationCodeProvider())
+```
+<details><summary>expand to see Java code</summary>
+<p>
+
 ```java
 new MobileMessaging.Builder(getApplication())
                 .withoutCarrierInfo()
@@ -7,6 +17,23 @@ new MobileMessaging.Builder(getApplication())
                 .withoutStoringUserData()
                 .withoutStoringApplicationCode(new MyApplicationCodeProvider())
 ```
+
+</p>
+</details>
+
+```kotlin
+/**
+ * Implementation of ApplicationCodeProvider interface in a class separate from the Activity
+ */
+class MyApplicationCodeProvider : ApplicationCodeProvider {
+    override fun resolve(): String {
+        // TODO fetch app code synchronously - no need for async API, code is already executed in a background thread
+        return "some_app_code"
+    }
+}
+```
+<details><summary>expand to see Java code</summary>
+<p>
 
 ```java
 /**
@@ -21,6 +48,9 @@ public class MyApplicationCodeProvider implements ApplicationCodeProvider {
     }
 }
 ```
+
+</p>
+</details>
 
 ### Descriptions
 - `withoutCarrierInfo()`: Method to opt-out of sending the carrier information to the server by MobileMessaging SDK. Default value is `false`.

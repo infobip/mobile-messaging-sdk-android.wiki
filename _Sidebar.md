@@ -1,8 +1,9 @@
 ## Features and APIs
-* [Events](Events)
+* [Library events](Library-events)
 * [Server errors](Server-errors)
 * [User profile](User-profile)
   - [Users and installations](Users-and-installations)
+  - [Events](Events)
 * Messages and notifications management
   - [Message seen status](Message-seen-status)
   - [Message store](Message-Store)
@@ -15,9 +16,7 @@
 * [Geofencing API](Geofencing-API)
 * [Android Manifest components](Android-Manifest-components)
 * [Privacy settings](Privacy-settings)
-* [Chat](Chat)
-  - [Built-in Chat UI](Chat#built-in-chat-ui)
-  - [Mobile Chat Android APIs](Chat#mobile-chat-android-apis)
+* [In-app chat](In‐app-chat)
 
 #### [Getting started guides](https://github.com/infobip/mobile-messaging-sdk-android/wiki#getting-started-guides)
 

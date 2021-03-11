@@ -6,7 +6,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 * [Quick start guide](https://github.com/infobip/mobile-messaging-sdk-android#quick-start-guide)
 * [Firebase Cloud Messaging guide](Firebase-Cloud-Messaging)
 * [Example application](Example-application)
-* [Migration guide (from 1.x to 2.x)](Migration-guide)
+* [Migration guide](Migration-guide)
 
 ## Features and APIs
 * [Library events](Library-events)
@@ -26,20 +26,19 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 * [Geofencing API](Geofencing-API)
 * [Android Manifest components](Android-Manifest-components)
 * [Privacy settings](Privacy-settings)
-* [Chat](Chat)
-  - [Built-in Chat UI](Chat#built-in-chat-ui)
-  - [Mobile Chat Android APIs](Chat#mobile-chat-android-apis)
+* [In-app chat](In‐app-chat)
 
 ## FAQ
 * [How to display messages when app is running in the foreground?](How-to-display-messages-when-app-is-running-in-the-foreground%3F)
 * [How to completely stop or start receiving push messages?](How-to-completely-stop-or-start-receiving-push-messages)
 * [How to retrieve a message in my Activity when user taps on a notification?](How-to-retrieve-a-message-in-my-Activity-when-user-taps-on-a-notification%3F)
 * [How to open application webView on message tap?](How-to-open-application-webView-on-message-tap%3F)
-* [How can I use "deeplink" from custom payload to land user to a particular app page?](How-can-I-use-%22deeplink%22-from-custom-payload-to-land-user-to-a-particular-app-page%3F)
+* [How to use "deeplink" to land user to a particular app page?](How-to-use-"deeplink"-to-land-user-to-a-particular-app-page%3F)
 * [How to use custom notification sound?](How-to-use-custom-notification-sound%3F)
 * [How do I get Infobip's unique (push registration) ID?](How-do-I-get-Infobip's-unique-(push-registration)-ID%3F)
 * [How can I achieve handling by Infobip's Firebase and my Firebase messaging service?](How-can-I-achieve-handling-by-Infobip's-Firebase-and-my-Firebase-messaging-service%3F)
 * [Why cannot I receive push messages?](Why-cannot-I-receive-push-messages%3F)
+* [How to define specific action on notification or in-app primary button tap(open url, deeplink)?](How-to-define-specific-action-on-notification-or-in-app-primary-button-tap(open-url,-deeplink)%3F)
 
 ## Troubleshooting and possible errors
 * [Troubleshooting](Troubleshooting)

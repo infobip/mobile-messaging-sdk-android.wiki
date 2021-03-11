@@ -1,5 +1,22 @@
 The MobileMessaging SDK provides `MobileMessagingError` representation for the server error data.
 The following example demonstrates how an error code and message attributes may be retrieved from the error object:
+```kotlin
+val user = User()
+user.phones = HashSet(listOf("_&*70318xxxxx3"))
+MobileMessaging.getInstance(this).saveUser(user, object:MobileMessaging.ResultListener<User>() {
+    override fun onResult(result: Result<User, MobileMessagingError>) {
+        if (result.isSuccess) {
+            // user saved
+        } else {
+            Log.e(TAG, result.error.code) // should print "PHONE_INVALID"
+            Log.e(TAG, result.error.message) // should print "Invalid phone number: _&*70318xxxxx3"
+        }
+    }
+})
+```
+<details><summary>expand to see Java code</summary>
+<p>
+
 ```java
 User user = new User();
 user.setPhones(new HashSet<>(Arrays.asList("_&*70318xxxxx3"));
@@ -16,6 +33,9 @@ MobileMessaging.getInstance(this).saveUser(user, new MobileMessaging.ResultListe
     }
 });
 ```
+
+</p>
+</details>
 
 ### New user/installation data APIs, starting from Mobile Messaging 2.0.0
 | Error code | Error message | Explanations |

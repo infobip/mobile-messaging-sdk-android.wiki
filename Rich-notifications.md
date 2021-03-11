@@ -2,11 +2,11 @@
 - [Send rich notification](#send-rich-notification)
 - [Receive it on device](#receive-it-on-device)
 
-Mobile messaging platform enables you to attach an image URL to notification since MM SDK version 1.6.4.
+Mobile messaging platform enables you to attach an image URL to notification since MM SDK version 1.6.4, [Huawei SDK 1.0.0](https://github.com/infobip/mobile-messaging-sdk-huawei).
 
 ## Requirements
 
-* Android MM SDK 1.6.4+
+* Android MM SDK 1.6.4 and above or Huawei SDK 1.0.0 and above
 * for expanded, big picture view use Android version 4.1+ (Jelly Bean, API Level 16). image in normal notification view is supported on all Android versions
 * supported: image, gif
     * file formats: JPEG, PNG, GIF (only **static image** is shown if gif is provided)
@@ -38,6 +38,26 @@ Provided image will be displayed in the notification drawer where default rich n
 
 The following example shows how you can retrieve the content url from within your application by [subscribing to message received Event](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Events):
 
+```kotlin
+// declare message receiver
+private val messageReceiver = object: BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        val message = Message.createFrom(intent.extras)
+        val myImage = message.contentUrl
+        // your additional code
+    }
+}
+
+override fun onResume() {
+    super.onResume()
+    // subscribe to MESSAGE_RECEIVED event
+    val localBroadcastManager = LocalBroadcastManager.getInstance(this)
+    localBroadcastManager.registerReceiver(messageReceiver, IntentFilter(Event.MESSAGE_RECEIVED.key))
+}
+```
+<details><summary>expand to see Java code</summary>
+<p>
+
 ```java
 // declare message receiver
 private final BroadcastReceiver messageReceiver = new BroadcastReceiver() {
@@ -59,3 +79,6 @@ protected void onResume() {
     localBroadcastManager.registerReceiver(messageReceiver, new IntentFilter(Event.MESSAGE_RECEIVED.getKey()));
 }
 ```
+
+</p>
+</details>
