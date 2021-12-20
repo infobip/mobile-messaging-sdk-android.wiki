@@ -1,6 +1,54 @@
+* [Migration to Maven Central Repository - 5.2.0 version](#migration-to-maven-central-repository---520-version)
+* [Migration from `4.x` to `5.x`](#migration-from-4x-to-5x)
 * [Migration from `3.x` to `4.x`](#migration-from-3x-to-4x)
 * [Migration from `2.x` to `3.x`](#migration-from-2x-to-3x)
 * [Migration from `1.x` to `2.x`](#migration-from-1x-to-2x)
+
+## Migration to Maven Central Repository - 5.2.0 version
+
+Due to [jCenter deprecation](https://jfrog.com/blog/into-the-sunset-bintray-jcenter-gocenter-and-chartcenter/) we moved our library to [Maven Central Repository](https://mvnrepository.com/artifact/com.infobip).
+For using MobileMessaging libraries you will need make change in your `build.gradle` files:
+
+Before it was looking similar to this: 
+```
+repositories {
+    jcenter()
+    ...
+}
+...
+dependencies {
+    def mm_sdk_version = '5.0.1'
+    implementation "org.infobip.mobile.messaging.api:infobip-mobile-messaging-android-chat-sdk:$mm_sdk_version@aar"
+    implementation "org.infobip.mobile.messaging.api:infobip-mobile-messaging-android-geo-sdk:$mm_sdk_version@aar"
+    implementation "org.infobip.mobile.messaging.api:infobip-mobile-messaging-android-resources:$mm_sdk_version@aar"
+    implementation("org.infobip.mobile.messaging.api:infobip-mobile-messaging-android-sdk:$mm_sdk_version@aar") {
+        transitive = true
+    }
+```
+And now should be changed to this:
+```
+repositories {
+    mavenCentral()
+    ...
+}
+...
+dependencies {
+    def mm_sdk_version = '5.2.0'
+    implementation "com.infobip:infobip-mobile-messaging-android-chat-sdk:$mm_sdk_version@aar"
+    implementation "com.infobip:infobip-mobile-messaging-android-geo-sdk:$mm_sdk_version@aar"
+    implementation "com.infobip:infobip-mobile-messaging-android-resources:$mm_sdk_version@aar"
+    implementation("com.infobip:infobip-mobile-messaging-android-sdk:$mm_sdk_version@aar") {
+        transitive = true
+    }
+```
+
+> **Notice:** For the case if the updating of the Mobile Messaging SDK version doesn't suits you, we've released the most popular old versions of Mobile Messaging SDK to [Maven Central Repository](https://mvnrepository.com/artifact/com.infobip). If you are using some other version and doesn't want to update - contact our support. 
+Anyway, after February 1st 2022, versions from jCenter will not be available, so you need to use Maven Central Repository.
+
+
+## Migration from `4.x` to `5.x`
+
+Encryption algorithm changed to CBC, because ECB encryption mode should not be used per Google's recommendation. Nothing needs to be changed in code, just do not downgrade from this version, or registration will be recreated.
 
 
 ## Migration from `3.x` to `4.x`

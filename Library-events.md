@@ -117,7 +117,7 @@ Following interactive events are being reported using [InteractiveEvent](https:/
 | InteractiveEvent name | Description |
 | --- | --- |
 | [`NOTIFICATION_ACTION_TAPPED`](#notification_action_tapped) | Triggered by core module when notification action is tapped. |
-
+| [`MODAL_IN_APP_NOTIFICATION_IS_READY_TO_DISPLAY`](#modal_in_app_notification_is_ready_to_display) | Triggered by core module when modal in-app notification is ready to be shown. |
 
 Following geo events are being reported using [GeoEvent](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-geo-sdk/src/main/java/org/infobip/mobile/messaging/geo/GeoEvent.java) ([geo module](https://github.com/infobip/mobile-messaging-sdk-android/tree/master/infobip-mobile-messaging-android-geo-sdk)) class:
 
@@ -402,6 +402,28 @@ public void onReceive(Context context, Intent intent) {
     Message message = Message.createFrom(intent.getExtras());
     NotificationAction notificationAction = NotificationAction.createFrom(intent.getExtras());
     NotificationCategory notificationCategory = NotificationCategory.createFrom(intent.getExtras());
+}
+```
+
+</p>
+</details>
+
+### MODAL_IN_APP_NOTIFICATION_IS_READY_TO_DISPLAY
+
+Action name to subscribe to: `org.infobip.mobile.messaging.interactive.MODAL_IN_APP_NOTIFICATION_IS_READY_TO_DISPLAY`. Receiving event bundle in BroadcastReceiver:
+
+```kotlin
+override fun onReceive(context: Context?, intent: Intent) {
+    val message = Message.createFrom(intent.extras)
+}
+```
+<details><summary>expand to see Java code</summary>
+<p>
+
+```java
+@Override
+public void onReceive(Context context, Intent intent) {
+    Message message = Message.createFrom(intent.getExtras());
 }
 ```
 

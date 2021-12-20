@@ -1,5 +1,6 @@
-Any message sent to the end user has a seen status. Message can be either seen or not seen. You can gain more detailed analytics and statistics of sent messages by enabling Seen status in your application.
-To mark a particular message as seen, call `setMessagesSeen()` method of `MobileMessaging` with an array containing IDs of messages that you want to mark as seen:
+Any message sent to the end user can have a seen status, it can be either seen or not seen. You can enrich analytics and statistics of sent messages by using `Seen` status in your mobile application. MM SDK will by default mark messages as seen if user taps on notifications.
+
+To manually mark a particular message as seen, call `setMessagesSeen()` method of `MobileMessaging` with an array containing IDs of messages that you want to mark as seen:
 
 ```kotlin
 var message1: Message

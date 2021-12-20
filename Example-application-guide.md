@@ -4,19 +4,19 @@
 As the first step, you will need to have an Application with Push enabled set up in Infobip Portal for your account. If you already have it, then you can skip this section, otherwise:
 1. Prepare your [Cloud Messaging credentials](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Firebase-Cloud-Messaging) to get Sender ID and Server API Key.
 2. Prepare your Infobip account (https://portal.infobip.com/push/applications) to get your Application Code:
-    1. [Create new application](https://dev.infobip.com/push-messaging/create-application) on Infobip Push portal.
+    1. [Create new application](https://www.infobip.com/docs/mobile-app-messaging/create-mobile-application-profile) on Infobip Push portal.
     2. Navigate to your Application where you will get the Application Code.
     3. Mark the "Available on Android" checkbox.
-    4. Insert previously obtained GCM Server Key (Server API Key).
+    4. Insert previously obtained FCM Server Key (Server API Key).
 
-    <center><img src="https://github.com/infobip/mobile-messaging-sdk-android/wiki/images/GCMAppSetup.png" alt="CUP Settings"/></center>
+    <center><img src="https://github.com/infobip/mobile-messaging-sdk-android/wiki/images/FCMAppSetup.png" alt="CUP Settings"/></center>
 
 ## Run example application in Android Studio
 
 Clone SDK repository and open the project in Android Studio. Go to `infobip-mobile-messaging-android-demo` module and add Cloud Sender ID and Application Code from previous step to `strings.xml`:
 ```xml
 <resources>
-    <string name="google_app_id">YOUR GCM SENDER</string>
+    <string name="google_app_id">YOUR FCM SENDER</string>
     <string name="infobip_application_code">YOUR APPLICATION CODE</string>
     ...
 </resources>
@@ -27,7 +27,7 @@ Clone SDK repository and open the project in Android Studio. Go to `infobip-mobi
 | Product flavour | Description |
 | --- | --- |
 | `push` | application with simple layout which receives messages sent from the portal or through API |
-| `deeplink` | application which handles deeplinks in messages as described in: [How can I use "deeplink" from custom payload to land user to a particular app page?](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-can-I-use-%22deeplink%22-from-custom-payload-to-land-user-to-a-particular-app-page%3F) |
+| `deeplink` | application which handles deeplinks in messages as described in: [How to use "deeplink" to land user to a particular app page?](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-to-use-%22deeplink%22-to-land-user-to-a-particular-app-page%3F) |
 | `web` | application which receives push messages and opens web view on notification tap as described in: [How to open application webView on message tap?](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-to-open-application-webView-on-message-tap%3F) |
 | `chat` | application with simple chat view layout where you can send messages and receive messages from API |
 

@@ -203,6 +203,25 @@ new NotificationSettings.Builder(this)
 </p>
 </details>
 
+### Modal in-app notifications
+By default SDK will show [Modal in-app notifications](https://github.com/infobip/mobile-messaging-sdk-android/wiki/In-app-notifications#modal). You can disable modal in-app notifications using method described below.
+```kotlin
+NotificationSettings.Builder(this)
+.withoutModalInAppNotifications()
+.build()
+```
+<details><summary>expand to see Java code</summary>
+<p>
+
+```java
+new NotificationSettings.Builder(this)
+.withoutModalInAppNotifications()
+.build();
+```
+
+</p>
+</details>
+
 ## Set Notification Settings
 Constructed Notification Settings can be applied via [MobileMessaging.Builder](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-sdk/src/main/java/org/infobip/mobile/messaging/MobileMessaging.java).
 ```kotlin

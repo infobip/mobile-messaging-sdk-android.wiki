@@ -10,6 +10,7 @@
 - [Supported attachment types](#supported-attachment-types)
 - [Advanced](#advanced)
   - [Display in-app chat as fragment](#display-in-app-chat-as-fragment)
+- [Unread chat push messages counter](#unread-chat-push-messages-counter)
 
 # Intro
 
@@ -19,7 +20,7 @@ Once Mobile Messaging SDK is up and running, enabling In-app chat SDK is easy. A
 ```
 dependencies {
     ...
-    implementation "org.infobip.mobile.messaging.api:infobip-mobile-messaging-android-chat-sdk:4.+@aar"
+    implementation "com.infobip:infobip-mobile-messaging-android-chat-sdk:4.+@aar"
     implementation 'androidx.exifinterface:exifinterface:1.1.0'  // can be any 1.+ version, 1.1.0 is an example
 }
 ```
@@ -219,8 +220,22 @@ In order to be able to capture photo and video you will need to declare uses-per
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
 ...
 ```
+
 > ### Notice:
-> Images captured from camera are resized to `MAX_HEIGHT = 1280.0f` and `MAX_WIDTH = 720.0f` and saved to `/Pictures/<Your app name>/InAppChat` folder.
+> Add `requestLegacyExternalStorage="true"` to `AndroidManifest.xml` to prevent issues with capturing attachments from camera for Android 10+ devices.
+>```
+><manifest ... >
+>  <application android:requestLegacyExternalStorage="true" ... >
+>    ...
+>  </application>
+></manifest>
+>```
+
+> ### Notice:
+> Images captured from camera saved to `/Pictures/<Your app name>/InAppChat` folder and 
+> starting from [5.2.4 version](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/5.2.4):
+> 1. If size is more than 5MB, image quality will be set to 80%
+> 2. If size is more than 10MB image also will be scaled down in 2 times.
 
 # Attachments preview
 
@@ -298,3 +313,66 @@ public class MainActivity extends AppCompatActivity implements InAppChatFragment
 ...
 }
 ```
+
+# Unread chat push messages counter
+
+Starting from version 5.3.0, new API is available to get and reset current unread chat push messages counter. The counter increments each time the application receives chat push message (this usually happens when chat screen is inactive or the application is in background/terminated state).
+In order to get current counter value use following API:
+```kotlin
+val messageCounter = InAppChat.getInstance(context).messageCounter
+// use the count the way that suits you
+```
+<details><summary>expand to see Java code</summary>
+<p>
+
+```java
+int unreadChatMessagesCount = InAppChat.getInstance(context).getMessageCounter();
+// use the count the way that suits you
+```
+
+</p>
+</details>
+
+MobileMessaging SDK automatically resets the counter to 0 whenever user opens the chat screen. However, use the following API in case you need to manually reset the counter:
+```kotlin
+InAppChat.getInstance(context).resetMessageCounter()
+```
+
+<details><summary>expand to see Java code</summary>
+<p>
+
+```java
+InAppChat.getInstance(context).resetMessageCounter();
+```
+
+</p>
+</details>
+
+You can setup broadcast received for `InAppChatEvent.UNREAD_MESSAGES_COUNTER_UPDATED`, with an extra broadcast parameter `BroadcastParameter.EXTRA_UNREAD_CHAT_MESSAGES_COUNT` of int value, in order to get updates of the counter in runtime, for example:
+```xml
+<receiver android:name=".UnreadMessagesCounterReceiver" android:exported="false">
+    <intent-filter>
+        <action android:name="org.infobip.mobile.messaging.chat.UNREAD_MESSAGES_COUNTER_UPDATED"/>
+    </intent-filter>
+</receiver>
+```
+
+Receiver code:
+```kotlin
+override fun onReceive(context: Context?, intent: Intent) {
+    val unreadChatMessagesCounter = intent.getIntExtra(BroadcastParameter.EXTRA_UNREAD_CHAT_MESSAGES_COUNT)
+}
+```
+
+<details><summary>expand to see Java code</summary>
+<p>
+
+```java
+@Override
+public void onReceive(Context context, Intent intent) {
+    int unreadChatMessagesCounter = intent.getIntExtra(BroadcastParameter.EXTRA_UNREAD_CHAT_MESSAGES_COUNT);
+}
+```
+
+</p>
+</details>

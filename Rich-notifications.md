@@ -21,7 +21,14 @@ In order to receive images through Push within Notification Centre, you need to 
 
 Creating campaign on Portal:
 
-<center><img src="images/RichNotifCUP.png?raw=true" alt="Rich notification - CUP"/></center>
+<table class="rich_notif">
+<tr>
+<td><img src="images/RichNotifCUP.png?raw=true" alt="Rich notification - CUP - step 1"/></td>
+<td><img src="images/RichNotifCUP2.png?raw=true" alt="Rich notification - CUP - step 2"/></td>
+<td><img src="images/RichNotifCUP3.png?raw=true" alt="Rich notification - CUP - step 3"/></td>
+</tr>
+</table>
+
 
 ## Receive it on device
 

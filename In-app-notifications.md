@@ -1,6 +1,8 @@
 In-app notifications are alerts shown in foreground when user opens the app. [Modal](#modal) supported since 1.13.0. [Banner](#banner) supported since 2.0.0, [Huawei SDK 1.0.0](https://github.com/infobip/mobile-messaging-sdk-huawei).
 
 ## Usage
+Default displaying of in-app notifications is available by using of our SDK and sending an in-app message. If you want to opt out and create your own in-app notifications use [this](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Notification-settings#modal-in-app-notifications) setting.
+
 ### Send message
 After you integrated Mobile Messaging SDK into your app, you just need to send a message using Push HTTP [single](https://dev.infobip.com/docs/send-push-notifications), [bulk](https://dev.infobip.com/push-messaging/send-bulk-push-notifications) or [OMNI](https://dev.infobip.com/omni-channel/push-example) API or Portal providing the desired `inAppStyle` notification option - either `MODAL` or `BANNER`. The Mobile Messaging SDK will automatically display the message with appropriate style.
 
@@ -20,6 +22,7 @@ For [interactive notifications](#interactive-notifications), actions defined for
 
 <img src="images/InAppPredefinedActionsAndroid.png?raw=true" alt="In app dialog with predefined actions (interactive) in Android" width="300px"/>
 
+### Customize button text color
 Button text color on in-app dialog is managed by style attribute `colorAccent`, such as:
 ```xml
 <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">

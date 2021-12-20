@@ -24,7 +24,7 @@ The Event needs to be first defined on the [Portal](https://portal.infobip.com/p
 ### Submit event
 According to this event definition, the resulting event can be initialized within your app as follows:
 ```kotlin
-val definitionId = "1Oy1pMq1nm"
+val definitionId = "EventExample"
 val properties: MutableMap<String, CustomAttributeValue> = HashMap()
 properties["itemCode"] = CustomAttributeValue("I-001")
 properties["amount"] = CustomAttributeValue(1500.5)
@@ -37,7 +37,7 @@ val event = CustomEvent(definitionId, properties)
 <p>
 
 ```java
-String definitionId = "1Oy1pMq1nm";
+String definitionId = "EventExample";
 Map<String, CustomAttributeValue> properties = new HashMap<>();
 properties.put("itemCode", new CustomAttributeValue("I-001"));
 properties.put("amount", new CustomAttributeValue(1500.5));

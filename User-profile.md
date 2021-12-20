@@ -2,11 +2,11 @@ Infobip platform creates an empty user profile as soon as device registers on th
 ```kotlin
 val userIdentity = UserIdentity()
 userIdentity.phones = HashSet(listOf("79210000000"))
-userIdentity.emails = HashSet(listOf("paolo.gavocanov@infobip.com"))
+userIdentity.emails = HashSet(listOf("john.doe@infobip.com"))
             
 val userAttributes = UserAttributes()
-userAttributes.firstName = "Paolo"
-userAttributes.lastName = "Gavocanov"
+userAttributes.firstName = "John"
+userAttributes.lastName = "Doe"
             
 MobileMessaging.getInstance(context).personalize(userIdentity, userAttributes, object: MobileMessaging.ResultListener<User>() {
     override fun onResult(result:Result<User, MobileMessagingError>) {
@@ -19,11 +19,11 @@ MobileMessaging.getInstance(context).personalize(userIdentity, userAttributes, o
 ```java
 UserIdentity userIdentity = new UserIdentity();
 userIdentity.setPhones(new HashSet<>(Arrays.asList("79210000000"));
-userIdentity.setEmails(new HashSet<>(Arrays.asList("paolo.gavocanov@infobip.com"));
+userIdentity.setEmails(new HashSet<>(Arrays.asList("john.doe@infobip.com"));
 
 UserAttributes userAttributes = new UserAttributes();
-userAttributes.setFirstName("Paolo");
-userAttributes.setLastName("Gavocanov");
+userAttributes.setFirstName("John");
+userAttributes.setLastName("Doe");
 
 MobileMessaging.getInstance(context).personalize(userIdentity, userAttributes, new ResultListener<User>() {
     @Override
@@ -47,6 +47,6 @@ Then you can click on that user in order to see the user profile. You should see
 
 <center><img src="images/UserProfile.png" alt="User profile"></center>
 
-You can then click `CREATE COMMUNICATION` button in the user profile and start sending messages to this user.
+You can then click `START CONVERSATION` button in the user profile and start sending messages to this user.
 
 You can find more details about further profiling and at [Users and installations](Users-and-installations).

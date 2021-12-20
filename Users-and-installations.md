@@ -1,7 +1,7 @@
 ## Table of contents
 - [Terminology](#terminology)
 - [Installation](#installation)
-  * [Enabling/disabling push registration](#enabling-disabling-push-registration)
+  * [Enabling/disabling push registration](#enablingdisabling-push-registration)
   * [Setting installation as primary](#setting-installation-as-primary)
   * [Custom attributes](#custom-attributes)
 - [User](#user)
@@ -20,10 +20,10 @@ Mobile Messaging SDK employs specific terms in order to address different type o
 
 <center><img src="images/UserAndInstallation.png" alt="Seaching for user profile"></center>
 
-* `Installation` is a specific installation of your application. You can see it as a `Push` destination under "Destinations" tab of a user profile. A single user can have zero or more installations of different applications. You can change some specific settings of each installation of a user, add `Custom attributes` to it or do a remote `Logout` of a specific installation.
-* `User` represents a single person profile with has `Standard attributes`, `Custom attributes` and `Tags` which you can set via the SDK.
+* `Installation` is a specific installation of your application. You can see it as `Mobile App Messaging (Push Notifications)` destination under "Contact Information" tab of a user profile. A single user can have zero or more installations of different applications. You can change some specific settings of each installation of a user, add `Custom attributes` to it or do a remote `Logout` of a specific installation.
+* `User` represents a single person profile with `Standard attributes`, `Custom attributes` and `Tags` which you can set via the SDK.
 
-Both user and installation objects being initialized once Mobile Messaging SDK successfuly started.
+Both user and installation objects are initialized once Mobile Messaging SDK is successfully started.
 
 ## Installation
 `Installation` is a specific installation (or instance) of your application on a user's device. One user can have multiple installations.
@@ -216,7 +216,7 @@ Following restrictions apply:
 ```kotlin
 val user = User()
 user.phones = HashSet(listOf("79210000000"))
-user.emails = HashSet(listOf("paolo.gavocanov@infobip.com"))
+user.emails = HashSet(listOf("john.doe@infobip.com"))
 user.externalUserId = "ExternalId"
 MobileMessaging.getInstance(context).saveUser(user, object: MobileMessaging.ResultListener<User>() {
     override fun onResult(result:Result<User, MobileMessagingError>) {
@@ -230,7 +230,7 @@ MobileMessaging.getInstance(context).saveUser(user, object: MobileMessaging.Resu
 ```java
 User user = new User();
 user.setPhones(new HashSet<>(Arrays.asList("79210000000"));
-user.setEmails(new HashSet<>(Arrays.asList("paolo.gavocanov@infobip.com"));
+user.setEmails(new HashSet<>(Arrays.asList("john.doe@infobip.com"));
 user.setExternalUserId("ExternalId");
 
 MobileMessaging.getInstance(context).saveUser(user, new MobileMessaging.ResultListener<User>() {
@@ -248,7 +248,7 @@ Please note that `saveUser()` may return a `USER_MERGE_INTERRUPTED` error in cas
 ```kotlin
 val userIdentity = UserIdentity()
 userIdentity.phones = HashSet(listOf("79210000000"))
-userIdentity.emails = HashSet(listOf("paolo.gavocanov@infobip.com"))
+userIdentity.emails = HashSet(listOf("john.doe@infobip.com"))
 userIdentity.externalUserId = "ExternalId"
 MobileMessaging.getInstance(context).personalize(userIdentity, null, object:ResultListener<User>() {
     override fun onResult(result:Result<User, MobileMessagingError>) {
@@ -262,7 +262,7 @@ MobileMessaging.getInstance(context).personalize(userIdentity, null, object:Resu
 ```java
 UserIdentity userIdentity = new UserIdentity();
 userIdentity.setPhones(new HashSet<>(Arrays.asList("79210000000"));
-userIdentity.setEmails(new HashSet<>(Arrays.asList("paolo.gavocanov@infobip.com"));
+userIdentity.setEmails(new HashSet<>(Arrays.asList("john.doe@infobip.com"));
 userIdentity.setExternalUserId("ExternalId");
 MobileMessaging.getInstance(context).personalize(userIdentity, null, new ResultListener<User>() {
     @Override
@@ -338,7 +338,7 @@ If you want previous personalization to be reset, in other words, you want curre
 ```kotlin
 val userIdentity = UserIdentity()
 userIdentity.phones = HashSet(listOf("79210000000"))
-userIdentity.emails = HashSet(listOf("paolo.gavocanov@infobip.com"))
+userIdentity.emails = HashSet(listOf("john.doe@infobip.com"))
 userIdentity.externalUserId = "ExternalId"
 MobileMessaging.getInstance(context).personalize(userIdentity, null, true, object:ResultListener<User>() {
     override fun onResult(result:Result<User, MobileMessagingError>) {
@@ -352,7 +352,7 @@ MobileMessaging.getInstance(context).personalize(userIdentity, null, true, objec
 ```java
 UserIdentity userIdentity = new UserIdentity();
 userIdentity.setPhones(new HashSet<>(Arrays.asList("79210000000"));
-userIdentity.setEmails(new HashSet<>(Arrays.asList("paolo.gavocanov@infobip.com"));
+userIdentity.setEmails(new HashSet<>(Arrays.asList("john.doe@infobip.com"));
 userIdentity.setExternalUserId("ExternalId");
 MobileMessaging.getInstance(context).personalize(userIdentity, null, true, new ResultListener<User>() {
     @Override
@@ -369,8 +369,8 @@ MobileMessaging.getInstance(context).personalize(userIdentity, null, true, new R
 You can set different standard attributes of a user, such as `First name`, `Last name`, `Birthday` etc.:
 ```kotlin
 val user = User()
-user.firstName = "Paolo"
-user.lastName = "Gavocanov"
+user.firstName = "John"
+user.lastName = "Doe"
 user.gender = UserAttributes.Gender.Male
 user.birthday = SimpleDateFormat("yyyy-MM-dd").parse("1968-02-10")
 
@@ -385,8 +385,8 @@ MobileMessaging.getInstance(context).saveUser(user, object: ResultListener<User>
 
 ```java
 User user = new User();
-user.setFirstName("Paolo");
-user.setLastName("Gavocanov");
+user.setFirstName("John");
+user.setLastName("Doe");
 user.setGender(User.Gender.Male);
 user.setBirthday(new SimpleDateFormat("yyyy-MM-dd").parse("1968-02-10"));
 

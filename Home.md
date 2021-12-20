@@ -5,7 +5,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 ## Getting started guides
 * [Quick start guide](https://github.com/infobip/mobile-messaging-sdk-android#quick-start-guide)
 * [Firebase Cloud Messaging guide](Firebase-Cloud-Messaging)
-* [Example application](Example-application)
+* [Example application guide](Example-application-guide)
 * [Migration guide](Migration-guide)
 
 ## Features and APIs
@@ -39,6 +39,8 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 * [How can I achieve handling by Infobip's Firebase and my Firebase messaging service?](How-can-I-achieve-handling-by-Infobip's-Firebase-and-my-Firebase-messaging-service%3F)
 * [Why cannot I receive push messages?](Why-cannot-I-receive-push-messages%3F)
 * [How to define specific action on notification or in-app primary button tap(open url, deeplink)?](How-to-define-specific-action-on-notification-or-in-app-primary-button-tap(open-url,-deeplink)%3F)
+* [How to display modal in-app notification manually?](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-to-display-modal-in-app-notification-manually)
+* [How do I make Infobip Voice and Mobile Messaging SDK work together?](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-do-I-make-Infobip-Voice-and-Mobile-Messaging-SDK-work-together%3F)
 
 ## Troubleshooting and possible errors
 * [Troubleshooting](Troubleshooting)
