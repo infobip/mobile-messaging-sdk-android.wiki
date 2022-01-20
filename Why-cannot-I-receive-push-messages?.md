@@ -1,3 +1,5 @@
+For `6.0.x-rc` version - [Why cannot I receive push messages? [RC]](Why-cannot-I-receive-push-messages%3F-[RC])
+
 ### Check your Firebase sender id
 Firebase sender id is a string identifier which is used by the SDK in order to obtain token information from the cloud. It should be from the same Firebase project as the server key configured at Infobip Portal. Usually you will specify sender id in `string.xml` file of your application together with application code:
 ```xml

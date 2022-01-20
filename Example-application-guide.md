@@ -1,3 +1,5 @@
+For `6.0.x-rc` version - [Example Application Guide [RC]](Example-application-guide-[RC])
+
 # How to run example application
 
 ## Prepare application configuration in portal

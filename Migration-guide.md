@@ -1,8 +1,22 @@
+* [Migration from `5.x` to `6.x-rc`](#migration-from-5x-to-6x-rc)
 * [Migration to Maven Central Repository - 5.2.0 version](#migration-to-maven-central-repository---520-version)
 * [Migration from `4.x` to `5.x`](#migration-from-4x-to-5x)
 * [Migration from `3.x` to `4.x`](#migration-from-3x-to-4x)
 * [Migration from `2.x` to `3.x`](#migration-from-2x-to-3x)
 * [Migration from `1.x` to `2.x`](#migration-from-1x-to-2x)
+
+## Migration from `5.x` to `6.x-rc`
+
+Starting from 6.0.0 version we've migrated library to [AndroidX](https://developer.android.com/jetpack/androidx/migrate) and changed `com.google.firebase:firebase-messaging` to `22.0.0` version which has some breaking changes. 
+
+### Changes in Android Sdk versions:
+ * minSdkVersion was changed from 14 to 16
+ * compileSdkVersion was changed from 29 to 31
+ * targetSdkVersion was changed from 29 to 31
+ 
+### Changes in registering for push notifications in Firebase:
+
+If previously Google Services Gradle Plugin was used, you don't need to change this part. For other ways check [Registration for push notifications in Firebase Documentation](#Registration-of-an-application-for-push-notifications-in-Firebase)
 
 ## Migration to Maven Central Repository - 5.2.0 version
 
