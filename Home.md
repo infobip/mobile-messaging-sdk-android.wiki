@@ -45,6 +45,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 * [How do I make Infobip Voice and Mobile Messaging SDK work together?](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-do-I-make-Infobip-Voice-and-Mobile-Messaging-SDK-work-together%3F)
 * [How to migrate encrypted data, if I used 4.x SDK versions (ECB Cryptor Migration)](https://github.com/infobip/mobile-messaging-sdk-android/wiki/ECB-Cryptor-migration)
 * [How to apply Firebase configuration in MobileMessaging SDK](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Applying-Firebase-configuration-in-MobileMessaging-SDK)
+* [Android 13 Notification permission handling](Android-13-Notification-Permission-Handling)
 
 ## Troubleshooting and possible errors
 * [Troubleshooting](Troubleshooting)
