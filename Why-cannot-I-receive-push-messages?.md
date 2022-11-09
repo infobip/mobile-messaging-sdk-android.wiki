@@ -1,28 +1,9 @@
-For `6.0.x-rc` version - [Why cannot I receive push messages? [RC]](Why-cannot-I-receive-push-messages%3F-[RC])
+[Why cannot I receive push messages 5.x](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Why-cannot-I-receive-push-messages-5.x%3F)
 
-### Check your Firebase sender id
-Firebase sender id is a string identifier which is used by the SDK in order to obtain token information from the cloud. It should be from the same Firebase project as the server key configured at Infobip Portal. Usually you will specify sender id in `string.xml` file of your application together with application code:
-```xml
-<resources>
-    <string name="google_app_id">YOUR FIREBASE SENDER ID</string>
-    <string name="infobip_application_code">YOUR APPLICATION CODE</string>
-    ...
-</resources>
-```
-Sometimes you might already have Firebase configured for your project. Usually SDK manages such configurations automatically. If your device does not register on the platform, you cannot receive messages or you have conflicts in resources while building your application due to `google_app_id` identifier, then you can try to specify sender id via the builder of `MobileMessaging` API when initializing the library:
-```kotlin
-MobileMessaging.Builder()
-    .withSenderId("YOUR FIREBASE SENDER ID")
-    .build()
-```
-<details><summary>expand to see Java code</summary>
-<p>
+### Check your Firebase options
 
-```java
-new MobileMessaging.Builder()
-    .withSenderId("YOUR FIREBASE SENDER ID")
-    .build()
-```
+Firebase options used by the SDK in order to obtain token information from the cloud. It should be from the same Firebase project as the server key configured at Infobip Portal. 
 
-</p>
-</details>
+Mandatory Firebase options are Project ID, App ID, API Key.
+
+Also, you can check [Firebase article about troubleshooting initialization options](https://firebase.google.com/support/privacy/init-options)

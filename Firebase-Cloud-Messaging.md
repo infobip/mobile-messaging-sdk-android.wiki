@@ -1,4 +1,4 @@
-For `6.0.x-rc` version - [Firebase Cloud Messaging [RC]](Firebase-Cloud-Messaging-[RC])
+For `5.x` version - [Firebase Cloud Messaging 5.x](Firebase-Cloud-Messaging-5.x)
 
 ### Configuring your application for Push Notifications over Firebase Cloud Messaging
 
@@ -16,13 +16,16 @@ Firebase Cloud Messaging is a cross-platform cloud messaging service which allow
 4. Enter package name of your Android application and press "Register app".
 <center><img src="images/FirebaseConsoleAndroidDetails.png?raw=true" alt="Enter Android project details"/></center>
 
-5. Now your Android app is added to Firebase Console, you can skip next screen.
+5. Now your Android app is added to Firebase Console, you can download `google-services.json` file here.
 <center><img src="images/FirebaseConsoleSkipNextSteps.png?raw=true" alt="Enter Android project details"/></center>
 
-6. Next you need go to Cloud Messaging settings of your Firebase project and find Server API key and Sender ID.
+6. Next you need go to Cloud Messaging settings of your Firebase project and find Server API key.
 <center><img src="images/FirebaseConsoleMessagingCredentials.png?raw=true" alt="Cloud Messaging credentials"/></center>
 
 ### Obtaining Firebase Cloud Messaging credentials for an existing project
 
-If you already have your project set up in [Firebase Console](https://console.firebase.google.com/), then you can go directly to Cloud Messaging settings of your project and find Server API key and Sender ID there.
+If you already have your project set up in [Firebase Console](https://console.firebase.google.com/), then you can go directly to Cloud Messaging settings of your project and find Server API key there.
 <center><img src="images/FirebaseConsoleMessagingCredentials.png?raw=true" alt="Cloud Messaging credentials"/></center>
+
+To download `google-services.json` file go to the General settings of your project
+<center><img src="images/FirebaseConsoleGoogleServicesFile.png?raw=true" alt="Cloud Messaging credentials"/></center>

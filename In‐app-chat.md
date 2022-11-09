@@ -11,6 +11,8 @@
 - [Advanced](#advanced)
   - [Display in-app chat as fragment](#display-in-app-chat-as-fragment)
 - [Unread chat push messages counter](#unread-chat-push-messages-counter)
+- [Changing localization](#changing-localization)
+- [Sending Contextual Data / Metadata](#sending-contextual-data--metadata)
 
 # Intro
 
@@ -376,3 +378,25 @@ public void onReceive(Context context, Intent intent) {
 
 </p>
 </details>
+
+#  Changing localization
+The predefined messages prompted within the In-app chat (such as status updates, button titles, input field prompt) by default are localized using system locale setting, but can be easily changed providing your locale string with the following formats: "es_ES", "es-ES", "es"
+
+```java
+InAppChat.getInstance(context).setLanguage("es-ES");
+```
+
+# Sending Contextual Data / Metadata
+It is possible to send contextual data / metadata to Infobip’s Conversations via In-App Chat SDK. The data can be send any time, several times, with only one restriction: the chat must be already loaded and presented, and the communication should have started (meaning, there are messages visible and not the initial “Start the chat” button). The data sent will be automatically linked to the conversationId and accountId internally.
+There are two parameters:
+1. The mandatory data, sent as string, in the format of Javascript objects and values (for guidance, it must be accepted by JSON.stringify())
+2. And optionally, a multithread strategy that can be left empty, and will use ACTIVE as default. Possible values are: metadata sent to "ACTIVE" conversation for the widget, or "ALL" non closed conversations for the widget.
+
+Usage:
+```java
+InAppChat chat = InAppChat.getInstance(context)
+// Present and wait till the chat is loaded and ready, then simply call
+chat.sendContextualData("{name: 'Robert'}");
+// or with multithread flag
+chat.sendContextualData("{name: 'Robert'}", true);
+```

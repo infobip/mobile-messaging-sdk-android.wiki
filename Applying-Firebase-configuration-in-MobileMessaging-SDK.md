@@ -1,6 +1,6 @@
 MobileMessaging SDK supports following ways of applying Firebase configuration:
 
-1. [Preferable] Add a Firebase configuration file as described in [Firebase documentation](https://firebase.google.com/docs/cloud-messaging/android/client#add_a_firebase_configuration_file)
+1. [Preferable] Add a Firebase configuration file (google-services.json) as described in [Firebase documentation](https://firebase.google.com/docs/android/setup#add-config-file)
 
 > ### Notice: 
 > If you want to switch between types of configuration clean your project first, otherwise you can receive "Duplicate resources" errors.

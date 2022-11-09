@@ -47,7 +47,13 @@ All required components are included into library manifest and manifest merger s
             android:exported="false"
             android:permission="android.permission.BIND_JOB_SERVICE" />
 
-        <receiver android:name="org.infobip.mobile.messaging.notification.NotificationTapReceiver" />
+       <activity
+            android:name="org.infobip.mobile.messaging.NotificationTapReceiverActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
 
         <receiver
             android:name="org.infobip.mobile.messaging.MobileMessagingConnectivityReceiver"
@@ -59,7 +65,9 @@ All required components are included into library manifest and manifest merger s
             </intent-filter>
         </receiver>
         
-         <receiver android:name="org.infobip.mobile.messaging.interactive.notification.NotificationActionTapReceiver" />
+       <receiver
+            android:name="org.infobip.mobile.messaging.interactive.notification.NotificationActionTapReceiver"
+            android:exported="false" />
 
         <!-- /Mobile Messaging components -->
      
@@ -70,7 +78,9 @@ All required components are included into library manifest and manifest merger s
 # Geo
 ```xml  
 <manifest>
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
 
     <application>

@@ -34,6 +34,7 @@ MobileMessaging.getInstance(context).saveInstallation(installation, new ResultLi
 
 </p>
 </details>
+
 ### Enabling the push registration
 In order to enable current user back to receiving push messages, you need to enable user's push registration:
 

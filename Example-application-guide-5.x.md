@@ -1,8 +1,10 @@
+For `6.x` version - [Example Application Guide](Example-application-guide)
+
 # How to run example application
 
 ## Prepare application configuration in portal
 As the first step, you will need to have an Application with Push enabled set up in Infobip Portal for your account. If you already have it, then you can skip this section, otherwise:
-1. Prepare your [Cloud Messaging credentials](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Firebase-Cloud-Messaging) to get `google-services.json` file and Server API Key.
+1. Prepare your [Cloud Messaging credentials](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Firebase-Cloud-Messaging) to get Sender ID and Server API Key.
 2. Prepare your Infobip account (https://portal.infobip.com/push/applications) to get your Application Code:
     1. [Create new application](https://www.infobip.com/docs/mobile-app-messaging/create-mobile-application-profile) on Infobip Push portal.
     2. Navigate to your Application where you will get the Application Code.
@@ -13,15 +15,14 @@ As the first step, you will need to have an Application with Push enabled set up
 
 ## Run example application in Android Studio
 
-1. Clone SDK repository and open the project in Android Studio.
-2. Go to `infobip-mobile-messaging-android-demo` module and add Application Code from previous step to `strings.xml`:
+Clone SDK repository and open the project in Android Studio. Go to `infobip-mobile-messaging-android-demo` module and add Cloud Sender ID and Application Code from previous step to `strings.xml`:
 ```xml
 <resources>
+    <string name="google_app_id">YOUR FCM SENDER</string>
     <string name="infobip_application_code">YOUR APPLICATION CODE</string>
     ...
 </resources>
 ```
-3. Add `google-services.json` file from 1st step to the `infobip-mobile-messaging-android-demo` folder.
 
 `infobip-mobile-messaging-android-demo` is an example Android application for Mobile SDK and it has multiple product flavours configured for different use-cases.
 

@@ -40,7 +40,7 @@ new NotificationSettings.Builder(this)
 </details>
 
 ### Notification Icon
-Default notification icon is launcher icon (_R.mipmap.ic_launcher_). Custom icon resource id can also be supplied to overwrite default behavior. If supplied, the icon should follow guidelines described here (under `Size and Format` section): https://developer.android.com/guide/practices/ui_guidelines/icon_design_status_bar.html
+Default notification icon is launcher icon (_R.mipmap.ic_launcher_). Custom icon resource id can also be supplied to overwrite default behavior. If supplied, the icon should follow guidelines described here: https://m2.material.io/design/iconography/system-icons.html#design-principles
 ```kotlin
 NotificationSettings.Builder(this)
     .withDefaultIcon(R.drawable.ic_my_notification_icon)

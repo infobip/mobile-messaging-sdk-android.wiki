@@ -23,6 +23,8 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
   - [Rich notifications](Rich-notifications)
   - [Interactive notifications](Interactive-notifications)
   - [In-app notifications](In-app-notifications)
+* [Inbox](Inbox)
+  - [Inbox authorization](Inbox-authorization)
 * [Geofencing API](Geofencing-API)
 * [Android Manifest components](Android-Manifest-components)
 * [Privacy settings](Privacy-settings)
@@ -41,6 +43,8 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 * [How to define specific action on notification or in-app primary button tap(open url, deeplink)?](How-to-define-specific-action-on-notification-or-in-app-primary-button-tap(open-url,-deeplink)%3F)
 * [How to display modal in-app notification manually?](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-to-display-modal-in-app-notification-manually)
 * [How do I make Infobip Voice and Mobile Messaging SDK work together?](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-do-I-make-Infobip-Voice-and-Mobile-Messaging-SDK-work-together%3F)
+* [How to migrate encrypted data, if I used 4.x SDK versions (ECB Cryptor Migration)](https://github.com/infobip/mobile-messaging-sdk-android/wiki/ECB-Cryptor-migration)
+* [How to apply Firebase configuration in MobileMessaging SDK](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Applying-Firebase-configuration-in-MobileMessaging-SDK)
 
 ## Troubleshooting and possible errors
 * [Troubleshooting](Troubleshooting)

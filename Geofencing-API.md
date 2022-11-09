@@ -1,3 +1,5 @@
+For `5.x` version - [Geofencing API 5.x](Geofencing-API-5.x)
+
 **Mobile Messaging Geofencing API** is designed and developed to easily enable developers make their application location aware in few steps. Geofencing API will notify the user each time specific geofence area is entered.
 
 To mark a location of interest, you specify its latitude and longitude. To adjust the proximity for the location, you add a radius. The latitude, longitude, and radius define a geofence, creating a circular area, or fence, around the location of interest.
@@ -7,7 +9,7 @@ In order to install Geofencing service, declare an additional dependency in your
 ```java
 dependencies {
     ...
-    implementation 'com.infobip:infobip-mobile-messaging-android-geo-sdk:4.+@aar'
+    implementation 'com.infobip:infobip-mobile-messaging-android-geo-sdk:6.+@aar'
 }
 ```
 Check latest version [here](https://github.com/infobip/mobile-messaging-sdk-android/releases).
@@ -31,70 +33,20 @@ MobileGeo.getInstance(this).activateGeofencing();
 </p>
 </details>
 
-Geofencing service requires location permission. For Android versions bigger than 6.0 Marshmallow, it's important to [request location permission](https://developer.android.com/training/permissions/requesting.html) from user manually, or system may throw `SecurityException` if permission is not accepted already:
+Geofencing service requires location permission. For Android versions bigger than 6.0 Marshmallow, it's important to [request location permission](https://developer.android.com/training/location/permissions) from user manually, or system may throw `SecurityException` if permission is not accepted already:
 
-```kotlin
-override fun onCreate(savedInstanceState: Bundle) {
-    if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-        val permissions = arrayOf(Manifest.permission.ACCESS_FINE_LOCATION)
-        ActivityCompat.requestPermissions(this, permissions, LOCATION_PERMISSION_REQUEST_CODE)
-        return
-    }
-    MobileGeo.getInstance(this).activateGeofencing()
-}
+- For API > 29 (Android > 10), `ACCESS_FINE_LOCATION` and `ACCESS_COARSE_LOCATION` needs to be requested and if granted then also `ACCESS_BACKGROUND_LOCATION`
+- For API 29 (Android 10) `ACCESS_FINE_LOCATION` and `ACCESS_COARSE_LOCATION` needs to be requested
+- For API < 29 (Android < 10) only `ACCESS_FINE_LOCATION` is required.
 
-  ...
+Starting from [6.1.0](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/6.1.0) version you can use MobileMessaging SDK to request permissions automatically - [Requesting GEO permissions automatically](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Requesting-Geo-permissions-automaticaly)
 
-open fun onRequestPermissionsResult(requestCode: Int, @NonNull permissions: Array<String>, @NonNull grantResults: IntArray) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-            return
-        }
-        if (requestCode != LOCATION_PERMISSION_REQUEST_CODE) {
-            return
-        }
-        MobileGeo.getInstance(this).activateGeofencing()
-    }
-```
-<details><summary>expand to see Java code</summary>
-<p>
-
-```java
-@Override
-protected void onCreate(Bundle savedInstanceState) {
-    if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-        String permissions[] = {Manifest.permission.ACCESS_FINE_LOCATION};
-        ActivityCompat.requestPermissions(this, permissions, LOCATION_PERMISSION_REQUEST_CODE);
-        return;
-    }
-
-    MobileGeo.getInstance(this).activateGeofencing();
-}
-
-  ...
-
-@Override
-public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
-    super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-    if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-        return;
-    }
-
-    if (requestCode != LOCATION_PERMISSION_REQUEST_CODE) {
-        return;
-    }
-
-    MobileGeo.getInstance(this).activateGeofencing();
-}
-
-```
-
-</p>
-</details>
-
-> ### Notice
+> ### Notice - API 29 (Android 10)
 > For some devices with API 29 (Android 10), geofencing monitoring activation may fail with following error in the console
 `GeofencingImpl: Geofencing monitoring activation failed: Status{statusCode=ERROR, resolution=null}`, while only `ACCESS_FINE_LOCATION` permission used - [Google issue](https://issuetracker.google.com/issues/135771329). To prevent it try to add also `ACCESS_BACKGROUND_LOCATION`.
+> ### Notice - API 30 (Android 11)
+> On Android 11 (API level 30) and higher, however, the system dialog doesn't include the **Allow all the time** option. Instead, users must enable background location on a settings page, as shown below:
+> <img src="images/RequestDeviceLocationBackground.png?raw=true" alt="Request device location background" width="300px"/>
 
 ## Handle area entered event
 When geofence area is entered, `GeoEvent.GEOFENCE_AREA_ENTERED` event is triggered. You can handle geofence area details using [Geo](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-geo-sdk/src/main/java/org/infobip/mobile/messaging/geo/Geo.java) object and campaign details using [GeoMessage](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-geo-sdk/src/main/java/org/infobip/mobile/messaging/geo/GeoMessage.java) object:

@@ -13,6 +13,8 @@
   - [Rich notifications](Rich-notifications)
   - [Interactive notifications](Interactive-notifications)
   - [In-app notifications](In-app-notifications)
+* [Inbox](Inbox)
+  - [Inbox authorization](Inbox-authorization)
 * [Geofencing API](Geofencing-API)
 * [Android Manifest components](Android-Manifest-components)
 * [Privacy settings](Privacy-settings)

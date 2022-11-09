@@ -6,7 +6,6 @@ MobileMessaging.Builder(application)
                 .withoutSystemInfo()
                 .withoutStoringUserData()
                 .withoutStoringApplicationCode(MyApplicationCodeProvider())
-                .withPrivateSharedPrefs()
 ```
 <details><summary>expand to see Java code</summary>
 <p>
@@ -17,7 +16,6 @@ new MobileMessaging.Builder(getApplication())
                 .withoutSystemInfo()
                 .withoutStoringUserData()
                 .withoutStoringApplicationCode(new MyApplicationCodeProvider())
-                .withPrivateSharedPrefs()
 ```
 
 </p>
@@ -63,7 +61,7 @@ Sync (not async) API call should be used because we already handle your code in 
 
 	> ### Notice 
 	> There might be situation when you want to switch between different Application Codes during development/testing. If you disable storing of Application Code, the SDK won't detect the Application Code changes, thus won't cleanup the old Application Code related data. You should manually invoke `MobileMessaging.getInstance(Context).cleanup();` prior to start otherwise the SDK would not detect the Application Code change.
-- `withPrivateSharedPrefs()`: Method will migrate all MobileMessaging data from public shared preferences to private storage under `MobileMessagingSDK` name maintaining the new private storage. Old public prefs will be deleted.
+- `withPrivateSharedPrefs()`: Deprecated at 6.0.0 version, all data saved to private preferences by default.
 
 	> ### Notice 
 	> This method was introduced at 2.2.0 library version, switching from using this library version with private shared prefs back to MM SDK version < 2.2.0 is not backwards compatible since older SDK versions use just public prefs by default (and by using this method only private prefs are maintained)

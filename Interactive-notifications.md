@@ -181,7 +181,7 @@ private final BroadcastReceiver actionTappedMessageReceiver = new BroadcastRecei
         NotificationAction action = NotificationAction.createFrom(intent.getExtras());
         NotificationCategory notificationCategory = NotificationCategory.createFrom(intent.getExtras());
 
-        if (action != null && "reply".equals(action.getId()) {
+        if (action != null && "reply".equals(action.getId())) {
             Log.d("ActionTappedReceiver", "User provided text with reply action: " + action.getInputText()); 
         }
     }

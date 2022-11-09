@@ -1,22 +1,29 @@
-* [Migration from `5.x` to `6.x-rc`](#migration-from-5x-to-6x-rc)
+* [Migration from `5.x` to `6.x`](#migration-from-5x-to-6x)
 * [Migration to Maven Central Repository - 5.2.0 version](#migration-to-maven-central-repository---520-version)
 * [Migration from `4.x` to `5.x`](#migration-from-4x-to-5x)
 * [Migration from `3.x` to `4.x`](#migration-from-3x-to-4x)
 * [Migration from `2.x` to `3.x`](#migration-from-2x-to-3x)
 * [Migration from `1.x` to `2.x`](#migration-from-1x-to-2x)
 
-## Migration from `5.x` to `6.x-rc`
+## Migration from `5.x` to `6.x`
 
-Starting from 6.0.0 version we've migrated library to [AndroidX](https://developer.android.com/jetpack/androidx/migrate) and changed `com.google.firebase:firebase-messaging` to `22.0.0` version which has some breaking changes. 
+Starting from 6.0.0 version we've migrated library to [AndroidX](https://developer.android.com/jetpack/androidx/migrate), changed `com.google.firebase:firebase-messaging` to `22.0.0` version which has some breaking changes, changed `com.google.android.gms:play-services-location` version to `18.0.0`.
 
-### Changes in Android Sdk versions:
+### Changes in Android SDK versions:
  * minSdkVersion was changed from 14 to 16
  * compileSdkVersion was changed from 29 to 31
  * targetSdkVersion was changed from 29 to 31
  
 ### Changes in registering for push notifications in Firebase:
 
-If previously Google Services Gradle Plugin was used, you don't need to change this part. For other ways check [Registration for push notifications in Firebase Documentation](#Registration-of-an-application-for-push-notifications-in-Firebase)
+If previously Google Services Gradle Plugin was used, you don't need to change this part. For other ways check [Registration for push notifications in Firebase Documentation](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Applying-Firebase-configuration-in-MobileMessaging-SDK)
+
+### Security improvements
+
+* We have removed deprecated ECB cryptor from our SDK, so if you have installations of the application with MobileMessaging SDK version < [5.0.0](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/5.0.0), follow [this article](https://github.com/infobip/mobile-messaging-sdk-android/wiki/ECB-Cryptor-migration) to migrate encrypted data using the new cryptor.
+
+* Private shared preferences are now used by default (instead of public ones) for all MM SDK's fields, no changes in code required.
+
 
 ## Migration to Maven Central Repository - 5.2.0 version
 

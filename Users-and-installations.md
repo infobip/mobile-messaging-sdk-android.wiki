@@ -326,6 +326,7 @@ MobileMessaging.getInstance(context).depersonalizeInstallation(pushRegId, new Re
 
 </p>
 </details>
+
 **Q: When should I log out my users?**
 **A: Application users can (and probably should) be logged out if the app meets all the following conditions:**
 * you leverage user attributes functionality
