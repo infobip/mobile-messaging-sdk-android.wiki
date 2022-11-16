@@ -1,9 +1,28 @@
+* [Migration from `6.x` to `7.x`](#migration-from-6x-to-7x)
 * [Migration from `5.x` to `6.x`](#migration-from-5x-to-6x)
 * [Migration to Maven Central Repository - 5.2.0 version](#migration-to-maven-central-repository---520-version)
 * [Migration from `4.x` to `5.x`](#migration-from-4x-to-5x)
 * [Migration from `3.x` to `4.x`](#migration-from-3x-to-4x)
 * [Migration from `2.x` to `3.x`](#migration-from-2x-to-3x)
 * [Migration from `1.x` to `2.x`](#migration-from-1x-to-2x)
+
+## Migration from `6.x` to `7.x`
+
+Starting from 7.0.0 version of the Mobile Messaging SDK Android 13 is supported, so user will be automatically asked for POST_NOTIFICATIONS permission, it is possible to trigger permission request later, for more details check [Android 13 notification permission handling](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Android-13-Notification-Permission-Handling).
+Merged manifest should have this permission automatically added:
+```xml
+<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+```
+
+### Changes in Android SDK versions:
+* compileSdkVersion was changed from 31 to 33
+* targetSdkVersion was changed from 31 to 33
+
+### Changes for the Geofencing feature
+[Android 13 battery resource optimization](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Geofencing-API#android-13-battery-resource-optimization)
+
+### Changes for the in-app chat feature (Sending attachments)
+New granular permissions for reading the different media types were introduced starting from Android 13, so they should be added, [check the In-app chat docs](https://github.com/infobip/mobile-messaging-sdk-android/wiki/In%E2%80%90app-chat#notice)
 
 ## Migration from `5.x` to `6.x`
 

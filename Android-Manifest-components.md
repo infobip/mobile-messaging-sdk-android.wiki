@@ -140,4 +140,39 @@ All required components are included into library manifest and manifest merger s
     </application>
 </manifest>
 ```
+
 **NOTE:** [RECEIVE_BOOT_COMPLETED](https://developer.android.com/reference/android/Manifest.permission.html#RECEIVE_BOOT_COMPLETED) permission is required in order to properly handle delayed monitoring of geofencing campaigns on a device.
+
+# In-app chat
+```xml
+<manifest>
+    <queries>
+        <!-- Camera -->
+        <intent>
+            <action android:name="android.media.action.IMAGE_CAPTURE" />
+        </intent>
+    </queries>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+
+    <application>
+        <activity
+            android:name=".view.InAppChatAttachmentPreviewActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/IB_AppTheme" />
+        <activity
+            android:name=".view.InAppChatActivity"
+            android:noHistory="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/IB_AppTheme" />
+
+        <meta-data
+            android:name="org.infobip.mobile.messaging.chat.InAppChatImpl"
+            android:value="org.infobip.mobile.messaging.MessageHandlerModule" />
+
+    </application>
+</manifest>
+```

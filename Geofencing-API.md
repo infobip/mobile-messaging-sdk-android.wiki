@@ -101,3 +101,11 @@ localBroadcastManager.registerReceiver(geofenceAreaEnteredReceiver,
 > When Wi-Fi location is not available (for example, when you are driving in rural areas) the location accuracy degrades. The accuracy range can be as large as several hundred meters to several kilometers. In cases like this, you should create geofences using a larger radius.
 
 Taken from: https://developer.android.com/training/location/geofencing.html#BestPractices
+
+## Android 13 battery resource optimization
+
+If the user places your app in the "restricted" state for background battery usage, be aware that in case of device being rebooted (system finishes booting) we will not be able to monitor geofencing areas until the "restricted" state is turned off and the app is re-started.
+
+> If the user places your app in the "restricted" state for background battery usage while your app targets Android 13, the system doesn't deliver the BOOT_COMPLETED broadcast or the LOCKED_BOOT_COMPLETED broadcast until the app is started for other reasons.
+
+Taken from https://developer.android.com/about/versions/13/behavior-changes-13#performance-battery

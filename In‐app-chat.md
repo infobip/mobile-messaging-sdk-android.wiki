@@ -219,9 +219,20 @@ In order to be able to capture photo and video you will need to declare uses-per
 <manifest ...>
 ...
     <uses-permission android:name="android.permission.CAMERA" />
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
 ...
 ```
+
+> ### Notice:
+> Starting from Android 13, new granular permissions were introduced: READ_MEDIA_AUDIO, READ_MEDIA_IMAGES and READ_MEDIA_VIDEO, so they must be added inside <manifest> tag:
+>```
+><manifest ...>
+>...
+>   <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+>   <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+>   <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+>...
+>```
 
 > ### Notice:
 > Add `requestLegacyExternalStorage="true"` to `AndroidManifest.xml` to prevent issues with capturing attachments from camera for Android 10+ devices.
