@@ -13,6 +13,7 @@
 - [Unread chat push messages counter](#unread-chat-push-messages-counter)
 - [Changing localization](#changing-localization)
 - [Sending Contextual Data / Metadata](#sending-contextual-data--metadata)
+- [Multiple chat threads](#multiple-chat-threads)
 
 # Intro
 
@@ -411,3 +412,69 @@ chat.sendContextualData("{name: 'Robert'}");
 // or with multithread flag
 chat.sendContextualData("{name: 'Robert'}", true);
 ```
+
+# Multiple chat threads
+
+Default LiveChat widget (name of the channel InAppChat uses in backend) works with single chat threads: one customer can only have one single open conversation. But the LiveChat widget could be enabled, in backend, to have multiple chat threads.
+
+<center><img src="images/InAppChatMultithread.png" alt="Multithread setting" width="400"></center>
+
+When the [setting](https://www.infobip.com/docs/live-chat/getting-started#multithreading-web-widget) above is enabled, the InAppChat UI will automatically offer in mobile:
+
+- A list (initially empty) of all the unsolved conversation threads the user has opened.
+- A button to "Start new chat" thread.
+- A navigation to each specific conversation thread, to open particular chat view tap on conversation thread in the list.
+
+<center><img src="images/InAppChatThreadsList.png" alt="Threads list" height="400"></center>
+
+The functionality for multiple chat threads works out of the box: there is no need for extra implementation in the mobile integrator's side. But there is something you may need to consider regarding navigation bar and the back button:
+
+InAppChat, when multiple threads are in use, need to take control over the back button to allow a return to the threads list. In other words: InAppChat will handle internal back navigation logic.
+For this reason, if you show InAppChat as fragment, it is mandatory to implement `InAppChatFragment.InAppChatActionBarProvider` in your UI component as shown in example below.
+If you show InAppChat as activity it is not required to implement `InAppChatFragment.InAppChatActionBarProvider`.
+
+```kotlin
+class MainActivity: AppCompatActivity(), InAppChatFragment.InAppChatActionBarProvider {
+
+  override fun onCreate(savedInstanceState: Bundle?, persistentState: PersistableBundle?) {
+    super.onCreate(savedInstanceState, persistentState)
+    //Shows in-app chat as Fragment
+    InAppChat.getInstance(applicationContext).showInAppChatFragment(supportFragmentManager, R.id.fragmentContainer);
+  }
+
+  override fun getOriginalSupportActionBar(): ActionBar? = supportActionBar
+
+  override fun onInAppChatBackPressed() {
+    InAppChat.getInstance(this).hideInAppChatFragment(supportFragmentManager);
+  }
+  
+}
+```
+
+<details><summary>expand to see Java code</summary>
+<p>
+
+```java
+public class MainActivity extends AppCompatActivity implements InAppChatFragment.InAppChatActionBarProvider {
+
+    @Override
+    protected void onCreate(@Nullable Bundle savedInstanceState) {
+        //Shows in-app chat as Fragment
+        InAppChat.getInstance(getApplicationContext()).showInAppChatFragment(getSupportFragmentManager(), R.id.fragmentContainer);
+    }
+    
+    @Nullable
+    @Override
+    public ActionBar getOriginalSupportActionBar() {
+        return getSupportActionBar();
+    }
+
+    @Override
+    public void onInAppChatBackPressed() {
+        InAppChat.getInstance(MainActivity.this).hideInAppChatFragment(getSupportFragmentManager());
+    }
+}
+```
+
+</p>
+</details>
