@@ -19,6 +19,7 @@
 * [Android Manifest components](Android-Manifest-components)
 * [Privacy settings](Privacy-settings)
 * [In-app chat](In‐app-chat)
+* [Infobip RTC calls and UI](Infobip-RTC-calls-and-UI)
 
 #### [Getting started guides](https://github.com/infobip/mobile-messaging-sdk-android/wiki#getting-started-guides)
 
