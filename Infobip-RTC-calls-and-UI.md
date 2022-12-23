@@ -39,7 +39,7 @@ handled by library UI components. There are also another four `normal` permissio
 1. Include InfobipRtcUi dependency
 
     ```gradle
-    implementation ('com.infobip:infobip-rtc-ui:7.3.0') {
+    implementation ('com.infobip:infobip-rtc-ui:7.3.0-rc2') {
         transitive = true
     }
     ```
