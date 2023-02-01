@@ -39,7 +39,7 @@ handled by library UI components. There are also another four `normal` permissio
 1. Include InfobipRtcUi dependency
 
     ```gradle
-    implementation ('com.infobip:infobip-rtc-ui:7.3.0') {
+    implementation ('com.infobip:infobip-rtc-ui:7.3.0-rc3') {
         transitive = true
     }
     ```
@@ -90,7 +90,7 @@ handled by library UI components. There are also another four `normal` permissio
     
             new InfobipRtcUi.Builder(getApplication())
                  .applicationId("WebRTC application ID") //optional step, builder provided ID has precedent over ID provided in resources
-                 .enableInAppCalls() //optional step, enables calls immediatelly 
+                 .enableInAppCalls() //optional step, enables calls immediately 
                  .build();
         }
     }
