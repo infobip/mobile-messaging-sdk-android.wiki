@@ -18,6 +18,9 @@ InfobipRtcUi takes care of everything: the registration of your device (in order
 
 InfobipRtcUi also allows you to take control in any step of the flow, if you wish or need so, you can become a delegate for the FirebaseMessagingService or use your own custom user interface to handle the calls, it is up to you.
 
+Currently, InfobipRtcUi is oriented to calls with Infobip Conversation's agents; P2P calls and channel specific call types are not yet supported (though you can still manually integrate them
+with [Infobip RTC](https://github.com/infobip/infobip-rtc-android).
+
 # Requirements
 
 - Android Studio
@@ -39,7 +42,7 @@ handled by library UI components. There are also another four `normal` permissio
 1. Include InfobipRtcUi dependency
 
     ```gradle
-    implementation ('com.infobip:infobip-rtc-ui:7.3.0-rc3') {
+    implementation ('com.infobip:infobip-rtc-ui:7.5.2') {
         transitive = true
     }
     ```
