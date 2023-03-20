@@ -1,3 +1,4 @@
+* [Migration from `7.x` to `8.x`](#migration-from-7x-to-8x)
 * [Migration from `6.x` to `7.x`](#migration-from-6x-to-7x)
 * [Migration from `5.x` to `6.x`](#migration-from-5x-to-6x)
 * [Migration to Maven Central Repository - 5.2.0 version](#migration-to-maven-central-repository---520-version)
@@ -5,6 +6,69 @@
 * [Migration from `3.x` to `4.x`](#migration-from-3x-to-4x)
 * [Migration from `2.x` to `3.x`](#migration-from-2x-to-3x)
 * [Migration from `1.x` to `2.x`](#migration-from-1x-to-2x)
+
+
+## Migration from `7.x` to `8.x`
+Starting from [8.0.0](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/8.0.0) version, we introduced new possibilities in `InAppChat` integration and customization.
+
+### Changes for the in-app chat
+
+- Original `InAppChatView` was renamed to `InAppChatScreen`
+```java
+//old
+InAppChat.getInstance(context).inAppChatView().show()
+//new
+InAppChat.getInstance(context).inAppChatScreen().show()
+```
+
+- We introduced new [`InAppChatView` android View](https://github.com/infobip/mobile-messaging-sdk-android/wiki/In%E2%80%90app-chat#display-in-app-chat-as-view) which you can embed into your Activity or Fragment
+
+### Changes for the in-app chat customizations
+
+We introduced [new approach to customize In-app chat](https://github.com/infobip/mobile-messaging-sdk-android/wiki/In%E2%80%90app-chat#customize-in-app-chat), where we added many new attributes to be customized. Simultaneously we have deprecated old customization approach, while there is still fallback to the old customization attributes when the new ones are not present.
+
+Deprecated approach:
+```xml
+<resources>
+    <style name="IB_AppTheme.Chat">
+        <item name="colorPrimary">@color/colorPrimary</item> <!-- DEPRECATED | color of toolbar background and send chat button tint -->
+        <item name="colorPrimaryDark">@color/colorPrimaryDark</item> <!-- DEPRECATED | color of status / notification bar -->
+        <item name="colorControlNormal">@android:color/white</item> <!-- DEPRECATED | color of navigation icon in toolbar -->
+        <item name="titleTextColor">@android:color/white</item> <!-- DEPRECATED | color of toolbar title text -->
+    </style>
+</resources>
+```
+
+```xml
+<resources>
+    <style name="IB_AppTheme.ChatAttach">
+        <item name="colorPrimary">@color/colorPrimary</item> <!-- DEPRECATED | color of toolbar background -->
+        <item name="colorPrimaryDark">@color/colorPrimaryDark</item> <!-- DEPRECATED | color of status / notification bar -->
+        <item name="colorControlNormal">@android:color/white</item> <!-- DEPRECATED | color of navigation icon in toolbar -->
+        <item name="titleTextColor">@android:color/white</item> <!-- DEPRECATED | color of toolbar title text -->
+    </style>
+</resources>
+```
+
+is equals to new approach
+
+```xml
+<resources>
+    <style name="IB_AppTheme.Chat">
+        <item name="ibChatToolbarStyle">@style/InAppChat.Demo.Toolbar</item> <!-- In-app chat toolbar style -->
+        <item name="ibChatAttachmentToolbarStyle">@style/InAppChat.Demo.Toolbar</item> <!-- In-app chat attachment preview toolbar style -->
+    </style>
+
+    <style name="Demo"/>
+
+    <style name="InAppChat.Demo.Toolbar" parent="Demo">
+        <item name="ibChatToolbarBackgroundColor">@color/colorPrimary</item> <!-- color of toolbar background and send chat button tint -->
+        <item name="ibChatStatusBarBackgroundColor">@color/colorPrimaryDark</item> <!-- color of status / notification bar -->
+        <item name="ibChatNavigationIconTint">@android:color/white</item> <!-- color of navigation icon in toolbar -->
+        <item name="ibChatTitleTextColor">@android:color/white</item> <!-- color of toolbar title text -->
+    </style>
+</resources>
+```
 
 ## Migration from `6.x` to `7.x`
 

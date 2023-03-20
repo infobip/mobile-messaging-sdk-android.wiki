@@ -176,3 +176,62 @@ All required components are included into library manifest and manifest merger s
     </application>
 </manifest>
 ```
+
+# InfobipRtcUi
+```xml
+<manifest>
+
+    <!-- InfobipRtcUi permissions -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <application>
+        <!-- Calls UI -->
+        <activity
+            android:name=".CallActivity"
+            android:autoRemoveFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:noHistory="true"
+            android:showWhenLocked="true"
+            android:supportsPictureInPicture="true"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation"
+            android:taskAffinity=""
+            android:theme="@style/InfobipRtcUi.Call"
+            android:turnScreenOn="true" />
+        <!-- Receiver to obtain mandatory data to be able to receive calls -->
+        <receiver
+            android:name=".receiver.PushIdBroadcastReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="org.infobip.mobile.messaging.REGISTRATION_CREATED" />
+            </intent-filter>
+        </receiver>
+        <!-- Service to handle incoming calls -->
+        <service
+            android:name=".service.DefaultIncomingCallService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+        <!-- Service to handle call -->
+        <service
+            android:name=".service.OngoingCallService"
+            android:exported="false"
+            android:foregroundServiceType="phoneCall" />
+        <!-- Service to support screen share in call -->
+        <service
+            android:name=".service.ScreenShareService"
+            android:exported="false"
+            android:foregroundServiceType="mediaProjection" />
+        <service android:name="com.infobip.webrtc.sdk.impl.fcm.FcmTokenRefresher" />
+
+    </application>
+
+</manifest>
+```
