@@ -185,7 +185,7 @@ List of supported attributes for `TextAppearance`:
 <attr name="fontFeatureSettings" format="string" />
 ```
 
-<details><summary><b>Quick migration to new <a href="https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/7.7.0">7.7.0</a> customization approach</b></summary>
+<details><summary><b>Quick migration to new <a href="https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/8.0.0">8.0.0</a> customization approach</b></summary>
 <p>
 
 If you want to preserve current color setup and migrate to new customization approach follow the section.
@@ -236,7 +236,7 @@ is equals to new approach
 </p>
 </details>
 
-<details><summary><b>Customization approach before version <a href="https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/7.7.0">7.7.0</a></b></summary>
+<details><summary><b>Customization approach before version <a href="https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/8.0.0">8.0.0</a></b></summary>
 <p>
 
 Certain attributes of built-in chat view are customizable through resources.
