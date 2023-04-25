@@ -105,6 +105,7 @@ Both theme attributes `ibChatToolbarStyle` and `ibChatAttachmentToolbarStyle` su
 <style name="InAppChat.Demo.Toolbar" parent="Demo">
     <item name="ibChatToolbarBackgroundColor">@android:color/black</item>
     <item name="ibChatStatusBarBackgroundColor">@android:color/black</item>
+    <item name="ibChatStatusBarIconsColorMode">light</item> <!-- Values light or dark, supported only for API >= 23 -->
     <item name="ibChatNavigationIcon">@drawable/ic_chat_arrow_back</item>
     <item name="ibChatNavigationIconTint">@android:color/white</item>
     <item name="ibChatTitleTextAppearance">@style/TextAppearance.MaterialComponents.Headline6</item>
@@ -148,6 +149,7 @@ Theme attribute `ibChatInputStyle` supports following chat input style attribute
 ```xml
 <style name="InAppChat.Demo.Input" parent="Demo">
     <item name="ibChatInputTextAppearance">@style/TextAppearance.MaterialComponents.Body1</item>
+    <item name="ibChatInputTextColor">@android:color/black</item>
     <item name="ibChatInputBackgroundColor">@android:color/white</item>
     <item name="ibChatInputHintText">Your custom hint</item>
     <item name="ibChatInputHintTextColor">@android:color/darker_gray</item>
@@ -157,11 +159,12 @@ Theme attribute `ibChatInputStyle` supports following chat input style attribute
     <item name="ibChatInputSendIconTint">@android:color/black</item>
     <item name="ibChatInputSeparatorLineColor">@android:color/darker_gray</item>
     <item name="ibChatInputSeparatorLineVisible">true</item>
+    <item name="ibChatInputCursorColor">@android:color/black</item>
 </style>
 ```
 
 > ### Notice:
-> `ibChatInputAttachmentIconTint` and `ibChatInputSendIconTint` support [color state list](https://developer.android.com/guide/topics/resources/color-list-resource) resource type.
+> `ibChatInputTextColor` value has precedent over `ibChatInputTextAppearance`'s `textColor` attribute value. `ibChatInputAttachmentIconTint` and `ibChatInputSendIconTint` support [color state list](https://developer.android.com/guide/topics/resources/color-list-resource) resource type.
 
 ### TextAppearance attributes
 
