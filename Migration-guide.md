@@ -9,7 +9,7 @@
 
 
 ## Migration from `7.x` to `8.x`
-Starting from [8.0.0](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/8.0.0) version, we introduced new possibilities in `InAppChat` integration and customization.  Also few dependencies are needed, if you do not have them already, when you include library as @aar:
+Starting from [8.0.0](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/8.0.0) version, we introduced new possibilities in `InAppChat` integration and customization. Also few dependencies are needed, if you do not have them already, when you include library as @aar:
 ```
 dependencies {
     ...
