@@ -28,6 +28,10 @@ dependencies {
     ...
     implementation "com.infobip:infobip-mobile-messaging-android-chat-sdk:8.+@aar"
     implementation 'androidx.exifinterface:exifinterface:1.1.0'  // can be any 1.+ version, 1.1.0 is an example
+    //since version 8.0 you need to add following depencies (if you do not have them already)
+    implementation 'org.jetbrains.kotlin:kotlin-stdlib:+'
+    implementation 'androidx.databinding:viewbinding:+'
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:+'
 }
 ```
 Starting from [4.0.0](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/4.0.0) version method for activation of in-app chat service should be called after initializing MobileMessaging SDK:
