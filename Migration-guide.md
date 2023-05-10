@@ -9,8 +9,15 @@
 
 
 ## Migration from `7.x` to `8.x`
-Starting from [8.0.0](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/8.0.0) version, we introduced new possibilities in `InAppChat` integration and customization.
-
+Starting from [8.0.0](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/8.0.0) version, we introduced new possibilities in `InAppChat` integration and customization.  Also few dependencies are needed, if you do not have them already, when you include library as @aar:
+```
+dependencies {
+    ...
+    implementation 'org.jetbrains.kotlin:kotlin-stdlib:+'
+    implementation 'androidx.databinding:viewbinding:+'
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:+'
+}
+```
 ### Changes for the in-app chat
 
 - Original `InAppChatView` was renamed to `InAppChatScreen`
