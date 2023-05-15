@@ -4,7 +4,7 @@
 - [Display In-app chat screen](#display-in-app-chat-screen)
 - [Customize In-app chat](#customize-in-app-chat)
 - [Handle notification taps](#handle-notification-taps)
-- [Library events](#library-events)
+- [In-app chat events](#in-app-chat-events)
 - [Sending attachments](#sending-attachments)
 - [Attachments preview](#attachments-preview)
 - [Supported attachment types](#supported-attachment-types)
@@ -358,44 +358,101 @@ Message message = Message.createFrom(intent);
 </p>
 </details>
 
-## Library events
+## In-app chat events
 
-In-app chat library supports following set of [library events](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Library-events) related to messages as core SDK which you can receive with intents in broadcast receivers:
+
+In-app chat library supports all [core SDK library events](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Library-events) plus following chat specific events which you can 
+receive with intents in broadcast receivers:
 
 | Event | Parameters | Description |
 | --- | --- | --- |
-| `MESSAGE_RECEIVED` | `Message.createFrom(intent)` | Triggered when the message is received by the SDK |
-| `NOTIFICATION_TAPPED` | `Message.createFrom(intent)` | Triggered when notification for particular message is tapped by user |
+| [`CHAT_CONFIGURATION_SYNCED`](#chat_configuration_synced) | | Triggered when chat configuration is synchronized. |
+| [`UNREAD_MESSAGES_COUNTER_UPDATED`](#unread_messages_counter_updated) | Unread messages count | Triggered when number of unread messages is changed. |
+| [`CHAT_VIEW_CHANGED`](#chat_view_changed) | InAppChat view name | Triggered when when view in InAppChat is changed. |
 
 You will need to register receiver for each event of interest. In your receiver you will be able to process parameters according to the table above, for example:
 
 ```kotlin
-private val messageReceiver = object: BroadcastReceiver() {
+private val eventReceiver = object: BroadcastReceiver() {
     override fun onReceive(context:Context, intent: Intent) {
-        val message = Message.createFrom(intent)
-        // process message
+        // process event occurrence
     }
 }
-LocalBroadcastManager.getInstance(context).registerReceiver(messageReceiver, IntentFilter(Event.MESSAGE_RECEIVED.key))
+LocalBroadcastManager.getInstance(context).registerReceiver(eventReceiver, IntentFilter(InAppChatEvent.CHAT_CONFIGURATION_SYNCED.key))
 ```
 <details><summary>expand to see Java code</summary>
 <p>
 
 ```java
-private final BroadcastReceiver messageReceiver = new BroadcastReceiver() {
+private final BroadcastReceiver eventReceiver = new BroadcastReceiver() {
     @Override
     public void onReceive(Context context, Intent intent) {
-        Message message = Message.createFrom(intent);
-        
-        // process message
+        // process event occurrence
     }
 };
 
-LocalBroadcastManager.getInstance(context).registerReceiver(messageReceiver, new IntentFilter(Event.MESSAGE_RECEIVED.getKey()));
+LocalBroadcastManager.getInstance(context).registerReceiver(eventReceiver, new IntentFilter(InAppChatEvent.CHAT_CONFIGURATION_SYNCED.getKey()));
 ```
 
 </p>
 </details>
+
+### Examples
+
+#### CHAT_CONFIGURATION_SYNCED
+
+Action name to subscribe to: `org.infobip.mobile.messaging.chat.CHAT_CONFIGURATION_SYNCED`.
+
+### UNREAD_MESSAGES_COUNTER_UPDATED
+
+Action name to subscribe to: `org.infobip.mobile.messaging.chat.UNREAD_MESSAGES_COUNTER_UPDATED`. Receiving event data in BroadcastReceiver:
+
+```kotlin
+override fun onReceive(context: Context, intent: Intent) {
+    val unreadMessagesCount = intent.getIntExtra(BroadcastParameter.EXTRA_UNREAD_CHAT_MESSAGES_COUNT)
+}
+```
+<details><summary>expand to see Java code</summary>
+<p>
+
+```java
+@Override
+public void onReceive(Context context, Intent intent) {
+    int unreadMessagesCount = intent.getIntExtra(BroadcastParameter.EXTRA_UNREAD_CHAT_MESSAGES_COUNT);
+}
+```
+
+</p>
+</details>
+
+### CHAT_VIEW_CHANGED
+
+Action name to subscribe to: `org.infobip.mobile.messaging.chat.CHAT_VIEW_CHANGED`. Receiving event data in BroadcastReceiver:
+
+```kotlin
+override fun onReceive(context: Context, intent: Intent) {
+    val view = intent.getStringExtra(BroadcastParameter.EXTRA_CHAT_VIEW)
+    val inAppChatWidgetView = InAppChatWidgetView.valueOf(view)
+}
+```
+<details><summary>expand to see Java code</summary>
+<p>
+
+```java
+@Override
+public void onReceive(Context context, Intent intent) {
+    String view = intent.getStringExtra(BroadcastParameter.EXTRA_CHAT_VIEW);
+    InAppChatWidgetView inAppChatWidgetView = InAppChatWidgetView.valueOf(view);
+}
+```
+
+</p>
+</details>
+
+Supported InAppChat `view` values:
+```js
+LOADING, THREAD_LIST, LOADING_THREAD, THREAD, CLOSED_THREAD, SINGLE_MODE_THREAD
+```
 
 # Sending attachments
 
