@@ -3,6 +3,7 @@
 - [Intro](#intro)
 - [Display In-app chat screen](#display-in-app-chat-screen)
 - [Customize In-app chat](#customize-in-app-chat)
+  - [Dark mode](#dark-mode)
 - [Handle notification taps](#handle-notification-taps)
 - [In-app chat events](#in-app-chat-events)
 - [Sending attachments](#sending-attachments)
@@ -287,6 +288,93 @@ You can define your own custom theme for the chat view in `styles.xml` and chang
 
 </p>
 </details>
+
+### Dark Mode
+
+Starting from [8.2.0](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/8.2.0) version, we introduced option to show InAppChat with dark colors. Dark mode feature 
+automatically switch from light colors to dark colors without option to specify color explicitly. InAppChat dark mode feature uses android [Force Dark](https://developer.android.com/develop/ui/views/theming/darktheme#force-dark).
+
+> ### Notice:
+> Dark mode feature is supported for Android 10 (API 29) and above.
+
+Dark mode feature is disabled by default. To enable dark mode you need to follow steps:
+
+1. Enable dark mode and select dark mode option. There are 3 options available:
+* `DARK_MODE_YES` - force dark colors
+* `DARK_MODE_NO` - force light colors
+* `DARK_MODE_FOLLOW_SYSTEM` - use same colors as system-wide mode has
+
+```kotlin
+InAppChat.getInstance(context).setDarkMode(InAppChatDarkMode.DARK_MODE_YES)
+```
+
+<details><summary>expand to see Java code</summary>
+<p>
+
+```java
+InAppChat.getInstance(context)..setDarkMode(InAppChatDarkMode.DARK_MODE_YES);
+```
+
+</p>
+</details>
+
+2. If you already use [InAppChat customization](#customize-in-app-chat) feature, you must add two mandatory theme attributes into `IB_AppTheme.Chat`:
+
+```xml
+<resources>
+    <style name="IB_AppTheme.Chat">
+      ...
+      <item name="isLightTheme">true</item>
+      <item name="android:forceDarkAllowed">true</item>
+    </style>
+</resources>
+```
+
+3. If you display InAppChat as [Fragment](#display-in-app-chat-as-fragment) or [View](#display-in-app-chat-as-view), your activity's theme must similarly include mandatory attributes from 
+   step 2. As we do not have control over your activity, you must toggle activity's night mode using [setLocalNightMode()](https://developer.android.com/reference/androidx/appcompat/app/AppCompatDelegate#setLocalNightMode(int)) for single activity or [setDefaultNightMode()](https://developer.android.com/reference/androidx/appcompat/app/AppCompatDelegate#setDefaultNightMode(int)) for app wide setup. We also prepared utils function for single activity night mode toggle with mappings to our 
+   `InAppChatDarkMode` model.
+
+```kotlin
+class MainActivity: AppCompatActivity(), InAppChatFragment.InAppChatActionBarProvider {
+
+  override fun onCreate(savedInstanceState: Bundle?) {
+    super.onCreate(savedInstanceState)
+    //App wide night mode toggle
+    AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
+    //Single activity night mode toggle
+    delegate.localNightMode = AppCompatDelegate.MODE_NIGHT_YES
+    //Single activity night mode toggle using InAppChat model
+    DarkModeUtils.setActivityDarkMode(this, InAppChatDarkMode.DARK_MODE_YES)
+  }
+
+}
+```
+
+<details><summary>expand to see Java code</summary>
+<p>
+
+```java
+public class MainActivity extends AppCompatActivity implements InAppChatFragment.InAppChatActionBarProvider {
+
+    @Override
+    protected void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        //App wide night mode toggle
+        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
+        //Single activity night mode toggle
+        getDelegate().setLocalNightMode(AppCompatDelegate.MODE_NIGHT_YES);
+        //Single activity night mode toggle using InAppChat model
+        DarkModeUtils.setActivityDarkMode(this, InAppChatDarkMode.DARK_MODE_YES);
+    }
+    
+}
+```
+
+</p>
+</details>
+
+> ### Note:
+> Dark mode feature is currently offered only on mobile.
 
 ## Handle notification taps
 
