@@ -182,6 +182,7 @@ All required components are included into library manifest and manifest merger s
 <manifest>
 
     <!-- InfobipRtcUi permissions -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.VIBRATE" />
