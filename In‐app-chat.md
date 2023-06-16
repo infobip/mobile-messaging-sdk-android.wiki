@@ -1,7 +1,12 @@
 **Find more info about Live chat product on [Infobip docs](https://www.infobip.com/docs/live-chat).**
 
 - [Intro](#intro)
+- [Requirements](#requirements)
+- [Permissions](#permissions)
+- [Quick start guide](#quick-start-guide)
+- [Example application](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Example-application-guide)
 - [Display In-app chat screen](#display-in-app-chat-screen)
+- [Customer's Chat History](#customers-chat-history)
 - [Customize In-app chat](#customize-in-app-chat)
   - [Dark mode](#dark-mode)
 - [Handle notification taps](#handle-notification-taps)
@@ -17,19 +22,46 @@
 - [Sending Contextual Data / Metadata](#sending-contextual-data--metadata)
 - [Multiple chat threads](#multiple-chat-threads)
 - [Authenticated chat](#authenticated-chat)
-- [Example application](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Example-application-guide)
 
 # Intro
 
-In-app chat SDK is built on top of [Mobile Messaging SDK](https://github.com/infobip/mobile-messaging-sdk-android) and that's why Mobile Messaging should be included into your application and properly configured. If you haven't used Mobile Messaging SDK in you application yet, then please follow [Quick start guide](https://github.com/infobip/mobile-messaging-sdk-android#quick-start-guide) to enable it. 
+In-app chat is the mobile component for connecting and interacting with [Infobip's LiveChat](https://www.infobip.com/docs/live-chat) product. In-app chat is built on top of [Mobile Messaging SDK](https://github.com/infobip/mobile-messaging-sdk-android) and that's why Mobile Messaging should be included into your application and properly configured.
 
-Once Mobile Messaging SDK is up and running, enabling In-app chat SDK is easy. Add dependencies to your app's `build.gradle` file:
+# Requirements
+
+- Android Studio
+- Supported API Levels: 16 (Android 4.0 - Jellybean) - 33 (Android 13.0 - Tiramisu)
+- <a href="https://developer.android.com/jetpack/androidx/migrate" target="_blank">AndroidX</a>
+- In-app chat SDK source and target compatibility is set to Java 8.
+
+# Permissions
+
+In-app chat SDK declares following [`dangerous`](https://developer.android.com/guide/topics/permissions/overview#runtime) permissions:
+- [`WRITE_EXTERNAL_STORAGE`](https://developer.android.com/reference/android/Manifest.permission#WRITE_EXTERNAL_STORAGE)
+- [`READ_MEDIA_IMAGES`](https://developer.android.com/reference/android/Manifest.permission#READ_MEDIA_IMAGES)
+- [`READ_MEDIA_VIDEO`](https://developer.android.com/reference/android/Manifest.permission#READ_MEDIA_VIDEO)
+- [`READ_MEDIA_AUDIO`](https://developer.android.com/reference/android/Manifest.permission#READ_MEDIA_AUDIO)
+
+Runtime check and request for all dangerous permissions is handled by library UI components. There is also one more `normal` permission [`ACCESS_NETWORK_STATE`](https://developer.android.com/reference/android/Manifest.permission#ACCESS_NETWORK_STATE) declared in library.
+
+# Quick start guide
+
+In-app chat requires from you a careful setup, both in your mobile app and in Infobip's portal. The following steps must be prepared in order to ensure the chat communication:
+
+1. Include and setup [Mobile Messaging SDK](https://github.com/infobip/mobile-messaging-sdk-android) in your application. If you haven't already, please follow its [Quick start guide](https://github.com/infobip/mobile-messaging-sdk-android#quick-start-guide) carefully. Only by being able to receive a [`pushRegistrationId`](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-do-I-get-Infobip's-unique-(push-registration)-ID%3F) in your device, you'll be able to successfully connect to In-app chat in the next steps.
+
+
+2. Create a [LiveChat Widget](https://www.infobip.com/docs/live-chat/getting-started#web-widget) and [link](https://www.infobip.com/docs/live-chat/getting-started#installation-mobile-in-app-chat) [Mobile Messaging application profile](https://www.infobip.com/docs/mobile-app-messaging/getting-started#create-and-enable-a-mobile-application-profile) you created in step 1 to the widget configuration.
+
+
+3. Add dependencies to your app's `build.gradle` file:
 ```
 dependencies {
     ...
     implementation "com.infobip:infobip-mobile-messaging-android-chat-sdk:8.+@aar"
     implementation 'androidx.exifinterface:exifinterface:1.1.0'  // can be any 1.+ version, 1.1.0 is an example
-    //since version 8.0 you need to add following depencies (if you do not have them already)
+   
+    //since version 8.0.0 you need to add following depencies (if you do not have them already)
     implementation 'org.jetbrains.kotlin:kotlin-stdlib:+'
     implementation 'androidx.databinding:viewbinding:+'
     implementation 'androidx.lifecycle:lifecycle-runtime-ktx:+'
@@ -69,6 +101,17 @@ InAppChat.getInstance(context).inAppChatScreen().show();
 </details>
 
 It will immediately open chat view activity on top of current activity.
+
+# Customer's Chat History
+
+When your app is installed, it is assigned a set of ids for receiving push notifications and connecting to LiveChat. And also a "person" entity is created on Infobip side, automatically, and 
+mostly empty, for that installation. There is separate page explaining [users and installations terminology](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Users-and-installations).
+
+While having an anonymous customer/person fits some use cases, most likely you have an authenticated customer you can/want to identify (for example by his/her email, phone number, or some other unique id). Fortunately, you can use the [Personalize feature](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Users-and-installations#personalization-phone-numbers-emails-and-external-user-id) of Mobile messaging SDK to not only to link your customer to your app installation, but also for recovering the chat history of that customer.
+
+Once your app has received the push registration, [personalize your customer](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Users-and-installations#personalization-phone-numbers-emails-and-external-user-id) and, next time the chat is shown, previously sent messages will be presented, recovering the open conversation.
+
+There is also option to [depersonalize](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Users-and-installations#depersonalization), that reverts the customer to its original, anonymous state, emptying the chat history. This is a common/suggested practice in log-out flows.
 
 ## Customize In-app chat
 

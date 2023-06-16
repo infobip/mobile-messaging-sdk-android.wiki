@@ -30,19 +30,25 @@ with [Infobip RTC](https://github.com/infobip/infobip-rtc-android).
 
 # Permissions
 
-InfobipRtcUi library declares two `dangerous` permissions [`RECORD_AUDIO`](https://developer.android.com/reference/android/Manifest.permission#RECORD_AUDIO) 
-and [`CAMERA`](https://developer.android.com/reference/android/Manifest.permission#CAMERA). Runtime check and request for both dangerous permissions is 
-handled by library UI components. There are also another four `normal` permissions declared in library:
+InfobipRtcUi library declares following [`dangerous`](https://developer.android.com/guide/topics/permissions/overview#runtime) permissions:
+- [`RECORD_AUDIO`](https://developer.android.com/reference/android/Manifest.permission#RECORD_AUDIO) 
+- [`CAMERA`](https://developer.android.com/reference/android/Manifest.permission#CAMERA)
+- [`POST_NOTIFICATIONS`](https://developer.android.com/reference/android/Manifest.permission#POST_NOTIFICATIONS)
+
+Runtime check and request for dangerous permissions is handled by library UI components.
+
+There are also another `normal` permissions declared in library:
 - [`WAKE_LOCK`](https://developer.android.com/reference/android/Manifest.permission#WAKE_LOCK)
 - [`FOREGROUND_SERVICE`](https://developer.android.com/reference/android/Manifest.permission#FOREGROUND_SERVICE)
 - [`VIBRATE`](https://developer.android.com/reference/android/Manifest.permission#VIBRATE)
 - [`USE_FULL_SCREEN_INTENT`](https://developer.android.com/reference/android/Manifest.permission#USE_FULL_SCREEN_INTENT)
+- [`FOREGROUND_SERVICE`](https://developer.android.com/reference/android/Manifest.permission#FOREGROUND_SERVICE)
 
 # Quick start guide
 1. Include InfobipRtcUi dependency
 
     ```gradle
-    implementation ('com.infobip:infobip-rtc-ui:7.3.0-rc3') {
+    implementation ('com.infobip:infobip-rtc-ui:8.2.0') {
         transitive = true
     }
     ```
