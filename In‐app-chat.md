@@ -15,8 +15,8 @@
   - [Supported attachment types](#supported-attachment-types)
 - [Attachments preview](#attachments-preview)
 - [Advanced](#advanced)
-  - [Display in-app chat as fragment](#display-an-in-app-chat-as-a-fragment)
-  - [Display in-app chat as view](#display-an-in-app-chat-as-a-view)
+  - [Display an in-app chat as fragment](#display-an-in-app-chat-as-fragment)
+  - [Display an in-app chat as view](#display-an-in-app-chat-as-view)
 - [Unread chat push messages counter](#unread-chat-push-messages-counter)
 - [Changing localization](#changing-localization)
 - [Sending Contextual Data / Metadata](#sending-contextual-data--metadata)
@@ -146,7 +146,7 @@ To customize an In-app chat you have to define your own custom theme in applicat
 
 ### Toolbar style
 
-Both theme attributes `ibChatToolbarStyle` and `ibChatAttachmentToolbarStyle` support same toolbar style attributes. See also a [list of supported attributes](#textAppearance-attributes) for 
+Both theme attributes `ibChatToolbarStyle` and `ibChatAttachmentToolbarStyle` support same toolbar style attributes. See also a [list of supported attributes](#textappearance-attributes) for 
 `TextAppearance`.
 
 ```xml
@@ -172,7 +172,7 @@ Both theme attributes `ibChatToolbarStyle` and `ibChatAttachmentToolbarStyle` su
 
 ### Chat style
 
-Theme attribute `ibChatStyle` supports the following chat style attributes. See also a [list of supported attributes](#textAppearance-attributes) for `TextAppearance`.
+Theme attribute `ibChatStyle` supports the following chat style attributes. See also a [list of supported attributes](#textappearance-attributes) for `TextAppearance`.
 
 ```xml
 <style name="InAppChat.Demo.Chat" parent="Demo">
@@ -190,7 +190,7 @@ Theme attribute `ibChatStyle` supports the following chat style attributes. See 
 
 ### Chat input style
 
-Theme attribute `ibChatInputStyle` supports the following chat input style attributes. See also a [list of supported attributes](#textAppearance-attributes) for `TextAppearance`.
+Theme attribute `ibChatInputStyle` supports the following chat input style attributes. See also a [list of supported attributes](#textappearance-attributes) for `TextAppearance`.
 
 ```xml
 <style name="InAppChat.Demo.Input" parent="Demo">
@@ -359,7 +359,7 @@ InAppChat.getInstance(context)..setDarkMode(InAppChatDarkMode.DARK_MODE_YES);
 </p>
 </details>
 
-2. If you already use the [InAppChat customization](#customize-in-app-chat) feature, you must add two mandatory theme attributes into `IB_AppTheme.Chat`:
+2. If you already use the [InAppChat customization](#customize-an-in-app-chat) feature, you must add two mandatory theme attributes into `IB_AppTheme.Chat`:
 
 ```xml
 <resources>
@@ -371,7 +371,7 @@ InAppChat.getInstance(context)..setDarkMode(InAppChatDarkMode.DARK_MODE_YES);
 </resources>
 ```
 
-3. If you display the InAppChat as [Fragment](#display-in-app-chat-as-fragment) or [View](#display-in-app-chat-as-view), your activity's theme must similarly include mandatory attributes from 
+3. If you display the InAppChat as [Fragment](#display-an-in-app-chat-as-fragment) or [View](#display-an-in-app-chat-as-view), your activity's theme must similarly include mandatory attributes from 
    step 2. As we do not have control over your activity, you must toggle activity's night mode using [setLocalNightMode()](https://developer.android.com/reference/androidx/appcompat/app/AppCompatDelegate#setLocalNightMode(int)) for a single activity, or [setDefaultNightMode()](https://developer.android.com/reference/androidx/appcompat/app/AppCompatDelegate#setDefaultNightMode(int)) for an app-wide setup. We've also prepared an `utils` function for a single activity night mode toggle with mappings to our 
    `InAppChatDarkMode` model.
 
@@ -644,11 +644,11 @@ In order to save an attachment you must declare permission in `Manifest.xml`. Ad
 ```
 
 # Advanced
-## Display an in-app chat as a fragment
+## Display an in-app chat as fragment
 
 This is supported from version [4.3.0](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/4.3.0) onwards.
 
-To display an in-app chat screen, use `InAppChatActivity` as described in the [Display In-app chat screen](#display-in-app-chat-screen) section. Alternatively, use `InAppChatFragment` which you can embed into your Activity.
+To display an in-app chat screen, use `InAppChatActivity` as described in the [Display an In-app chat screen](#display-an-in-app-chat-screen) section. Alternatively, use `InAppChatFragment` which you can embed into your Activity.
 
 To set up your Activity for using `InAppChatFragment` follow the steps below. Full code can be checked in the [ChatExample](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-demo/src/chat/java/org/infobip/mobile/messaging/demo/MainActivity.java)).
 
@@ -702,7 +702,7 @@ public class MainActivity extends AppCompatActivity implements InAppChatFragment
 }
 ```
 
-## Display an in-app chat as a view
+## Display an in-app chat as view
 Version [8.0.0](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/8.0.0) onwards introduces an `InAppChatView` which you can embed into your Activity or Fragment. It allows you to use the InAppChat with your custom-made toolbar, message input, and whatever you wish to have in the chat screen. To customize the `InAppChatView` see the [chat style](#chat-style) section. Although you have a full control over the chat screen content, there are mandatory set-up steps you have to follow:
 
 1. Add the `InAppChatView` into your layout.

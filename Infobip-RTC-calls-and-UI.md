@@ -6,7 +6,7 @@
 - [Requirements](#requirements)
 - [Permissions](#permissions)
 - [Quick start guide](#quick-start-guide)
-- [Customising the calls UI](#customising-the-calls-ui)
+- [Customizing the calls UI](#customizing-the-calls-ui)
 - [Firebase Messaging Service delegation](#firebase-messaging-service-delegation)
 
 
