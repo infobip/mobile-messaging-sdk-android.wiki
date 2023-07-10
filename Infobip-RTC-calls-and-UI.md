@@ -57,7 +57,7 @@ Below, is the list of `normal` permissions declared in the library:
 1. Include the `InfobipRtcUi` dependency
 
     ```gradle
-    implementation ('com.infobip:infobip-rtc-ui:8.2.0') {
+    implementation ('com.infobip:infobip-rtc-ui:8.3.2') {
         transitive = true
     }
     ```
