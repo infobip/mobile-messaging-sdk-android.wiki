@@ -57,6 +57,7 @@ Below, is the list of `normal` permissions declared in the library:
 1. Include the `InfobipRtcUi` dependency
 
     ```gradle
+    //get latest release version https://github.com/infobip/mobile-messaging-sdk-android/releases
     implementation ('com.infobip:infobip-rtc-ui:8.3.2') {
         transitive = true
     }
