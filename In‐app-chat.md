@@ -672,7 +672,36 @@ For `MainActivity` from the ChatExample we used `FrameLayout` - [activity_main.x
 InAppChat.getInstance(context).showInAppChatFragment(fragmentManager, containerId);
 ```
 
-2. Implement the `InAppChatFragment.InAppChatActionBarProvider` interface in your Activity.
+3. Implement the `InAppChatFragment.InAppChatActionBarProvider` interface in your Activity.
+
+```kotlin
+class MainActivity: AppCompatActivity(), InAppChatFragment.InAppChatActionBarProvider {
+
+    /* InAppChatActionBarProvider */
+
+    /**
+     * Provide the original ActionBar to give the in-app chat ability to hide it and use its own ActionBar.
+     * It will be hidden when an in-app Chat fragment is shown and returned back when an in-app Chat fragment hidden.
+     */
+    override val originalSupportActionBar: ActionBar?
+        get() = supportActionBar
+
+    /**
+     * Implement a back button behaviour.
+     * Call the following method with a corresponding parameter:
+     * {@link InAppChat#hideInAppChatFragment(FragmentManager)}
+     */
+    override fun onInAppChatBackPressed() {
+        InAppChat.getInstance(this).hideInAppChatFragment(supportFragmentManager)
+        //you can pass "true" as second argument to disconnect chat when fragment is hidden to receive push notifications
+        //InAppChat.getInstance(this).hideInAppChatFragment(supportFragmentManager, true)
+    }
+...
+}
+```
+
+<details><summary>expand to see Java code</summary>
+<p>
 
 ```java
 public class MainActivity extends AppCompatActivity implements InAppChatFragment.InAppChatActionBarProvider {
@@ -697,10 +726,15 @@ public class MainActivity extends AppCompatActivity implements InAppChatFragment
     @Override
     public void onInAppChatBackPressed() {
         InAppChat.getInstance(MainActivity.this).hideInAppChatFragment(getSupportFragmentManager());
+        //you can pass "true" as second argument to disconnect chat when fragment is hidden to receive push notifications
+        //InAppChat.getInstance(this).hideInAppChatFragment(supportFragmentManager, true);
     }
 ...
 }
 ```
+
+</p>
+</details>
 
 ## Display an in-app chat as view
 Version [8.0.0](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/8.0.0) onwards introduces an `InAppChatView` which you can embed into your Activity or Fragment. It allows you to use the InAppChat with your custom-made toolbar, message input, and whatever you wish to have in the chat screen. To customize the `InAppChatView` see the [chat style](#chat-style) section. Although you have a full control over the chat screen content, there are mandatory set-up steps you have to follow:
@@ -736,6 +770,10 @@ class MainActivity: AppCompatActivity() {
     inAppChatView.eventsListener = object : InAppChatView.EventsListener {
       override fun onChatLoaded(controlsEnabled: Boolean) {
         //Chat was loaded, if controlsEnabled = true there was no error
+      }
+
+      override fun onChatDisconnected() {
+        //Chat was disconnected, blank page is loaded.
       }
 
       override fun onChatControlsVisibilityChanged(isVisible: Boolean) {
@@ -827,6 +865,11 @@ public class MainActivity extends AppCompatActivity {
         }
 
         @Override
+        public void onChatDisconnected() {
+            //Chat was disconnected, blank page is loaded.
+        }
+
+        @Override
         public void onChatControlsVisibilityChanged(boolean isVisible) {
           //Handles chat controls visibility change, you can show/hide input based on isVisible value
         }
@@ -908,6 +951,11 @@ The `InAppChatView` provides you with options to set a language, create a messag
 class InAppChatView {
 
     /**
+     * Returns true if chat is loaded, otherwise returns false.
+     */
+    val isChatLoaded: Boolean
+
+    /**
      * Returns true if a chat is synchronized and multithread feature is enabled; otherwise returns false
      */
     val isMultiThread: Boolean
@@ -924,10 +972,43 @@ class InAppChatView {
     val defaultErrorsHandler: ErrorsHandler
 
     /**
-     * Initializes the [InAppChatView] with enclosing android component [Lifecycle].
+     * Initialize [InAppChatView] with enclosing android component [Lifecycle].
+     *
+     * Chat connection is established and stopped based on provided [Lifecycle].
+     * Chat connection is active only when [Lifecycle.State] is at least [Lifecycle.State.STARTED].
+     *
      * @param lifecycle lifecycle of android Activity or Fragment
      */
     fun init(lifecycle: Lifecycle)
+
+    /**
+     * Load chat. Use it to re-establish chat connection when you previously called [stopConnection].
+     *
+     * It is not needed to use it in most cases as chat connection is established and stopped based on [Lifecycle] provided in [init].
+     * Chat connection is active only when [Lifecycle.State] is at least [Lifecycle.State.STARTED].
+     *
+     * By chat connection you can control push notifications.
+     * Push notifications are suppressed while the chat is loaded.
+     *
+     * To detect if chat is loaded use [isChatLoaded] or [EventsListener.onChatLoaded] event from [EventsListener].
+     */
+    fun restartConnection()
+
+    /**
+     * Load blank page, chat connection is stopped.
+     *
+     * It is not needed to use it in most cases as chat connection is established and stopped based on [Lifecycle] provided in [init].
+     * Chat connection is stopped when [Lifecycle.State] is below [Lifecycle.State.STARTED].
+     *
+     * By chat connection you can control push notifications.
+     * Push notifications are active only when chat connection is not active.
+     *
+     * Can be used to enable chat's push notifications when [InAppChatView] is not visible.
+     * Use [restartConnection] to reestablish chat connection.
+     *
+     * To detect if chat connection is stopped use [isChatLoaded] or [EventsListener.onChatDisconnected] event from [EventsListener].
+     */
+    fun stopConnection()
 
     /**
      * Sets the language of a Livechat Widget
@@ -972,12 +1053,15 @@ class InAppChatView {
 public class InAppChatView {
     
     public void init(@NotNull Lifecycle lifecycle);
+    public void restartConnection();
+    public void stopConnection();
     public void setLanguage(@NotNull Locale locale);
     public void sendContextualMetaData(@NotNull String data, @NotNull Boolean allMultiThreadStrategy);
     public void showThreadList();
     public void sendInputDraft(@NotNull String draft);
     public void sendChatMessage(@Nullable String message);
     public void sendChatMessage(@Nullable String message, @Nullable InAppChatMobileAttachment attachment);
+    public boolean isChatLoaded();
     public boolean isMultiThread();
     public void setEventListener(@Nullable InAppChatView.EventListener eventListener);
     @Nullable public InAppChatView.EventListener getEventListener();
@@ -1025,7 +1109,7 @@ InAppChat.getInstance(context).resetMessageCounter();
 </p>
 </details>
 
-You can set up a broadcast received for `InAppChatEvent.UNREAD_MESSAGES_COUNTER_UPDATED` with an extra broadcast parameter `BroadcastParameter.EXTRA_UNREAD_CHAT_MESSAGES_COUNT` of `int` value, in order to get updates about the counter in runtime, for example:
+You can set up a broadcast receiver for `InAppChatEvent.UNREAD_MESSAGES_COUNTER_UPDATED` with an extra broadcast parameter `BroadcastParameter.EXTRA_UNREAD_CHAT_MESSAGES_COUNT` of `int` value, in order to get updates about the counter in runtime, for example:
 ```xml
 <receiver android:name=".UnreadMessagesCounterReceiver" android:exported="false">
     <intent-filter>
@@ -1103,13 +1187,15 @@ class MainActivity: AppCompatActivity(), InAppChatFragment.InAppChatActionBarPro
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
     //Shows in-app chat as Fragment
-    InAppChat.getInstance(applicationContext).showInAppChatFragment(supportFragmentManager, R.id.fragmentContainer);
+    InAppChat.getInstance(applicationContext).showInAppChatFragment(supportFragmentManager, R.id.fragmentContainer)
   }
 
   override fun getOriginalSupportActionBar(): ActionBar? = supportActionBar
 
   override fun onInAppChatBackPressed() {
-    InAppChat.getInstance(this).hideInAppChatFragment(supportFragmentManager);
+    InAppChat.getInstance(this).hideInAppChatFragment(supportFragmentManager)
+    //you can pass "true" as second argument to disconnect chat when fragment is hidden to receive push notifications
+    //InAppChat.getInstance(this).hideInAppChatFragment(supportFragmentManager, true)
   }
   
 }
@@ -1137,6 +1223,8 @@ public class MainActivity extends AppCompatActivity implements InAppChatFragment
     @Override
     public void onInAppChatBackPressed() {
         InAppChat.getInstance(MainActivity.this).hideInAppChatFragment(getSupportFragmentManager());
+        //you can pass "true" as second argument to disconnect chat when fragment is hidden to receive push notifications
+        //InAppChat.getInstance(MainActivity.this).hideInAppChatFragment(getSupportFragmentManager());
     }
 }
 ```
