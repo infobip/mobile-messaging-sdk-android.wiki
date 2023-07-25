@@ -1,3 +1,4 @@
+* [Migration from `8.x` to `9.x`](#migration-from-8x-to-9x)
 * [Migration from `7.x` to `8.x`](#migration-from-7x-to-8x)
 * [Migration from `6.x` to `7.x`](#migration-from-6x-to-7x)
 * [Migration from `5.x` to `6.x`](#migration-from-5x-to-6x)
@@ -7,6 +8,9 @@
 * [Migration from `2.x` to `3.x`](#migration-from-2x-to-3x)
 * [Migration from `1.x` to `2.x`](#migration-from-1x-to-2x)
 
+## Migration from `8.x` to `9.x`
+
+[Full-Featured In-App notifications](In-app-notifications#full-featured-in-app-notifications) are supported since [9.0.0-rc](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/9.0.0-rc) version, Javascript is enabled for the webView for this feature to work properly, but it's possible to [Disable In-App notifications](In-app-notifications#disable-in-app-notifications).
 
 ## Migration from `7.x` to `8.x`
 Starting from [8.0.0](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/8.0.0) version, we introduced new possibilities in `InAppChat` integration and customization. Also few dependencies are needed, if you do not have them already, when you include library as @aar:

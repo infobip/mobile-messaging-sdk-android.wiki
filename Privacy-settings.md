@@ -6,6 +6,9 @@ MobileMessaging.Builder(application)
                 .withoutSystemInfo()
                 .withoutStoringUserData()
                 .withoutStoringApplicationCode(MyApplicationCodeProvider())
+                .withDisplayNotification(NotificationSettings.Builder(application)
+						.withoutModalInAppNotifications()
+						.build())
 ```
 <details><summary>expand to see Java code</summary>
 <p>
@@ -16,6 +19,9 @@ new MobileMessaging.Builder(getApplication())
                 .withoutSystemInfo()
                 .withoutStoringUserData()
                 .withoutStoringApplicationCode(new MyApplicationCodeProvider())
+				.withDisplayNotification(new NotificationSettings.Builder(application)
+					.withoutModalInAppNotifications()
+					.build())
 ```
 
 </p>
@@ -65,3 +71,5 @@ Sync (not async) API call should be used because we already handle your code in 
 
 	> ### Notice 
 	> This method was introduced at 2.2.0 library version, switching from using this library version with private shared prefs back to MM SDK version < 2.2.0 is not backwards compatible since older SDK versions use just public prefs by default (and by using this method only private prefs are maintained)
+
+- `NotificationSettings.Builder(this).withoutModalInAppNotifications().build()`: Method to disable displaying of Basic Modal In-App and Full-featured In-App notifications. Since [9.0.0-rc](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/9.0.0-rc) version of SDK, Javascript is enabled for the webView for Full-featured In-App notifications' proper work, so you may disable In-Apps by calling this method.
