@@ -6,9 +6,21 @@ This page describes one of the approaches of handling deep links in your app whe
 # How to send deep link within the message
 
 First you will need to identify the schema for your deep link, usually it is reverse DNS notation:
-`com.infobip.mobilemessaging://deeplink/`. And also define screens that you want to open as part of deep link such as `redScreen`, `greenScreen`, `blueScreen`. And then it will be possible to send deep link with message and to handle `messageTapped` event.
+`com.infobip.mobilemessaging://deeplink/`. And also define screens that you want to open as part of deep link such as `redScreen`, `greenScreen`, `blueScreen`. And then it will be possible to send deep link with message and to handle [notificationTapped](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Library-events#notification_tapped) or [notificationActionTapped](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Library-events#notification_action_tapped) event.
 
-To send message with `deeplink` parameter you can use [Portal](https://portal.infobip.com/broadcast/) or [HTTP API](https://dev.infobip.com/#programmable-communications/mobile-app-messaging/send-single-push-notification), ask your account manager in case of further questions. For our example deep link parameter will be following `com.infobip.mobilemessaging://deeplink/redScreen/greenScreen/blueScreen`
+To send message with `deeplink` parameter via [Broadcast](https://portal.infobip.com/broadcast) or [Flow](https://portal.infobip.com/broadcast) choose "Mobile Push" channel and specify action button properties:
+- Action: Open Page in Mobile App
+- Deep Link: com.infobip.mobilemessaging://deeplink/redScreen/greenScreen/blueScreen
+
+Also, you can provide `deeplink` for push or [Basic In-App message](In-app-notifications#basic-in-app-notifications) using [API](https://www.infobip.com/docs/api#programmable-communications/mobile-app-messaging/send-single-push-notification) by specifying `notificationOptions.primaryButtonAction` as follows:
+```json
+"notificationOptions": {
+    "primaryButtonAction": {
+        "resource": "com.infobip.mobilemessaging://deeplink/redScreen/greenScreen/blueScreen",
+        "type": "DEEP_LINK"
+    }
+}
+```
 
 # Example of the code implementation
 
@@ -179,7 +191,7 @@ public class DeepLinkLandingActivity extends AppCompatActivity {
 
 After that `DeepLinkLandingActivity` will be able to process deep links and to create stack of screens that we registered earlier.
 
-4. Let's implement [messageTapped](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Events#notification_tapped) event handling and initiate processing of a deep link:
+4. Let's implement [notificationTapped](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Library-events#notification_tapped) event handling and initiate processing of a deep link (for handling action button tap [actionTapped](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Library-events#notification_action_tapped)event needs to be handled instead):
 ```kotlin
 val notificationTappedReceiver: BroadcastReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent) {

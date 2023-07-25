@@ -1,10 +1,62 @@
+- [Intro](#intro)
+- [Full-featured In-App notifications](#full-featured-in-app-notifications)
+    * [Send notification](#send-notification)
+    * [Handling tap on In-App notification](#handling-tap-on-in-app-notification)
+- [Basic In-App notifications](#basic-in-app-notifications)
+    * [Usage](#usage)
+        * [Send notification](#send-notification-1)
+    * [Modal](#modal)
+        * [Customize button text color](#customize-button-text-color)
+        * [Handle pressed actions](#handle-pressed-actions)
+    * [Banner](#banner)
+- [Disable In-App notifications](#disable-in-app-notifications)
+
+# Intro
+In-app messages are a type of communication tool with mobile users that includes banners, pop-ups and other formats that appear on screen of mobile applications while users are interacting with it.
+[Read more documentation](https://www.infobip.com/docs/mobile-app-messaging/send-in-app-message)
+
+# Full-featured In-App notifications
+Feature is available since [9.0.0-rc](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/9.0.0-rc) version.
+
+>Notice: Javascript is enabled for the webView for this feature to work properly. [Disable In-App notifications](Notification-settings#modal-in-app-notifications)
+
+## Send notification
+After Mobile Messaging SDK is integrated into your app, you just need to create a Flow in [Infobip Customer Portal](https://portal.infobip.com/communications/flow/create?createdFrom=0), choose "Send Push or In-App notification" element and select "In-App notification", In-app notification Editor will be opened, where you can create In-app notification according to your preferences.
+
+<table class="image">
+<caption align="top"><b>In-app notification types</b></caption>
+<tr>
+<td>Banner</td>
+<td>Pop-up</td>
+<td>Fullscreen</td>
+</tr>
+<tr>
+<td><img width=330 src="images/FullFeaturedInApp/Banner.jpg?raw=true" alt="Banner"/></td>
+<td><img width=330 src="images/FullFeaturedInApp/Popup.jpg?raw=true" alt="Popup"/></td>
+<td><img width=330 src="images/FullFeaturedInApp/Fullscreen.jpg?raw=true" alt="Fullscreen"/></td>
+</tr>
+</table>
+
+## Handling tap on In-App Notification
+Following on-tap actions are supported for the Banner and for the action buttons of other In-App notification types:
+- Open URL in browser
+- [Open URL within the webView](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-to-open-application-webView-on-message-tap)
+- [Open page in mobile app](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-to-use-%22deeplink%22-to-land-user-to-a-particular-app-page%3F)
+
+More information can be found on the [How to define specific action on notification or in-app primary button tap(open url, deeplink)?](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-to-define-specific-action-on-notification-or-in-app-primary-button-tap(open-url,-deeplink)%3F)
+
+Additionally, MobileMessaging SDK will trigger:
+- [notificationTapped](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Library-events#notification_tapped) event if user tapped the banner In-App notification
+- [notificationActionTapped](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Library-events#notification_action_tapped) event if user tapped an action button of the Pop-up or Fullscreen notification
+
+# Basic In-App notifications
 In-app notifications are alerts shown in foreground when user opens the app. [Modal](#modal) supported since 1.13.0. [Banner](#banner) supported since 2.0.0, [Huawei SDK 1.0.0](https://github.com/infobip/mobile-messaging-sdk-huawei).
 
 ## Usage
 Default displaying of in-app notifications is available by using of our SDK and sending an in-app message. If you want to opt out and create your own in-app notifications use [this](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Notification-settings#modal-in-app-notifications) setting.
 
-### Send message
-After you integrated Mobile Messaging SDK into your app, you just need to send a message using Push HTTP [single](https://dev.infobip.com/docs/send-push-notifications), [bulk](https://dev.infobip.com/push-messaging/send-bulk-push-notifications) or [OMNI](https://dev.infobip.com/omni-channel/push-example) API or Portal providing the desired `inAppStyle` notification option - either `MODAL` or `BANNER`. The Mobile Messaging SDK will automatically display the message with appropriate style.
+### Send notification
+After you integrated Mobile Messaging SDK into your app, you just need to send a message using Push HTTP [single](https://www.infobip.com/docs/api/channels/mobile-app-messaging/send-single-push-notification), [multiple](https://www.infobip.com/docs/api/channels/mobile-app-messaging/send-multiple-push-notifications) or [OMNI](https://www.infobip.com/docs/api/channels/omni-failover/send-omni-failover-message) API or Portal providing the desired `inAppStyle` notification option - either `MODAL` or `BANNER`. The Mobile Messaging SDK will automatically display the message with appropriate style.
 
 ## Modal
 When `inAppStyle` notification option is set to `MODAL` for API call or in Portal campaign settings, the in-app notification will be shown up in the following cases:
@@ -41,7 +93,7 @@ If the sent notification didn’t have any category, in-app alert will be shown 
 
 As already mentioned, for interactive notifications actions defined for category will be used.
 
-In the event you've subscribed to you can check which action has been chosen and act upon it:
+In the event, you've subscribed to, you can check which action has been chosen and act upon it:
 
 ```kotlin
 private val actionTappedMessageReceiver = object: BroadcastReceiver() {
@@ -96,3 +148,8 @@ Temporary banners will simply appear at the top of your screen and then disappea
 - notification is received when application is in foreground state.
 
 <img src="images/InAppBanner.png?raw=true" alt="In app banner in Android" width="300px"/>
+
+# Disable In-App notifications
+
+It's possible to disable the Basic Modal In-App and Full-Featured In-Apps, for further details check this page - [Disable In-App notifications](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Notification-settings#modal-in-app-notifications).
+
