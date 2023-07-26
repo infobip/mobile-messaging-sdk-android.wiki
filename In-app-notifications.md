@@ -40,7 +40,7 @@ After Mobile Messaging SDK is integrated into your app, you just need to create 
 ## Handling tap on In-App Notification
 Following on-tap actions are supported for the Banner and for the action buttons of other In-App notification types:
 - Open URL in browser
-- [Open URL within the webView](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-to-open-application-webView-on-message-tap)
+- [Open URL within the webView](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-to-open-application-webView-on-message-tap%3F)
 - [Open page in mobile app](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-to-use-%22deeplink%22-to-land-user-to-a-particular-app-page%3F)
 
 More information can be found on the [How to define specific action on notification or in-app primary button tap(open url, deeplink)?](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-to-define-specific-action-on-notification-or-in-app-primary-button-tap(open-url,-deeplink)%3F)
