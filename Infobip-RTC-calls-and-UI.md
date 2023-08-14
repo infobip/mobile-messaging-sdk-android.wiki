@@ -170,6 +170,15 @@ The UI for interacting with calls is important. For this reason, we offer severa
     <item name="rtc_ui_icon_decline">@drawable/ic_clear_large</item>
     <item name="rtc_ui_icon_callsIcon">@drawable/ic_calls</item>
     <item name="rtc_ui_icon_alertTriangle">@drawable/ic_alert_triangle</item>
+    <!-- incoming call message customizations -->
+    <item name="rtc_ui_incoming_call_headline">@string/incoming_call_headline</item>
+    <item name="rtc_ui_incoming_call_headline_appearance">@style/TextAppearance.AppCompat.Title</item>
+    <item name="rtc_ui_incoming_call_headline_text_color">@color/black</item>
+    <item name="rtc_ui_incoming_call_headline_background">@drawable/incoming_message_background</item>
+    <item name="rtc_ui_incoming_call_message">@string/incoming_call_message</item>
+    <item name="rtc_ui_incoming_call_message_appearance">@style/TextAppearance.AppCompat.Title</item>
+    <item name="rtc_ui_incoming_call_message_text_color">@color/black</item>
+    <item name="rtc_ui_incoming_call_message_background">@drawable/incoming_message_background</item>
 </style>
 ```
 
