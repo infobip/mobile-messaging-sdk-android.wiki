@@ -130,8 +130,8 @@ Sources by priority:
 
 ### Theme
 
-To customize an In-app chat you have to define your own custom theme in application's `styles.xml` with the name `IB_AppTheme.Chat`. In-app chat offers 4 theme attributes, each to customize a separate part/view of the In-app chat screen.
-
+To customize the In-app chat you have to define your own custom theme. There are two ways to do that:
+1. In application's `styles.xml` with name `IB_AppTheme.Chat`. The In-app chat offers 4 theme attributes, each to customize separate part/view of the In-app chat screen.
 ```xml
 <resources>
   <style name="IB_AppTheme.Chat">
@@ -143,6 +143,31 @@ To customize an In-app chat you have to define your own custom theme in applicat
   <style name="Demo"/>
 </resources>
 ```
+2. In code, you can pass `InAppChatTheme` to `InAppChat.setTheme()`, which provides same customization as the xml approach.
+```kotlin
+InAppChat.getInstance(context).setTheme(InAppChatTheme(
+  InAppChatToolbarStyle(), //chat toolbar
+  InAppChatToolbarStyle(), //attachment toolbar
+  InAppChatStyle(),
+  InAppChatInputViewStyle()
+  )
+)
+```
+<details><summary>expand to see Java code</summary>
+<p>
+
+```java
+InAppChat.getInstance(context).setTheme(new InAppChatTheme(
+  new InAppChatToolbarStyle(), //chat toolbar
+  new InAppChatToolbarStyle(), //attachment toolbar
+  new InAppChatStyle(),
+  new InAppChatInputViewStyle()
+  )
+);
+```
+
+</p>
+</details>
 
 ### Toolbar style
 
