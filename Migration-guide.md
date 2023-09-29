@@ -10,7 +10,19 @@
 
 ## Migration from `8.x` to `9.x`
 
-[Full-Featured In-App notifications](In-app-notifications#full-featured-in-app-notifications) are supported since [9.0.0-rc](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/9.0.0-rc) version, Javascript is enabled for the webView for this feature to work properly, but it's possible to [Disable In-App notifications](In-app-notifications#disable-in-app-notifications).
+Added support for the [Full-Featured In-App notifications](In-app-notifications#full-featured-in-app-notifications). This feature is disabled by default, check [Enabling Full-featured In-Apps](In-app-notifications#enabling-full-featured-in-apps).
+> **Notice:**  If you enabled the Full-features In-App feature, JavaScript will be enabled for the webView.
+
+### Changes for the in-app notifications
+
+- Original `InAppView` was renamed to `InAppNativeView`.
+```java
+//old
+void buttonPressedFor(@NonNull InAppView inAppView, @NonNull Message message, NotificationCategory category, @NonNull NotificationAction action);
+
+//new
+void buttonPressedFor(@NonNull InAppNativeView inAppView, @NonNull Message message, NotificationCategory category, @NonNull NotificationAction action);
+```
 
 ## Migration from `7.x` to `8.x`
 Starting from [8.0.0](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/8.0.0) version, we introduced new possibilities in `InAppChat` integration and customization. Also few dependencies are needed, if you do not have them already, when you include library as @aar:

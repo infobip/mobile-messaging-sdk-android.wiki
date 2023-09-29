@@ -1,7 +1,9 @@
 - [Intro](#intro)
 - [Full-featured In-App notifications](#full-featured-in-app-notifications)
+    * [Enabling Full-featured In-Apps](#enabling-full-featured-in-apps)
     * [Send notification](#send-notification)
     * [Handling tap on In-App notification](#handling-tap-on-in-app-notification)
+    * [Additional notes](#additional-notes)
 - [Basic In-App notifications](#basic-in-app-notifications)
     * [Usage](#usage)
         * [Send notification](#send-notification-1)
@@ -16,9 +18,31 @@ In-app messages are a type of communication tool with mobile users that includes
 [Read more documentation](https://www.infobip.com/docs/mobile-app-messaging/send-in-app-message)
 
 # Full-featured In-App notifications
-Feature is available since [9.0.0-rc](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/9.0.0-rc) version.
+Feature is available since [9.0.0](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/9.0.0) version.
 
->Notice: Javascript is enabled for the webView for this feature to work properly. [Disable In-App notifications](Notification-settings#modal-in-app-notifications)
+## Enabling Full-featured In-Apps
+
+Full-featured In-App notifications are disabled by default, and in order to enable them, you need to call `.withFullFeaturedInApps()`. Without calling this method, Full-featured In-App notifications will trigger broadcast event [MESSAGE_RECEIVED](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Library-events#message_received), but will not be displayed within WebView.
+>### Notice
+>Enabling this feature also enables JavaScript execution on the webView for the feature proper work
+
+```kotlin
+    MobileMessaging.Builder(application)
+        .withFullFeaturedInApps()
+        .build()
+```
+
+<details><summary>expand to see Java code</summary>
+<p>
+
+```java
+new MobileMessaging.Builder(application)
+        .withFullFeaturedInApps()
+        .build();
+```
+
+</p>
+</details>
 
 ## Send notification
 After Mobile Messaging SDK is integrated into your app, you just need to create a Flow in [Infobip Customer Portal](https://portal.infobip.com/communications/flow/create?createdFrom=0), choose "Send Push or In-App notification" element and select "In-App notification", In-app notification Editor will be opened, where you can create In-app notification according to your preferences.
@@ -48,6 +72,17 @@ More information can be found on the [How to define specific action on notificat
 Additionally, MobileMessaging SDK will trigger:
 - [notificationTapped](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Library-events#notification_tapped) event if user tapped the banner In-App notification
 - [notificationActionTapped](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Library-events#notification_action_tapped) event if user tapped an action button of the Pop-up or Fullscreen notification
+
+
+## Additional notes
+
+- If you do not enable the feature or use older versions of the Mobile Messaging SDK without this feature support, the messages will be received, but will not be displayed. The Broadcast event [MESSAGE_RECEIVED](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Library-events#message_received) will be triggered.
+
+
+- For Full-featured In-App messages, the `Message` object in the field `body` contains text "In-App" for technical reasons, but this field won't be involved in the process of displaying an In-App notification in the WebView.
+
+
+- For Full-featured In-App messages, the `Message` object in the field `silent` will always be set to "true".
 
 # Basic In-App notifications
 In-app notifications are alerts shown in foreground when user opens the app. [Modal](#modal) supported since 1.13.0. [Banner](#banner) supported since 2.0.0, [Huawei SDK 1.0.0](https://github.com/infobip/mobile-messaging-sdk-huawei).
