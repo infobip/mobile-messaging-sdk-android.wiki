@@ -1,5 +1,6 @@
 - [Intro](#intro)
 - [Full-featured In-App notifications](#full-featured-in-app-notifications)
+    * [Enabling Full-featured In-Apps](#enabling-full-featured-in-apps)
     * [Send notification](#send-notification)
     * [Handling tap on In-App notification](#handling-tap-on-in-app-notification)
     * [Additional notes](#additional-notes)
@@ -21,7 +22,7 @@ Feature is available since [9.0.0](https://github.com/infobip/mobile-messaging-s
 
 ## Enabling Full-featured In-Apps
 
-Full-featured In-App notifications are disabled by default, and in order to enable them, you need to call `.withFullFeaturedInApps()`. Without calling this method, Full-featured In-App notifications will trigger broadcast event MESSAGE_RECEIVED, but will not be displayed within WebView.
+Full-featured In-App notifications are disabled by default, and in order to enable them, you need to call `.withFullFeaturedInApps()`. Without calling this method, Full-featured In-App notifications will trigger broadcast event [MESSAGE_RECEIVED](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Library-events#message_received), but will not be displayed within WebView.
 >### Notice
 >Enabling this feature also enables JavaScript execution on the webView for the feature proper work
 
@@ -75,13 +76,13 @@ Additionally, MobileMessaging SDK will trigger:
 
 ## Additional notes
 
-- If you do not enable feature, or use older versions of Mobile Messaging SDK, without this feature support, this type of messages will be received, but will not be displayed. Broadcast event MESSAGE_RECEIVED will be triggered.
+- If you do not enable the feature or use older versions of the Mobile Messaging SDK without this feature support, the messages will be received, but will not be displayed. The Broadcast event [MESSAGE_RECEIVED](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Library-events#message_received) will be triggered.
 
 
-- For Full-featured In-App messages, `Message` object in the field `body` contains text "In-App", for the technical reasons, but this field won't be involved in process of the displaying In-App notification in the WebView.
+- For Full-featured In-App messages, the `Message` object in the field `body` contains text "In-App" for technical reasons, but this field won't be involved in the process of displaying an In-App notification in the WebView.
 
 
-- For Full-featured In-App messages, `Message` object in the field `silent` will be always set as "true"
+- For Full-featured In-App messages, the `Message` object in the field `silent` will always be set to "true".
 
 # Basic In-App notifications
 In-app notifications are alerts shown in foreground when user opens the app. [Modal](#modal) supported since 1.13.0. [Banner](#banner) supported since 2.0.0, [Huawei SDK 1.0.0](https://github.com/infobip/mobile-messaging-sdk-huawei).
