@@ -529,6 +529,7 @@ receive with intents in broadcast receivers:
 | [`CHAT_CONFIGURATION_SYNCED`](#chat_configuration_synced) | | Triggered when chat configuration is synchronized. |
 | [`UNREAD_MESSAGES_COUNTER_UPDATED`](#unread_messages_counter_updated) | Unread messages count | Triggered when the number of unread messages is changed. |
 | [`CHAT_VIEW_CHANGED`](#chat_view_changed) | InAppChat view name | Triggered when the view in the InAppChat is changed. |
+| [`LIVECHAT_REGISTRATION_ID_UPDATED`](#livechat_registration_id_updated) | Livechat registration id | Triggered when livechat registration id is updated. |
 
 You will need to register a receiver for each event of interest. In your receiver, you will be able to process parameters according to the table above, for example:
 
@@ -613,6 +614,28 @@ Supported InAppChat `view` values:
 ```js
 LOADING, THREAD_LIST, LOADING_THREAD, THREAD, CLOSED_THREAD, SINGLE_MODE_THREAD
 ```
+
+### LIVECHAT_REGISTRATION_ID_UPDATED
+
+Action name to subscribe to: `org.infobip.mobile.messaging.chat.LIVECHAT_REGISTRATION_ID_UPDATED`. Receiving event data in BroadcastReceiver:
+
+```kotlin
+override fun onReceive(context: Context, intent: Intent) {
+    val livechatRegistrationId = intent.getStringExtra(BroadcastParameter.EXTRA_LIVECHAT_REGISTRATION_ID)
+}
+```
+<details><summary>expand to see Java code</summary>
+<p>
+
+```java
+@Override
+public void onReceive(Context context, Intent intent) {
+    String livechatRegistrationId = intent.getStringExtra(BroadcastParameter.EXTRA_LIVECHAT_REGISTRATION_ID);
+}
+```
+
+</p>
+</details>
 
 # Sending attachments
 
