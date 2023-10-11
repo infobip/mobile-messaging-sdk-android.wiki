@@ -212,23 +212,35 @@ The UI for interacting with calls is important. For this reason, we offer severa
         <!-- color of text and elements in foreground -->
         <item name="rtc_ui_color_foreground">#ffffff</item>
         <!-- color of call notification -->
-        <item name="rtc_ui_color_notification">#ff0000</item>
-        <!-- background color of call action buttons excluding hangup and accept call -->
         <item name="rtc_ui_color_actions_background">#fff000<item>
         <!--  background color of call action buttons in active state -->
         <item name="rtc_ui_color_actions_background_checked">#ffff00</item>
         <!-- color of call action icon -->
         <item name="rtc_ui_color_actions_icon">#fffff0</item>
         <!-- color of call action icon in active state -->
-        <item name="rtc_ui_color_actions_icon_checked">#0fffff</item>
-         <!-- color of less prominent texts -->
+        <item name="rtc_ui_color_actions_icon_checked">#B2242424</item>
+        <!-- background color of secondary call action buttons -->
+        <item name="rtc_ui_color_actions_row_background">#242424</item>
+        <!-- color of secondary call action icon -->
+        <item name="rtc_ui_color_actions_row_icon">#ffffff</item>
+        <!-- color of secondary call action label -->
+        <item name="rtc_ui_color_actions_row_label">#ffffff</item>
+        <!-- color of sheet's dragging "pill" -->
+        <item name="rtc_ui_color_sheet_pill">#15FFFFFF</item>
+        <!-- color of divider line between main and secondary call action icons -->
+        <item name="rtc_ui_color_actions_divider">#15FFFFFF</item>
+        <!-- color of bottom sheet's background -->
+        <item name="rtc_ui_color_sheet_background">#242424</item>
+        <!-- color of less prominent texts -->
         <item name="rtc_ui_color_text_secondary">#00ffff</item>
         <!-- background color of calls -->
         <item name="rtc_ui_color_background">#000fff</item>
         <!-- background color of toolbar in video call -->
         <item name="rtc_ui_color_overlay_background">#0000ff</item>
-        <!-- background color of alerts during call -->
+        <!-- background color of alerts during a call -->
         <item name="rtc_ui_color_alert_background">#00000f</item>
+        <!-- color of text in alerts during a call -->
+        <item name="rtc_ui_color_alert_text">#00000f</item>
         <!-- background color of accept call button, icon use rtc_ui_color_actions_icon -->
         <item name="rtc_ui_color_accept">#000000</item>
         <!-- background color of hangup call button, icon use rtc_ui_color_actions_icon -->
@@ -236,6 +248,7 @@ The UI for interacting with calls is important. For this reason, we offer severa
         <!-- drawable references for icons and images -->
         <item name="rtc_ui_icon_unMute">@drawable/ic_unmute</item>
         <item name="rtc_ui_icon_screenShare">@drawable/ic_screen_share</item>
+        <item name="rtc_ui_icon_screenShareOff">@drawable/ic_screen_share_off</item>
         <item name="rtc_ui_icon_avatar">@drawable/ic_user_grayscale</item>
         <item name="rtc_ui_icon_video">@drawable/ic_video</item>
         <item name="rtc_ui_icon_videoOff">@drawable/ic_video_off</item>
@@ -280,6 +293,25 @@ The UI for interacting with calls is important. For this reason, we offer severa
 
     </p>
     </details>
+
+
+- To customize order (or presence) of call action buttons use `InfobipRtcUi.inCallButtons(buttons: List<InCallButton>)`. First 3 buttons are visible in main area (half-expanded state of bottom sheet) with HangUp button, rest is visible in full expanded state (secondary buttons). There are these types of buttons available: 
+     ```kotlin
+        object HangUp // always at the first place, non-editable
+        data class Mute(override var onClick: () -> Unit = {})
+        data class Speaker(override var onClick: () -> Unit = {})
+        data class FlipCam(override var onClick: () -> Unit = {}) // only visible when local video is active
+        data class ScreenShare(override var onClick: () -> Unit = {})
+        data class Video(override var onClick: () -> Unit = {})
+        data class Custom(
+            @StringRes override val labelRes: Int,
+            @DrawableRes override val iconRes: Int,
+            @DrawableRes override var checkedIconRes: Int? = null,
+            override var onClick: () -> Unit,
+            val isChecked: (() -> Boolean)? = null,
+            val isEnabled: (() -> Boolean)? = null)
+     ```
+  All buttons except `Custom` have defined behaviour (isEnabled and isChecked values) and icons. You can only enrich behaviour of onClick event. Custom buttons are customizable via constructor provided values. Labels are visible only for buttons in secondary area.
 
   > ### Note:
   > An incoming call push notification will be handled by the `InfobipRtcUi` SDK. To build your own UI, visit the [InfobipRTC wiki page](https://github.com/infobip/infobip-rtc-android/wiki) for all options.
