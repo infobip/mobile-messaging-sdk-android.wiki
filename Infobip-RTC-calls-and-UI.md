@@ -311,7 +311,7 @@ The UI for interacting with calls is important. For this reason, we offer severa
             val isChecked: (() -> Boolean)? = null,
             val isEnabled: (() -> Boolean)? = null)
      ```
-  All buttons except `Custom` have defined behaviour (isEnabled and isChecked values) and icons. You can only enrich behaviour of onClick event. Custom buttons are customizable via constructor provided values. Labels are visible only for buttons in secondary area.
+  All buttons, except `Custom`, have a defined behaviour (`isEnabled` and `isChecked` values) and icons. You can only enrich the behaviour of the `onClick` event. Custom buttons are customizable via constructor-provided values. Labels are visible only for buttons in secondary area.
 
   > ### Note:
   > An incoming call push notification will be handled by the `InfobipRtcUi` SDK. To build your own UI, visit the [InfobipRTC wiki page](https://github.com/infobip/infobip-rtc-android/wiki) for all options.

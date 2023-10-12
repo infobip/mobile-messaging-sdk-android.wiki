@@ -11,11 +11,11 @@
 
 ## Migration from `9.x` to `10.x`
 
-### Changes for the InfobipRtcUi
+### Changes to the InfobipRtcUi
 
-Because the major release of [Infobip WebRTC SDK 2.0](https://github.com/infobip/infobip-rtc-android), content and setup exclusive of [Infobip WebRTC SDK 1.x will be deprecated](https://www.infobip.com/docs/voice-and-video/webrtc#set-up-web-and-in-app-calls) on 31/10/2023. The previous WebRTC application you used must be replaced with two new separate models: [CPaaS X Application](https://www.infobip.com/docs/cpaas-x/application-and-entity-management) and WebRTC Push Configuration.
+Because of the major release of the [Infobip WebRTC SDK 2.0](https://github.com/infobip/infobip-rtc-android), content and setup exclusive of the [Infobip WebRTC SDK 1.x](https://www.infobip.com/docs/voice-and-video/webrtc#set-up-web-and-in-app-calls) will be deprecated on 31/10/2023. The previous WebRTC application you used must be replaced with two new separate models: [CPaaS X Application](https://www.infobip.com/docs/cpaas-x/application-and-entity-management) and WebRTC Push Configuration.
 
-To enable calls you need to [set up WebRTC Push `configurationId`](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Infobip-RTC-calls-and-UI#quick-start-guide) and pass it to
+To enable calls, you need to set up [WebRTC Push `configurationId`](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Infobip-RTC-calls-and-UI#quick-start-guide) and pass it to
 `InfobipRtcUi.Builder` instead of deprecated `applicationId`.
 ```java
 //old
@@ -43,7 +43,7 @@ Version [10.0.0](https://github.com/infobip/mobile-messaging-sdk-android/release
 Added support for the [Full-Featured In-App notifications](In-app-notifications#full-featured-in-app-notifications). This feature is disabled by default, check [Enabling Full-featured In-Apps](In-app-notifications#enabling-full-featured-in-apps).
 > **Notice:**  If you enabled the Full-features In-App feature, JavaScript will be enabled for the webView.
 
-### Changes for the in-app notifications
+### Changes to the in-app notifications
 
 - Original `InAppView` was renamed to `InAppNativeView`.
 ```java

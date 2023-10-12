@@ -22,7 +22,7 @@ Feature is available since [9.0.0](https://github.com/infobip/mobile-messaging-s
 
 ## Enabling Full-featured In-Apps
 
-Full-featured In-App notifications are disabled by default, and in order to enable them, you need to call `.withFullFeaturedInApps()`. Without calling this method, Full-featured In-App notifications will trigger broadcast event [MESSAGE_RECEIVED](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Library-events#message_received), but will not be displayed within WebView.
+Full-featured In-App notifications are disabled by default. To enable them, you need to call `.withFullFeaturedInApps()`. Without calling this method, Full-featured In-App notifications will trigger the [MESSAGE_RECEIVED](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Library-events#message_received) broadcast event but will not be displayed within the WebView.
 >### Notice
 >Enabling this feature also enables JavaScript execution on the webView for the feature proper work
 
