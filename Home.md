@@ -14,6 +14,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 * [User profile](User-profile)
   - [Users and installations](Users-and-installations)
   - [Events](Events)
+  - [Personalization implementation for mobile apps with authorization](Personalization-implementation-for-mobile-apps-with-authorization)
 * Messages and notifications management
   - [Message seen status](Message-seen-status)
   - [Message store](Message-Store)

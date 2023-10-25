@@ -118,7 +118,7 @@ Button text color on in-app dialog is managed by style attribute `colorAccent`, 
 ```
 
 ### Handle pressed actions
-[Subscribe to NOTIFICATION_ACTION_TAPPED event](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Events#notification_action_tapped) and you're all set up to test pressed actions.
+[Subscribe to NOTIFICATION_ACTION_TAPPED event](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Library-events#notification_action_tapped) and you're all set up to test pressed actions.
 If the sent notification didn’t have any category, in-app alert will be shown with default actions (localized texts): 
 
 | Action | Action ID | Foreground |

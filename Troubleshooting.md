@@ -7,4 +7,4 @@ If you see this error in logs, then device will never register in the system. Th
 This error is printed to logcat log when device is not yet registered in the system. Under normal circumstances this error should disappear once registration is created.
 
 **`E/MobileMessaging: SDK_ERROR, 20001, Error accessing GCM`**<br>
-This error means that google play services are unavailable on this device. For more details refer to SDK event: https://github.com/infobip/mobile-messaging-sdk-android/wiki/Events#google_play_services_error
+This error means that Google Play services are unavailable on this device. For more details, refer to the SDK event: https://github.com/infobip/mobile-messaging-sdk-android/wiki/Library-events#google_play_services_error

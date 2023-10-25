@@ -43,7 +43,7 @@ Provided image will be displayed in the notification drawer where default rich n
 <caption align="bottom"><b>Preview of rich notifications on Android 7.1 and Android 4.4</b></caption>
 </table>
 
-The following example shows how you can retrieve the content url from within your application by [subscribing to message received Event](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Events):
+The following example shows how you can retrieve the content URL from within your application by [subscribing to a message received Event](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Library-events):
 
 ```kotlin
 // declare message receiver

@@ -195,7 +195,7 @@ private final BroadcastReceiver actionTappedMessageReceiver = new BroadcastRecei
 > Please note that "reply"-style actions are only available in Android 7+. However, Mobile Messaging SDK will still display these actions as buttons for Android 6 and below. In this case `NOTIFICATION_ACTION_TAPPED` event will be triggered right after user presses appropriate action button, no input fields will be shown. `NotificationAction.getInputText()` will be empty. It is on your behalf to configure appropriate behaviour for Android 6 and below: either do not add such notification action through builder or provide a separate activity or dialog to enter text.
 
 ## Notification action custom handling
-[Subscribe to NOTIFICATION_ACTION_TAPPED event](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Events#notification_action_tapped) and you're all set up to test predefined categories. In the event you've subscribed to you can check which action has been chosen and act upon it:
+[Subscribe to NOTIFICATION_ACTION_TAPPED event](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Library-events#notification_action_tapped) and you're all set up to test predefined categories. In the event you've subscribed to, you can check which action has been chosen and act upon it:
 
 ```kotlin
 // declare action tapped message receiver
