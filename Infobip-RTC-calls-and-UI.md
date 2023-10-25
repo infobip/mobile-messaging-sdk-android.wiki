@@ -66,6 +66,7 @@ You can find complete list of changes in [migration guide](https://github.com/in
 1. Include the `InfobipRtcUi` dependency
 
     ```gradle
+    //get latest release version https://github.com/infobip/mobile-messaging-sdk-android/releases
     implementation ('com.infobip:infobip-rtc-ui:10.0.0') {
         transitive = true
     }
