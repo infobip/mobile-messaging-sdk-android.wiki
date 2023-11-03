@@ -4,7 +4,7 @@
 
 ***
 
-For `5.x` version - [Firebase Cloud Messaging 5.x](Firebase-Cloud-Messaging-5.x)
+This document refers to Firebase Cloud Messaging version 6. For FCM version 5.x see this documentation: [Firebase Cloud Messaging 5.x](Firebase-Cloud-Messaging-5.x)
 
 ### Configuring your application for Push Notifications over Firebase Cloud Messaging
 
