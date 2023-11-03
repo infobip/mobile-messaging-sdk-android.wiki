@@ -26,19 +26,21 @@ Firebase Cloud Messaging is a cross-platform cloud messaging service which allow
 8. On this step you can select "Continue to Console", and you should be redirected to Firebase main Console screen. 
 <center><img src="images/FirebaseFlow_7.png" alt="Redirect to Firebase main Console screen"/></center>
 
-9. On main Console screen, click on Android project you just created. 
+### Obtaining the Private Key JSON file for Infobip Mobile Application profile
+
+1. On main Console screen, click on Android project you just created. 
 <center><img src="images/FirebaseFlow_8.png" alt="Select created Android project"/></center>
 
-10. When clicked, you will be prompted with "Settings" icon. Click on the icon.
+2. When clicked, you will be prompted with "Settings" icon. Click on the icon.
 <center><img src="images/FirebaseFlow_9.png" alt="Select on the Settings icon"/></center>
 
-11. When project settings are opened, select "Service Accounts" from the tab menu and click on "Generate new private key" button
+3. When project settings are opened, select "Service Accounts" from the tab menu and click on "Generate new private key" button
 <center><img src="images/FirebaseFlow_10.png" alt="Click on Generate new private key button"/></center>
 
-12. Confirm by clicking on "Generate key" button. The Private Key JSON file will be downloaded right away.
+4. Confirm by clicking on "Generate key" button. The Private Key JSON file will be downloaded right away.
 <center><img src="images/FirebaseFlow_11.png" alt="Click on Generate key button"/></center>
 
-### Obtaining Firebase Cloud Messaging credentials for an existing project
+### Obtaining Firebase Cloud Messaging credentials for an existing Android project
 
 If you already have your project set up in [Firebase Console](https://console.firebase.google.com/), then you can go directly to Cloud Messaging settings of your project and find Server API key there.
 <center><img src="images/FirebaseConsoleMessagingCredentials.png" alt="Cloud Messaging credentials"/></center>
