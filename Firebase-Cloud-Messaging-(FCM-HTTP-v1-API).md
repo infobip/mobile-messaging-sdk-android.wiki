@@ -34,20 +34,11 @@ Firebase Cloud Messaging is a cross-platform cloud messaging service which allow
 10. When clicked, you will be prompted with "Settings" icon. Click on the icon.
 <center><img src="images/FirebaseFlow_9.png" alt="Select on the Settings icon"/></center>
 
-11. When project settings are opened, select "Cloud Messaging" from the tab menu
-<center><img src="images/FirebaseFlow_10.png" alt="Select Cloud Messaging"/></center>
+11. When project settings are opened, select "Service Accounts" from the tab menu and click on "Generate new private key" button
+<center><img src="images/FirebaseFlow_10.png" alt="Click on Generate new private key button"/></center>
 
-12. In order to allow Cloud Messaging API select three dots menu. 
-<center><img src="images/FirebaseFlow_11.png" alt="Select three dots menu"/></center>
-
-13. When clicked, you will be prompted with: "Manage API in Google Cloud Console". Select that option.
-<center><img src="images/FirebaseFlow_12.png" alt="Manage API in Google Cloud Console"/></center>
-
-14. When Google Cloud Console is opened, you should select "Enable" for your project. When Messaging API is enabled, you can go back to Firebase Project Settings tab. Refresh the screen to retrieve the keys.
-<center><img src="images/FirebaseFlow_13.png" alt="Select Enable for your project"/></center>
-
-15. Next you need go to Cloud Messaging settings of your Firebase project and find Server API key.
-<center><img src="images/FirebaseFlow_14.png" alt="Find Server API key"/></center>
+12. Confirm by clicking on "Generate key" button. The Private Key JSON file will be downloaded right away.
+<center><img src="images/FirebaseFlow_11.png" alt="Click on Generate key button"/></center>
 
 ### Obtaining Firebase Cloud Messaging credentials for an existing project
 
