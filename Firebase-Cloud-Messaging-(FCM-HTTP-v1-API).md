@@ -1,5 +1,3 @@
-For `5.x` version - [Firebase Cloud Messaging 5.x](Firebase-Cloud-Messaging-5.x)
-
 ### Configuring your application for Push Notifications over Firebase Cloud Messaging
 
 Firebase Cloud Messaging is a cross-platform cloud messaging service which allows Infobip to send Push Messages from the Infobip server to your users’ Android-powered devices. You will need to create and configure project at Firebase Console to enable Push Notifications for your Android applications.
