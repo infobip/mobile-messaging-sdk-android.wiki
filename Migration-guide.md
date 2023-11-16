@@ -1,3 +1,4 @@
+* [Migration from `10.x` to `11.x`](#migration-from-10x-to-11x)
 * [Migration from `9.x` to `10.x`](#migration-from-9x-to-10x)
 * [Migration from `8.x` to `9.x`](#migration-from-8x-to-9x)
 * [Migration from `7.x` to `8.x`](#migration-from-7x-to-8x)
@@ -8,6 +9,10 @@
 * [Migration from `3.x` to `4.x`](#migration-from-3x-to-4x)
 * [Migration from `2.x` to `3.x`](#migration-from-2x-to-3x)
 * [Migration from `1.x` to `2.x`](#migration-from-1x-to-2x)
+
+## Migration from '10.x' to '11.x'
+
+Added support for the Android 14. If your app uses gallery permissions (for example, includes in-app chat or RTC modules), then you must use `READ_MEDIA_VISUAL_USER_SELECTED` permission, otherwise it would run in [compatibility mode](https://developer.android.com/about/versions/14/changes/partial-photo-video-access#compatibility-mode).
 
 ## Migration from `9.x` to `10.x`
 

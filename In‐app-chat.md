@@ -30,7 +30,7 @@ In-app chat is a mobile component for connecting and interacting with the [Infob
 # Requirements
 
 - Android Studio
-- Supported API Levels: 16 (Android 4.0 - Jellybean) - 33 (Android 13.0 - Tiramisu)
+- Supported API Levels: 16 (Android 4.0 - Jellybean) - 34 (Android 14 - Upside Down Cake)
 - <a href="https://developer.android.com/jetpack/androidx/migrate" target="_blank">AndroidX</a>
 - In-app chat SDK source and target compatibility set to Java 8
 - <a href="https://www.infobip.com/signup" target="_blank">Infobip account</a>
@@ -659,6 +659,16 @@ In order to capture a photo and a video you must declare permissions in `Manifes
 >   <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
 >   <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
 >   <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+>...
+>```
+
+> ### Note:
+> Android 14 onwards introduces another permission: `READ_MEDIA_VISUAL_USER_SELECTED`, it must be added inside the <manifest> tag:
+
+>```
+><manifest ...>
+>...
+>   <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
 >...
 >```
 
