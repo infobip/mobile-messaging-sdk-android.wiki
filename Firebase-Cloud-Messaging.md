@@ -1,4 +1,10 @@
-For `5.x` version - [Firebase Cloud Messaging 5.x](Firebase-Cloud-Messaging-5.x)
+***
+
+**This is documentation refers to legacy FCM API that is being deprecated and will be discontinued by July 2024. For newer FCM HTTP API v1 see [this document](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Firebase-Cloud-Messaging-(FCM-HTTP-v1-API)).**
+
+***
+
+This document refers to Firebase Cloud Messaging version 6. For FCM version 5.x see this documentation: [Firebase Cloud Messaging 5.x](Firebase-Cloud-Messaging-5.x)
 
 ### Configuring your application for Push Notifications over Firebase Cloud Messaging
 
