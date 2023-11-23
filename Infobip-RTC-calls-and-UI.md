@@ -66,7 +66,7 @@ You can find complete list of changes in [migration guide](https://github.com/in
 1. Include the `InfobipRtcUi` dependency
 
     ```gradle
-    implementation ('com.infobip:infobip-rtc-ui:10.0.0') {
+    implementation ('com.infobip:infobip-rtc-ui:11.1.0') {
         transitive = true
     }
     ```

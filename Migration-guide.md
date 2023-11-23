@@ -1,3 +1,4 @@
+* [Migration from `11.0.x` to `11.1.x`](#migration-from-110x-to-111x)
 * [Migration from `10.x` to `11.x`](#migration-from-10x-to-11x)
 * [Migration from `9.x` to `10.x`](#migration-from-9x-to-10x)
 * [Migration from `8.x` to `9.x`](#migration-from-8x-to-9x)
@@ -9,6 +10,16 @@
 * [Migration from `3.x` to `4.x`](#migration-from-3x-to-4x)
 * [Migration from `2.x` to `3.x`](#migration-from-2x-to-3x)
 * [Migration from `1.x` to `2.x`](#migration-from-1x-to-2x)
+
+## Migration from '11.0.x' to '11.1.x'
+
+### Changes for the in-app chat
+
+Version [11.1.0](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/11.1.0) onwards introduces following changes:
+
+- added public function `InAppChatView.EventsListener.onChatReconnected()` to detect when chat is reconnected
+- removed public variable `InAppChatView.isChatLoaded`.
+
 
 ## Migration from '10.x' to '11.x'
 

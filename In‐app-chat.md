@@ -60,7 +60,7 @@ In-app chat requires from you a careful setup, both in your mobile app and in yo
 ```groovy
 dependencies {
     ...
-    implementation "com.infobip:infobip-mobile-messaging-android-chat-sdk:8.+@aar"
+    implementation "com.infobip:infobip-mobile-messaging-android-chat-sdk:11.+@aar"
     implementation 'androidx.exifinterface:exifinterface:1.1.0'  // can be any 1.+ version, 1.1.0 is an example
    
     //since version 8.0.0 you need to add following depencies (if you do not have them already)
@@ -837,7 +837,11 @@ class MainActivity: AppCompatActivity() {
       }
 
       override fun onChatDisconnected() {
-        //Chat was disconnected, blank page is loaded.
+        //Chat connection was stopped
+      }
+
+      override fun onChatReconnected() {
+        //Chat connection was re-established
       }
 
       override fun onChatControlsVisibilityChanged(isVisible: Boolean) {
@@ -930,9 +934,14 @@ public class MainActivity extends AppCompatActivity {
 
         @Override
         public void onChatDisconnected() {
-            //Chat was disconnected, blank page is loaded.
+          //Chat connection was stopped
         }
 
+        @Override
+        public void onChatReconnected() {
+          //Chat connection was reestablished
+        }
+        
         @Override
         public void onChatControlsVisibilityChanged(boolean isVisible) {
           //Handles chat controls visibility change, you can show/hide input based on isVisible value
@@ -1015,11 +1024,6 @@ The `InAppChatView` provides you with options to set a language, create a messag
 class InAppChatView {
 
     /**
-     * Returns true if chat is loaded, otherwise returns false.
-     */
-    val isChatLoaded: Boolean
-
-    /**
      * Returns true if a chat is synchronized and multithread feature is enabled; otherwise returns false
      */
     val isMultiThread: Boolean
@@ -1038,6 +1042,7 @@ class InAppChatView {
     /**
      * Initialize [InAppChatView] with enclosing android component [Lifecycle].
      *
+     * Loads chat and establish connection to be able to receive real time updates - new messages.
      * Chat connection is established and stopped based on provided [Lifecycle].
      * Chat connection is active only when [Lifecycle.State] is at least [Lifecycle.State.STARTED].
      *
@@ -1046,20 +1051,20 @@ class InAppChatView {
     fun init(lifecycle: Lifecycle)
 
     /**
-     * Load chat. Use it to re-establish chat connection when you previously called [stopConnection].
+     * Use it to re-establish chat connection when you previously called [stopConnection].
      *
      * It is not needed to use it in most cases as chat connection is established and stopped based on [Lifecycle] provided in [init].
      * Chat connection is active only when [Lifecycle.State] is at least [Lifecycle.State.STARTED].
      *
      * By chat connection you can control push notifications.
-     * Push notifications are suppressed while the chat is loaded.
+     * Push notifications are suppressed while the chat connection is active.
      *
-     * To detect if chat is loaded use [isChatLoaded] or [EventsListener.onChatLoaded] event from [EventsListener].
+     * To detect if chat connection was re-established use [EventsListener.onChatReconnected] event from [EventsListener].
      */
     fun restartConnection()
 
     /**
-     * Load blank page, chat connection is stopped.
+     * Stops chat connection.
      *
      * It is not needed to use it in most cases as chat connection is established and stopped based on [Lifecycle] provided in [init].
      * Chat connection is stopped when [Lifecycle.State] is below [Lifecycle.State.STARTED].
@@ -1070,7 +1075,7 @@ class InAppChatView {
      * Can be used to enable chat's push notifications when [InAppChatView] is not visible.
      * Use [restartConnection] to reestablish chat connection.
      *
-     * To detect if chat connection is stopped use [isChatLoaded] or [EventsListener.onChatDisconnected] event from [EventsListener].
+     * To detect if chat connection is stopped use [EventsListener.onChatDisconnected] event from [EventsListener].
      */
     fun stopConnection()
 
@@ -1125,7 +1130,6 @@ public class InAppChatView {
     public void sendInputDraft(@NotNull String draft);
     public void sendChatMessage(@Nullable String message);
     public void sendChatMessage(@Nullable String message, @Nullable InAppChatMobileAttachment attachment);
-    public boolean isChatLoaded();
     public boolean isMultiThread();
     public void setEventListener(@Nullable InAppChatView.EventListener eventListener);
     @Nullable public InAppChatView.EventListener getEventListener();
