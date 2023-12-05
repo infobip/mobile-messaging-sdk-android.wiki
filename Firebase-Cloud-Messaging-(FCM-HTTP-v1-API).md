@@ -1,3 +1,11 @@
+<!-- TOC start (generated with https://github.com/derlin/bitdowntoc) -->
+
+- [Configuring your application for Push Notifications over Firebase Cloud Messaging](#configuring-your-application-for-push-notifications-over-firebase-cloud-messaging)
+- [Obtaining the Private Key JSON file for Infobip Mobile Application profile](#obtaining-the-private-key-json-file-for-infobip-mobile-application-profile)
+- [Obtaining Firebase Cloud Messaging credentials for an existing Android project](#obtaining-firebase-cloud-messaging-credentials-for-an-existing-android-project)
+
+<!-- TOC end -->
+
 ## Configuring your application for Push Notifications over Firebase Cloud Messaging
 
 Firebase Cloud Messaging is a cross-platform cloud messaging service which allows Infobip to send Push Messages from the Infobip server to your users’ Android-powered devices. You will need to create and configure project at Firebase Console to enable Push Notifications for your Android applications.
