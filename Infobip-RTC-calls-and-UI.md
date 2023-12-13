@@ -74,10 +74,10 @@ You can find complete list of changes in [migration guide](https://github.com/in
 2. Set up the [Mobile Messaging SDK](https://github.com/infobip/mobile-messaging-sdk-android#quick-start-guide).
 
    > ### Note:
-   > Obtain a Firebase configuration file (`google-services.json`) as described in [documentation](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Firebase-Cloud-Messaging) and move 
+   > Obtain a Firebase configuration file (`google-services.json`) as described in [documentation](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Firebase-Cloud-Messaging-(FCM-HTTP-v1-API)) and move 
    > your config file into the module (app-level) root directory of your app.
    
-3. Create your CPaaS X Application and WebRTC Push Configuration resource as described in a [guide](https://www.infobip.com/docs/voice-and-video/webrtc#declare-a-webrtc-application-getstartedwith-rtc-sdk). You can create CPaaS X Application in our [REST API](https://www.infobip.com/docs/api/platform/application-entity/create-application). Then create WebRTC Push Configuration with the [REST API](https://www.infobip.com/docs/api/channels/webrtc-calls/webrtc/save-push-configuration) with `applicationId` of CPaaS X Application from previous request and your [FCM server key](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Firebase-Cloud-Messaging).
+3. Create your CPaaS X Application and WebRTC Push Configuration resource as described in a [guide](https://www.infobip.com/docs/voice-and-video/webrtc#declare-a-webrtc-application-getstartedwith-rtc-sdk). You can create CPaaS X Application in our [REST API](https://www.infobip.com/docs/api/platform/application-entity/create-application). Then create WebRTC Push Configuration with the [REST API](https://www.infobip.com/docs/api/channels/webrtc-calls/webrtc/save-push-configuration) with `applicationId` of CPaaS X Application from previous request and your [Google Private Key JSON file](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Firebase-Cloud-Messaging-(FCM-HTTP-v1-API)#obtaining-the-private-key-json-file-for-infobip-mobile-application-profile).
 
 4. Provide WebRTC Push Configuration id obtained in the step 3 to InfobipRtcUi. There are 2 options how to do it:
     - Introduce new string variable in resources file `values/strings.xml`.

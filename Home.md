@@ -4,7 +4,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 
 ## Getting started guides
 * [Quick start guide](https://github.com/infobip/mobile-messaging-sdk-android#quick-start-guide)
-* [Firebase Cloud Messaging guide](Firebase-Cloud-Messaging)
+* [Firebase Cloud Messaging guide](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Firebase-Cloud-Messaging-(FCM-HTTP-v1-API))
 * [Example application guide](Example-application-guide)
 * [Migration guide](Migration-guide)
 
