@@ -18,7 +18,7 @@ In-app messages are a type of communication tool with mobile users that includes
 [Read more documentation](https://www.infobip.com/docs/mobile-app-messaging/send-in-app-message)
 
 # Full-featured In-App notifications
-Feature is available since [9.0.0](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/9.0.0) version.
+Feature is available since [9.0.0](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/9.0.0) version, [Huawei SDK 6.0.0](https://github.com/infobip/mobile-messaging-sdk-huawei/releases/tag/6.0.0)
 
 ## Enabling Full-featured In-Apps
 
