@@ -31,6 +31,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 * [Privacy settings](Privacy-settings)
 * [In-app chat](In‐app-chat)
 * [Infobip RTC calls and UI](Infobip-RTC-calls-and-UI)
+* [Backup rules](Backup-rules)
 
 ## FAQ
 * [How to display messages when app is running in the foreground?](How-to-display-messages-when-app-is-running-in-the-foreground%3F)

@@ -21,6 +21,7 @@
 * [Privacy settings](Privacy-settings)
 * [In-app chat](In‐app-chat)
 * [Infobip RTC calls and UI](Infobip-RTC-calls-and-UI)
+* [Backup rules](Backup-rules)
 
 #### [Getting started guides](https://github.com/infobip/mobile-messaging-sdk-android/wiki#getting-started-guides)
 
