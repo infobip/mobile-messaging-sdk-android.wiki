@@ -15,6 +15,9 @@ Mobile messaging platform enables you to attach an image URL to notification sin
 * max resolution defined by Google is up to 2048x1024, but we recommend not to go over 1280x1280/300Kb
 * message text is shown as a one-liner with big image preview - make it short and put focus on the image
 
+> ### Notice:
+> From version 12.x onwards, HTTP is disabled by default for security reasons, see [migration guide](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Migration-guide) for more information.
+
 ## Send rich notification
 
 In order to receive images through Push within Notification Centre, you need to create a [New Push Campaign](https://portal.infobip.com/communications/broadcast/create) on Portal or [send a message](https://dev.infobip.com/docs/send-push-notifications) through Push API with `contentUrl` parameter.

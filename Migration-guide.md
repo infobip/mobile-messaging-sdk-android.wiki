@@ -1,3 +1,4 @@
+* [Migration from `11.x` to `12.x`](#migration-from-11x-to-12x)
 * [Migration from `11.0.x` to `11.1.x`](#migration-from-110x-to-111x)
 * [Migration from `10.x` to `11.x`](#migration-from-10x-to-11x)
 * [Migration from `9.x` to `10.x`](#migration-from-9x-to-10x)
@@ -10,6 +11,22 @@
 * [Migration from `3.x` to `4.x`](#migration-from-3x-to-4x)
 * [Migration from `2.x` to `3.x`](#migration-from-2x-to-3x)
 * [Migration from `1.x` to `2.x`](#migration-from-1x-to-2x)
+
+## Migration from '11.x' to '12.x'
+
+Since this version, minimum supported API Level is 21 (Android 5.0 - Lollipop) 
+
+To comply with security recommendations the following changes have been made to the backup policy:
+
+Only shared preferences related to the SDK are being backed up to the cloud, along with the database. Device to device transfer is disabled to avoid registration's data processing issues. These rules can be overridden at the application level. For more information check this [Backup-rules page](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Backup-rules).
+
+[`usesCleartextTraffic`](https://developer.android.com/privacy-and-security/security-config#CleartextTrafficPermitted) is now disabled by default: deeplinks, web views and images should utilize https protocol. In case http needs to be enabled, in your application's AndroidManifest file override the value as following:
+```xml
+<application
+    android:usesCleartextTraffic="true"
+    tools:replace="android:usesCleartextTraffic"
+    tools:targetApi="m" />
+```
 
 ## Migration from '11.0.x' to '11.1.x'
 

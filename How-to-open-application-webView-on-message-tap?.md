@@ -33,3 +33,6 @@ You can define your own custom **theme** for the webView in `styles.xml` and cha
 ```
 
 Theme usage example you can find in our [Firebase example application](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Example-application) and [Huawei example application](https://github.com/infobip/mobile-messaging-sdk-huawei/wiki/Example-application), provided with SDK.
+
+> ### Notice: 
+> From version 12.x onwards, HTTP is disabled by default for security reasons, see [migration guide](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Migration-guide) for more information.
