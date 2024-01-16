@@ -30,7 +30,7 @@ InfobipRtcUi also allows you to take control at any step of the flow, if you wis
 # Requirements
 
 - Android Studio
-- Supported API Levels: 21 (Android 5.0 - Lollipop) - 33 (Android 13.0 - Tiramisu)
+- Supported API Levels: 21 (Android 5.0 - Lollipop) - 34 (Android 14.0 - Upside Down Cake)
 - <a href="https://developer.android.com/jetpack/androidx/migrate" target="_blank">AndroidX</a>
 - InfobipRtcUi library source and target compatibility is set to Java 8.
 - <a href="https://www.infobip.com/signup" target="_blank">Infobip account</a>
@@ -49,7 +49,12 @@ Below, is the list of `normal` permissions declared in the library:
 - [`FOREGROUND_SERVICE`](https://developer.android.com/reference/android/Manifest.permission#FOREGROUND_SERVICE)
 - [`VIBRATE`](https://developer.android.com/reference/android/Manifest.permission#VIBRATE)
 - [`USE_FULL_SCREEN_INTENT`](https://developer.android.com/reference/android/Manifest.permission#USE_FULL_SCREEN_INTENT)
+  > ### Note:
+  > Starting from Android 14, Google can revoke the permission for your application. As a result, you may miss an incoming call when a phone is locked. Read more about [Android 14 Full-screen intent notifications](Android-14-Full-screen-Intent-Notifications.md) and how to avoid missed calls.
 - [`FOREGROUND_SERVICE`](https://developer.android.com/reference/android/Manifest.permission#FOREGROUND_SERVICE)
+- [`FOREGROUND_SERVICE_PHONE_CALL`](https://developer.android.com/reference/android/Manifest.permission#FOREGROUND_SERVICE_PHONE_CALL)
+- [`MANAGE_OWN_CALLS`](https://developer.android.com/reference/android/Manifest.permission#MANAGE_OWN_CALLS)
+- [`FOREGROUND_SERVICE_MEDIA_PROJECTION`](https://developer.android.com/reference/android/Manifest.permission#FOREGROUND_SERVICE_MEDIA_PROJECTION)
 
 # Migration guide
 
@@ -66,7 +71,7 @@ You can find complete list of changes in [migration guide](https://github.com/in
 1. Include the `InfobipRtcUi` dependency
 
     ```gradle
-    implementation ('com.infobip:infobip-rtc-ui:11.1.0') {
+    implementation ('com.infobip:infobip-rtc-ui:12.1.0') {
         transitive = true
     }
     ```
