@@ -158,7 +158,10 @@ All required components are included into library manifest and manifest merger s
     <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
     <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
 
-    <application>
+    <application
+        android:allowBackup="false"
+        android:usesCleartextTraffic="false"
+        android:enableOnBackInvokedCallback="true">
         <activity
             android:name=".view.InAppChatAttachmentPreviewActivity"
             android:screenOrientation="portrait"
@@ -168,6 +171,14 @@ All required components are included into library manifest and manifest merger s
             android:noHistory="false"
             android:screenOrientation="portrait"
             android:theme="@style/IB_AppTheme" />
+
+        <receiver
+            android:name=".core.PersonalizationBroadcastReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="org.infobip.mobile.messaging.PERSONALIZED" />
+            </intent-filter>
+        </receiver>
 
         <meta-data
             android:name="org.infobip.mobile.messaging.chat.InAppChatImpl"
@@ -189,6 +200,9 @@ All required components are included into library manifest and manifest merger s
     <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_PHONE_CALL" />
+    <uses-permission android:name="android.permission.MANAGE_OWN_CALLS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
 
     <application>
         <!-- Calls UI -->
@@ -204,12 +218,20 @@ All required components are included into library manifest and manifest merger s
             android:taskAffinity=""
             android:theme="@style/InfobipRtcUi.Call"
             android:turnScreenOn="true" />
-        <!-- Receiver to obtain mandatory data to be able to receive calls -->
+        <!-- Receiver to obtain mandatory data to be able to receive calls based on IB unique identity -->
         <receiver
             android:name=".receiver.PushIdBroadcastReceiver"
             android:exported="false">
             <intent-filter>
                 <action android:name="org.infobip.mobile.messaging.REGISTRATION_CREATED" />
+            </intent-filter>
+        </receiver>
+        <!-- Receiver to obtain mandatory data to receive In-app chat calls -->
+        <receiver
+            android:name=".receiver.LcRegIdBroadcastReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="org.infobip.mobile.messaging.chat.LIVECHAT_REGISTRATION_ID_UPDATED" />
             </intent-filter>
         </receiver>
         <!-- Service to handle incoming calls -->
@@ -231,7 +253,10 @@ All required components are included into library manifest and manifest merger s
             android:exported="false"
             android:foregroundServiceType="mediaProjection" />
         <service android:name="com.infobip.webrtc.sdk.impl.fcm.FcmTokenRefresher" />
-
+        <!-- Service to handle FCM token refresh -->
+        <service
+            android:name="com.infobip.webrtc.sdk.impl.push.FcmTokenRefresher"
+            android:exported="false" />
     </application>
 
 </manifest>

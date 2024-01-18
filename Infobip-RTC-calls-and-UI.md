@@ -50,7 +50,7 @@ Below, is the list of `normal` permissions declared in the library:
 - [`VIBRATE`](https://developer.android.com/reference/android/Manifest.permission#VIBRATE)
 - [`USE_FULL_SCREEN_INTENT`](https://developer.android.com/reference/android/Manifest.permission#USE_FULL_SCREEN_INTENT)
   > ### Note:
-  > Starting from Android 14, Google can revoke the permission for your application. As a result, you may miss an incoming call when a phone is locked. Read more about [Android 14 Full-screen intent notifications](Android-14-Full-screen-Intent-Notifications.md) and how to avoid missed calls.
+  > Starting from Android 14, Google can revoke the permission for your application. As a result, you may miss an incoming call when a phone is locked. Read more about [Android 14 Full-screen intent notifications](Android-14-Full-screen-Intent-Notifications) and how to avoid missed calls.
 - [`FOREGROUND_SERVICE`](https://developer.android.com/reference/android/Manifest.permission#FOREGROUND_SERVICE)
 - [`FOREGROUND_SERVICE_PHONE_CALL`](https://developer.android.com/reference/android/Manifest.permission#FOREGROUND_SERVICE_PHONE_CALL)
 - [`MANAGE_OWN_CALLS`](https://developer.android.com/reference/android/Manifest.permission#MANAGE_OWN_CALLS)
