@@ -11,7 +11,6 @@
 - [Changing localization](#changing-localization)
 - [Firebase Messaging Service delegation](#firebase-messaging-service-delegation)
 
-
 # Intro
 
 InfobipRtcUi is an easy-to-use library that allows you to connect to the [Infobip RTC](https://github.com/infobip/infobip-rtc-android) by building a library.
@@ -209,9 +208,17 @@ You can find complete list of changes in [migration guide](https://github.com/in
 # Customizing the calls UI
 
 The UI for interacting with calls is important. For this reason, we offer several options of customization:
-- Use our default UI that will work out of the box.
-- Use the default `InfobipRtcUi` style in your `styles.xml` file to override colors and icons.
 
+- Use our default UI that will work out of the box.
+- You can override colors, icons and a message shown on the incoming call screen using InfobipRtcUi theme customization.
+- You can customize buttons that will be available during a call.
+- You can use your own `Activity` to handle a call.
+
+### InfobipRtcUi Theme
+
+To use InfobipRtcUi theme customization you have to define your own custom theme. There are two ways to do that:
+
+1. Define style in application's `styles.xml` with name `InfobipRtcUi`.
     ```xml
     <style name="InfobipRtcUi">
         <!-- color of text and elements in foreground -->
@@ -279,50 +286,110 @@ The UI for interacting with calls is important. For this reason, we offer severa
     </style>
     ```
 
-- Use a completely new user interface of your own.
+2. In code, you can use `InfobipRtcUi.setTheme(InfobipRtcUiTheme)`, which provides same customization as the xml approach.
 
     ```kotlin
-    InfobipRtcUi.Builder(context)
-        .withCustomActivity(YourActivity.class)
-        .build()
+    InfobipRtcUi.getInstance(context).setTheme(
+        InfobipRtcUiTheme(
+            incomingCallMessageStyle = IncomingCallMessageStyle(
+                headlineText = "your custom headline",
+                messageText = "your custom message"
+            ),
+            colors = Colors(
+                //define your custom colors
+            ),
+            icons = Icons(
+                //define your custom icons
+            )
+        )
+    )
     ```
 
     <details><summary>expand to see Java code</summary>
     <p>
 
     ```java
-    new InfobipRtcUi.Builder(context)
-        .withCustomActivity(YourActivity.class)
-        .build();
+    InfobipRtcUi.getInstance(context).setTheme(
+        new InfobipRtcUiTheme(
+            new IncomingCallMessageStyle(
+                 //define your custom style
+            ),
+            new Colors(
+                 //define your custom colors 
+            ),
+            new Icons(
+                 //define your custom icons   
+            )
+        )
+    );
     ```
 
     </p>
     </details>
 
+Final value for every `InfobipRtcUiTheme` theme attribute is resolved from multiple source-by-source priority. The source with the highest priority defines a final attribute value. If source does not
+define an attribute value, there is fallback to the source with lower priority.
 
-- To customize order (or presence) of call action buttons use `InfobipRtcUi.inCallButtons(buttons: List<InCallButton>)`. First 3 buttons are visible in main area (half-expanded state of bottom sheet) with HangUp button, rest is visible in full expanded state (secondary buttons). There are these types of buttons available: 
-     ```kotlin
-        object HangUp // always at the first place, non-editable
-        data class Mute(override var onClick: () -> Unit = {})
-        data class Speaker(override var onClick: () -> Unit = {})
-        data class FlipCam(override var onClick: () -> Unit = {}) // only visible when local video is active
-        data class ScreenShare(override var onClick: () -> Unit = {})
-        data class Video(override var onClick: () -> Unit = {})
-        data class Custom(
-            @StringRes override val labelRes: Int,
-            @DrawableRes override val iconRes: Int,
-            @DrawableRes override var checkedIconRes: Int? = null,
-            override var onClick: () -> Unit,
-            val isChecked: (() -> Boolean)? = null,
-            val isEnabled: (() -> Boolean)? = null)
-     ```
-  All buttons, except `Custom`, have a defined behaviour (`isEnabled` and `isChecked` values) and icons. You can only enrich the behaviour of the `onClick` event. Custom buttons are customizable via constructor-provided values. Labels are visible only for buttons in secondary area.
+Sources by priority:
+
+1. `InfobipRtcUiTheme` theme provided in runtime using this function.
+2. `InfobipRtcUi` style provided in xml.
+3. Default `InfobipRtcUi` style defined by InfobipRtcUi library
+
+Final value for every theme attribute is evaluated separately. It means you can define `InfobipRtcUiTheme.incomingCallMessageStyle` in runtime, colors in xml and skip icons. Library will
+use `InfobipRtcUiTheme.incomingCallMessageStyle` you defined in runtime, colors you defined in xml and default icons provided by library itself.
+
+### Call action buttons
+
+To customize order (or presence) of call action buttons use `InfobipRtcUi.inCallButtons(buttons: List<InCallButton>)`. First 3 buttons are visible in main area (half-expanded state of bottom sheet) with HangUp button, rest is visible in full expanded state (secondary buttons). There are these types of buttons available:
+
+```kotlin
+object HangUp // always at the first place, non-editable
+data class Mute(override var onClick: () -> Unit = {})
+data class Speaker(override var onClick: () -> Unit = {})
+data class FlipCam(override var onClick: () -> Unit = {}) // only visible when local video is active
+data class ScreenShare(override var onClick: () -> Unit = {})
+data class Video(override var onClick: () -> Unit = {})
+data class Custom(
+    @StringRes override val labelRes: Int,
+    @DrawableRes override val iconRes: Int,
+    @DrawableRes override var checkedIconRes: Int? = null,
+    override var onClick: () -> Unit,
+    val isChecked: (() -> Boolean)? = null,
+    val isEnabled: (() -> Boolean)? = null
+)
+```
+
+All buttons, except `Custom`, have a defined behaviour (`isEnabled` and `isChecked` values) and icons. You can only enrich the behaviour of the `onClick` event. Custom buttons are customizable via constructor-provided values. Labels are visible only for buttons in secondary area.
+
+### Own call UI
+
+Use a completely new user interface of your own. You can define own `Activity` to handle a call.
+
+```kotlin
+InfobipRtcUi.Builder(context)
+    .withCustomActivity(YourActivity.class)
+    .build()
+```
+
+<details><summary>expand to see Java code</summary>
+<p>
+
+```java
+new InfobipRtcUi.Builder(context)
+    .withCustomActivity(YourActivity.class)
+    .build();
+```
+
+</p>
+</details>
 
   > ### Note:
   > An incoming call push notification will be handled by the `InfobipRtcUi` SDK. To build your own UI, visit the [InfobipRTC wiki page](https://github.com/infobip/infobip-rtc-android/wiki) for all options.
 
-#  Changing localization
-Whole UI provided by InfobipRtcUi is by default localized for English locale, but it can be changed by providing your locale. Call's UI must be recreated to apply new locale.
+# Changing localization
+
+Whole UI provided by InfobipRtcUi is by default localized for the English locale, but it can be changed by providing your own locale. The call's UI must be recreated to apply a new locale.
 
 
 ```kotlin
@@ -342,7 +409,7 @@ InfobipRtcUi.getInstance(context).setLanguage(new Locale("es", "ES"))
 
 # Firebase Messaging Service delegation
 
-Let's assume that you use an FCM to process push-from-native backend and you don't want to migrate all code to use Infobip. There's still some use case where you want to send notifications directly to Firebase. If this is the case, you have your own service that extends FirebaseMessagingService. Infobip SDK also extends the same service and if your service is registered in the manifest, Infobip's service won't be used for message handling (won't be able to receive calls).
+Let's assume that you use an FCM to process push-from-native backend and you don't want to migrate all code to use Infobip. There still can be a use case where you want to send notifications directly to Firebase. If this is the case, you have your own service that extends FirebaseMessagingService. Infobip SDK also extends the same service and if your service is registered in the manifest, Infobip's service won't be used for message handling (won't be able to receive calls).
 
 To solve this issue you need to extend `IncomingCallService` and put your current Firebase implementation there. Mobile Messaging SDK message and token handling is covered by `IncomingCallService`. 
 <mark>Don't forget to register your service</mark> in `Manifest.xml`.
