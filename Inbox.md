@@ -6,7 +6,7 @@ Inbox allows you to communicate with all active mobile users without dependency 
 ## Installing Inbox components
 
 In order to add Inbox module into your application, declare an additional dependency in your application's build.gradle file:
-```java
+```groovy
 dependencies {
     ...
     implementation 'com.infobip:infobip-mobile-messaging-android-inbox-sdk:6.+@aar'
@@ -30,7 +30,26 @@ Mobile Messaging Inbox SDK provides two APIs for fetching messages:
             }
         })
     ```
-    This API is more secure and should be used in production although it requires additional effort to be used. This API requires a securely signed JWT (JSON Web Token encoded in Base64 format) in order to pass authentication on Infobip's server side (See [how to generate JWT](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Inbox-authorization#Example)). In order to enable this API, choose the "JSON Web Token (JWT)" radio button in "Inbox authorization type" section on your [App Profile configuration page](https://portal.infobip.com/apps/mam/profiles).
+  
+<details><summary>expand to see Java code</summary>
+<p>
+
+```java
+MobileInbox.getInstance(this).fetchInbox(
+        "<# token - your JWT in Base64 #>",
+        "<# externalUserId - some user Id #>",
+        null,  // MobileInboxFilterOptions
+        new MobileMessaging.ResultListener<Inbox>() {
+            @Override
+            public void onResult(Result<Inbox, MobileMessagingError> result) {
+            }
+        });
+```
+
+</p>
+</details>
+    
+This API is more secure and should be used in production although it requires additional effort to be used. This API requires a securely signed JWT (JSON Web Token encoded in Base64 format) in order to pass authentication on Infobip's server side (See [how to generate JWT](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Inbox-authorization#Example)). In order to enable this API, choose the "JSON Web Token (JWT)" radio button in "Inbox authorization type" section on your [App Profile configuration page](https://portal.infobip.com/apps/mam/profiles).
 
 - API that does not require user to be authenticated (uses application code based authorization)
     ```kotlin
@@ -42,7 +61,25 @@ Mobile Messaging Inbox SDK provides two APIs for fetching messages:
             }
         })
     ```
-    This API only works for Sandbox App Profiles (make sure you have created a Sandbox App Profile on [Infobip Portal](https://portal.infobip.com/apps/mam/profiles) and should be used only for testing and demo purposes. It has no additional requirements and it's simple to use. In order to enable this API for your App Profile choose the "Application code" radio button in "Inbox authorization type" section on your [App Profile's configuration page](https://portal.infobip.com/apps/mam/profiles).
+
+<details><summary>expand to see Java code</summary>
+<p>
+
+```java
+MobileInbox.getInstance(this).fetchInbox(
+        "<# externalUserId - some user Id #>",
+        null,  // MobileInboxFilterOptions
+        new MobileMessaging.ResultListener<Inbox>() {
+            @Override
+            public void onResult(Result<Inbox, MobileMessagingError> result) {
+            }
+        });
+```
+
+</p>
+</details>
+
+This API only works for Sandbox App Profiles (make sure you have created a Sandbox App Profile on [Infobip Portal](https://portal.infobip.com/apps/mam/profiles) and should be used only for testing and demo purposes. It has no additional requirements and it's simple to use. In order to enable this API for your App Profile choose the "Application code" radio button in "Inbox authorization type" section on your [App Profile's configuration page](https://portal.infobip.com/apps/mam/profiles).
 
 ### Possible errors responses
 
@@ -75,6 +112,30 @@ MobileInbox.getInstance(this).fetchInbox(
         }
     })
 ```
+
+<details><summary>expand to see Java code</summary>
+<p>
+
+```java
+MobileInbox.getInstance(this).fetchInbox(
+    "<# token - your JWT in Base64 #>",
+    "<# externalUserId - some user Id #>",
+    new MobileInboxFilterOptions(),  // filtering options or null
+    new MobileMessaging.ResultListener<Inbox>() {
+        @Override
+        public void onResult(Result<Inbox, MobileMessagingError> result) {
+            if ("UNAUTHORIZED".equals(result.getError().getCode())) {
+                //TODO: I'm pretty sure the JWT token payload is correct here,
+                // it's just the token got expired,
+                // I will call my backend to reissue the fresh token for me and try again.
+            }
+        }
+    }
+);
+```
+
+</p>
+</details>
 
 #### "ACCESS_TOKEN_MISSING"
 
@@ -111,6 +172,38 @@ MobileInbox.getInstance(this).fetchInbox(
         }})
 ```
 
+<details><summary>expand to see Java code</summary>
+<p>
+
+```java
+Date now = new Date();
+Calendar calendar = Calendar.getInstance();
+calendar.set(Calendar.HOUR_OF_DAY, 0);
+calendar.set(Calendar.MINUTE, 0);
+calendar.set(Calendar.SECOND, 0);
+calendar.set(Calendar.MILLISECOND, 0);
+Date startTime = calendar.getTime();
+MobileInboxFilterOptions todaysMessagesFilter = new MobileInboxFilterOptions(startTime, now, null, null);
+MobileInbox.getInstance(this).fetchInbox(
+    "<# token - your JWT in Base64 #>",
+    "<# externalUserId - some user Id #>",
+    todaysMessagesFilter,
+    new MobileMessaging.ResultListener<Inbox>() {
+        @Override
+        public void onResult(Result<Inbox, MobileMessagingError> result) {
+            Inbox inbox = result.getData();
+            // handle error or get inbox data:
+            Log.d("inbox", "Total number of messages " + (inbox != null ? inbox.getCountTotal() : 0));
+            Log.d("inbox", "Total number of unread messages " + (inbox != null ? inbox.getCountUnread() : 0));
+            Log.d("inbox", "Fetched messages " + inbox.getMessages());
+        }
+    }
+);
+```
+
+</p>
+</details>
+
 - filtering by a specific topic can be handy if you have a specific UI/UX approach to separate messages by different topics. By default or in case of `null`, filter by topic is not applied.
 
 ```kotlin
@@ -124,6 +217,27 @@ MobileInbox.getInstance(this).fetchInbox(
             // get messages, message counters from `inbox` or handle `error`
         }})
 ```
+
+<details><summary>expand to see Java code</summary>
+<p>
+
+```java
+MobileInboxFilterOptions promoMessagesFilter = new MobileInboxFilterOptions(null, null, "myPromoTopic", null);
+MobileInbox.getInstance(this).fetchInbox(
+    "<# token - your JWT in Base64 #>",
+    "<# externalUserId - some user Id #>",
+    promoMessagesFilter,
+    new MobileMessaging.ResultListener<Inbox>() {
+        @Override
+        public void onResult(Result<Inbox, MobileMessagingError> result) {
+            // get messages, message counters from `inbox` or handle `error`
+        }
+    }
+);
+```
+
+</p>
+</details>
 
 - limiting the maximum number of messages that will be returned by Infobip server. By default or in case of `null`, server returns 20 messages as maximum. This one together with filtering by `toDateTime` is useful when you need to implement pagination that might help reducing mobile data usage and fetch messages by chunks. For example, the following listing shows how to fetch whole inbox by chunks of 10 messages, one by one, from the most recent to the oldest:
     
@@ -146,6 +260,35 @@ MobileInbox.getInstance(this).fetchInbox(
             }}})
 ```
 
+<details><summary>expand to see Java code</summary>
+<p>
+
+```java
+List<InboxMessage> myMessages = new ArrayList<>();
+long oldestMessageDate = oldestInboxMessage.getSentTimestamp();
+Date toDateTime = new Date(oldestMessageDate);
+MobileInboxFilterOptions chunkMessagesFilter = new MobileInboxFilterOptions(null, toDateTime, null, 10);
+MobileInbox.getInstance(this).fetchInbox(
+    "<# token - your JWT in Base64 #>",
+    "<# externalUserId - some user Id #>",
+    chunkMessagesFilter,
+    new MobileMessaging.ResultListener<Inbox>() {
+        @Override
+        public void onResult(Result<Inbox, MobileMessagingError> result) {
+            if (result.isSuccess()) {
+                List<InboxMessage> inboxMessages = new ArrayList<>();
+                for (InboxMessage message : myMessages) {
+                    inboxMessages.add(message);
+                }
+            }
+        }
+    }
+);
+```
+
+</p>
+</details>
+
 ## Marking Inbox messages as seen/read
 
 You can mark Inbox messages as seen/read using the following API:
@@ -160,3 +303,25 @@ MobileInbox.getInstance(this).setSeen(
                 // retry the call if error occurs
             }}})
 ```
+
+<details><summary>expand to see Java code</summary>
+<p>
+
+```java
+List<String> messageIds = Arrays.asList("<# list of message Ids that you consider as seen by the end user #>");
+MobileInbox.getInstance(this).setSeen(
+    "<# externalUserId - some user Id #>",
+    messageIds,
+    new ResultListener<String[]>() {
+        @Override
+        public void onResult(Result<String[], MobileMessagingError> result) {
+            if (!result.isSuccess()) {
+                // retry the call if error occurs
+            }
+        }
+    }
+);
+```
+
+</p>
+</details>
