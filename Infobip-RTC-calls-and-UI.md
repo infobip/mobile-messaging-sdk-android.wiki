@@ -9,6 +9,7 @@
 - [Quick start guide](#quick-start-guide)
 - [Customizing the calls UI](#customizing-the-calls-ui)
 - [Changing localization](#changing-localization)
+- [Errors mapping](#errors-mapping)
 - [Firebase Messaging Service delegation](#firebase-messaging-service-delegation)
 
 # Intro
@@ -40,6 +41,8 @@ InfobipRtcUi library declares the following [`dangerous`](https://developer.andr
 - [`RECORD_AUDIO`](https://developer.android.com/reference/android/Manifest.permission#RECORD_AUDIO) 
 - [`CAMERA`](https://developer.android.com/reference/android/Manifest.permission#CAMERA)
 - [`POST_NOTIFICATIONS`](https://developer.android.com/reference/android/Manifest.permission#POST_NOTIFICATIONS)
+- [`BLUETOOTH_CONNECT`](https://developer.android.com/reference/android/Manifest.permission#BLUETOOTH_CONNECT)
+- [`READ_PHONE_STATE`](https://developer.android.com/reference/android/Manifest.permission#READ_PHONE_STATE)
 
 Runtime check and request for dangerous permissions is handled by library UI components.
 
@@ -70,7 +73,7 @@ You can find complete list of changes in [migration guide](https://github.com/in
 1. Include the `InfobipRtcUi` dependency
 
     ```gradle
-    implementation ('com.infobip:infobip-rtc-ui:12.1.0') {
+    implementation ('com.infobip:infobip-rtc-ui:12.3.0') {
         transitive = true
     }
     ```
@@ -341,24 +344,58 @@ use `InfobipRtcUiTheme.incomingCallMessageStyle` you defined in runtime, colors 
 
 ### Call action buttons
 
-To customize order (or presence) of call action buttons use `InfobipRtcUi.inCallButtons(buttons: List<InCallButton>)`. First 3 buttons are visible in main area (half-expanded state of bottom sheet) with HangUp button, rest is visible in full expanded state (secondary buttons). There are these types of buttons available:
+To customize order (or presence) of call action buttons use `InfobipRtcUi.setInCallButtons(buttons: List<InCallButton>)`. First 3 buttons are visible in main area (half-expanded state of bottom sheet) with `HangUp` button, rest is visible in full expanded state (secondary buttons). There are these types of buttons available:
 
 ```kotlin
-object HangUp // always at the first place, non-editable
-data class Mute(override var onClick: () -> Unit = {})
-data class Speaker(override var onClick: () -> Unit = {})
-data class FlipCam(override var onClick: () -> Unit = {}) // only visible when local video is active
-data class ScreenShare(override var onClick: () -> Unit = {})
-data class Video(override var onClick: () -> Unit = {})
-data class Custom(
-    @StringRes override val labelRes: Int,
-    @DrawableRes override val iconRes: Int,
-    @DrawableRes override var checkedIconRes: Int? = null,
-    override var onClick: () -> Unit,
-    val isChecked: (() -> Boolean)? = null,
-    val isEnabled: (() -> Boolean)? = null
+sealed class InCallButton(
+   ...
+) {
+   object HangUp: InCallButton() // always at the first place, non-editable
+   data class Mute(override var onClick: () -> Unit = {}): InCallButton()
+   data class Speaker(override var onClick: () -> Unit = {}): InCallButton()
+   data class FlipCam(override var onClick: () -> Unit = {}): InCallButton() // only visible when local video is active
+   data class ScreenShare(override var onClick: () -> Unit = {}): InCallButton()
+   data class Video(override var onClick: () -> Unit = {}): InCallButton()
+   data class Custom(
+      @StringRes override val labelRes: Int,
+      @DrawableRes override val iconRes: Int,
+      @DrawableRes override var checkedIconRes: Int? = null,
+      override var onClick: () -> Unit,
+      val isChecked: (() -> Boolean)? = null,
+      val isEnabled: (() -> Boolean)? = null
+   ): InCallButton()
+}
+
+InfobipRtcUi.getInstance(context).setInCallButtons(
+   listOf(
+      InCallButton.Mute(onClick = {}),
+      InCallButton.Video(onClick = {})
+   )
 )
 ```
+
+<details><summary>expand to see Java code</summary>
+<p>
+
+```java
+import kotlin.Unit;
+
+InCallButton mute = new InCallButton.Mute(() -> {
+   return Unit.INSTANCE;
+});
+InCallButton video = new InCallButton.Mute(() -> {
+   return Unit.INSTANCE;
+});
+List<InCallButton> buttons = new ArrayList<>();
+buttons.add(mute);
+buttons.add(video);
+InfobipRtcUi.getInstance(this).setInCallButtons(buttons);
+```
+
+</p>
+</details>
+
+
 
 All buttons, except `Custom`, have a defined behaviour (`isEnabled` and `isChecked` values) and icons. You can only enrich the behaviour of the `onClick` event. Custom buttons are customizable via constructor-provided values. Labels are visible only for buttons in secondary area.
 
@@ -402,6 +439,56 @@ InfobipRtcUi.getInstance(context).setLanguage(Locale("es", "ES"))
 
 ```java
 InfobipRtcUi.getInstance(context).setLanguage(new Locale("es", "ES"))
+```
+</p>
+</details>
+
+
+# Errors mapping
+
+InfobipRtcUi defines default localised human-readable messages for certain errors, but you can replace default messages with your own messages. Implement `RtcUiCallErrorMapper` interface and 
+provide the implementation into InfobipRtcUi library using `InfobipRtcUi.setErrorMapper(errorMapper: RtcUiCallErrorMapper)` function.
+
+`RtcUiCallErrorMapper` interface contains single function you must implement `fun getMessageForError(error: RtcUiError): String?`. Function provides you `RtcUiError` instance with all error 
+specific data. Based on the error you should return message to be show to the user. If returned message is `null`, empty or blank, it is not shown to the user. This way you can ignore particular 
+errors.
+
+You can find all possible errors defined by InfobipRtcUi library in `RtcUiError.Companion` class. There are also general WebRTC errors defined in [Infobip WebRTC documentation](https://www.infobip.com/docs/essentials/response-status-and-error-codes#webrtc-error-codes).
+
+
+```kotlin
+import com.infobip.webrtc.sdk.api.model.ErrorCode
+import com.infobip.webrtc.ui.model.RtcUiError
+
+InfobipRtcUi.getInstance(context).setErrorMapper(
+   object : RtcUiCallErrorMapper {
+      override fun getMessageForError(error: RtcUiError): String? {
+         return when(error.name){
+            RtcUiError.MISSING_POST_NOTIFICATIONS_PERMISSION.name -> "Missing permission"
+               ...
+            ErrorCode.NORMAL_HANGUP.name -> null //do not show message when it is normal call hangup
+            else -> error.description ?: error.name
+         }
+      }
+   }
+)
+```
+
+
+<details><summary>expand to see Java code</summary>
+<p>
+
+```java
+InfobipRtcUi.getInstance(context).setErrorMapper(error -> {
+   String errorMsg = error.getDescription();
+   if (error.getName().equals(RtcUiError.MISSING_POST_NOTIFICATIONS_PERMISSION.getName())) {
+      errorMsg = "Missing permission";
+   }
+   if (error.getName().equals(ErrorCode.NORMAL_HANGUP.getName())) {
+      errorMsg = null;
+   }
+   return errorMsg;
+});
 ```
 </p>
 </details>

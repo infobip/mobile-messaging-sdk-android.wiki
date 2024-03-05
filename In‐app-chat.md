@@ -60,7 +60,7 @@ In-app chat requires from you a careful setup, both in your mobile app and in yo
 ```groovy
 dependencies {
     ...
-    implementation "com.infobip:infobip-mobile-messaging-android-chat-sdk:11.+@aar"
+    implementation "com.infobip:infobip-mobile-messaging-android-chat-sdk:12.+@aar"
     implementation 'androidx.exifinterface:exifinterface:1.1.0'  // can be any 1.+ version, 1.1.0 is an example
    
     //since version 8.0.0 you need to add following depencies (if you do not have them already)
@@ -1093,7 +1093,7 @@ class InAppChatView {
      * @param data                   contextual data in the form of JSON string
      * @param allMultiThreadStrategy multithread strategy flag, true -> ALL, false -> ACTIVE
      */
-    fun sendContextualMetaData(data: String, allMultiThreadStrategy: Boolean)
+    fun sendContextualData(data: String, allMultiThreadStrategy: Boolean)
 
     /**
      * Navigates a Livechat widget from thread detail back to thread's list destination only in multithread widgets.
@@ -1234,7 +1234,7 @@ chat.sendContextualData("{name: 'Robert'}", true);
 ```
 
 > ### Note:
-> If you use [InAppChat as View](#display-an-in-app-chat-as-view) you must use `InAppChatView` function `public void sendContextualMetaData(@NotNull String data, @NotNull Boolean 
+> If you use [InAppChat as View](#display-an-in-app-chat-as-view) you must use `InAppChatView` function `public void sendContextualData(@NotNull String data, @NotNull Boolean 
 > allMultiThreadStrategy);` to send contextual data.
 
 # Multiple chat threads
