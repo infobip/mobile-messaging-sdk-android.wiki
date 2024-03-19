@@ -8,7 +8,9 @@
 - [Display an In-app chat screen](#display-an-in-app-chat-screen)
 - [Customer's Chat History](#customers-chat-history)
 - [Customize an In-app chat](#customize-an-in-app-chat)
-   - [Dark mode](#dark-mode)
+   - [Android theme](#android-theme)
+   - [Livechat widget theme](#livechat-widget-theme)
+   - [Dark Mode - (Deprecated)](#dark-mode---deprecated)
 - [Handle notification taps](#handle-notification-taps)
 - [In-app chat events](#in-app-chat-events)
 - [Sending attachments](#sending-attachments)
@@ -118,17 +120,23 @@ There is also an option to [depersonalize](https://github.com/infobip/mobile-mes
 
 # Customize an In-app chat
 
+In-app chat consists of native Android views and Livechat widget presented in `WebView`. Navigation toolbar and chat input are done using native Android views. Livechat widget shows messages list. You can customize native Android views and Livechat widget separately. To customize native parts of In-app chat you must provide [Android theme](#android-theme). Read more about Livechat widget customization options in [Livechat widget theme](#livechat-widget-theme) section. Using combination of both, Android theme and Livechat widget theme, you can fully customize In-app chat.
+
+> ### Note:
+> For higher integration flexibility over In-app chat, you can display [In-app chat as view](#display-an-in-app-chat-as-view) and avoid all not necessary native Android views and use only Livechat widget.
+
+## Android theme
+
 Version [8.0.0](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/8.0.0) onwards introduces a new approach to customize the In-app chat with new attributes. Simultaneously, we have deprecated old customization approach while there is still fallback to the old customization attributes if the new ones are not present.
 
 Final value for every customizable attribute is resolved from multiple source-by-source priority. The source with the highest priority defines a final attribute value. If source does not define an attribute value, there is fallback to the source with lower priority.
 
 Sources by priority:
-1. New-approach android theme attribute
-2. Old-approach android theme attribute
-3. [LiveChat widget theme](https://www.infobip.com/docs/live-chat/widget-customization#theme-settings) 
-4. [In-app chat default theme](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-chat-sdk/src/main/res/values/styles.xml)
-
-### Theme
+1. `InAppChatTheme` provided in runtime
+2. New-approach `IB_AppTheme.Chat` android theme attribute defined in xml
+3. Old-approach `IB_AppTheme.Chat` android theme attribute defined in xml
+4. [LiveChat widget theme](https://www.infobip.com/docs/live-chat/widget-customization#theme-settings) 
+5. [In-app chat default theme](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-chat-sdk/src/main/res/values/styles.xml)
 
 To customize the In-app chat you have to define your own custom theme. There are two ways to do that:
 1. In application's `styles.xml` with name `IB_AppTheme.Chat`. The In-app chat offers 4 theme attributes, each to customize separate part/view of the In-app chat screen.
@@ -363,92 +371,33 @@ You can define your own custom theme for the chat view in `styles.xml` and chang
 </p>
 </details>
 
-## Dark Mode
+## Livechat widget theme
 
-Version [8.2.0](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/8.2.0) onwards introduces an option to show the InAppChat with dark colors. Dark mode feature 
-automatically switches from light colors to dark colors without an option to specify the colors explicitly. The InAppChat dark mode feature uses android [Force Dark](https://developer.android.com/develop/ui/views/theming/darktheme#force-dark).
+Version [12.4.0](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/12.4.0) onwards introduces a new option to set Livechat widget theme. Livechat widget themes are defined on the [Live chat widget setup page](https://portal.infobip.com/apps/livechat/widgets) on Infobip Portal. You can define multiple custom themes and customize various widget attributes, read [Livechat documentation](https://www.infobip.com/docs/live-chat/widget-customization) to get information about all possible widget customization options.
 
-> ### Note:
-> Dark mode feature is supported for Android 10 (API 29) and above.
-
-Dark mode feature is disabled by default. To enable dark mode you need to follow these steps:
-
-1. Enable the dark mode and select the dark mode option. There are 3 options available:
-* `DARK_MODE_YES` - force dark colors
-* `DARK_MODE_NO` - force light colors
-* `DARK_MODE_FOLLOW_SYSTEM` - use same colors as system-wide mode
+To set Livechat theme in In-app chat you must:
+1. Define the name and values of your theme(s) in a JSON format, under widget section _Theme_ -> _Advance Customisation_, in Infobip Portal.
+2. Once you know the names of your themes, you can use following function in runtime, and the customisation will automatically be applied:
 
 ```kotlin
-InAppChat.getInstance(context).setDarkMode(InAppChatDarkMode.DARK_MODE_YES)
+InAppChat.getInstance(context).setWidgetTheme("myThemeName")
 ```
 
 <details><summary>expand to see Java code</summary>
 <p>
 
 ```java
-InAppChat.getInstance(context)..setDarkMode(InAppChatDarkMode.DARK_MODE_YES);
+InAppChat.getInstance(context).setWidgetTheme("myThemeName");
 ```
 
 </p>
 </details>
 
-2. If you already use the [InAppChat customization](#customize-an-in-app-chat) feature, you must add two mandatory theme attributes into `IB_AppTheme.Chat`:
+## Dark Mode - (Deprecated)
 
-```xml
-<resources>
-    <style name="IB_AppTheme.Chat">
-      ...
-      <item name="isLightTheme">true</item>
-      <item name="android:forceDarkAllowed">true</item>
-    </style>
-</resources>
-```
-
-3. If you display the InAppChat as [Fragment](#display-an-in-app-chat-as-fragment) or [View](#display-an-in-app-chat-as-view), your activity's theme must similarly include mandatory attributes from 
-   step 2. As we do not have control over your activity, you must toggle activity's night mode using [setLocalNightMode()](https://developer.android.com/reference/androidx/appcompat/app/AppCompatDelegate#setLocalNightMode(int)) for a single activity, or [setDefaultNightMode()](https://developer.android.com/reference/androidx/appcompat/app/AppCompatDelegate#setDefaultNightMode(int)) for an app-wide setup. We've also prepared an `utils` function for a single activity night mode toggle with mappings to our 
-   `InAppChatDarkMode` model.
-
-```kotlin
-class MainActivity: AppCompatActivity(), InAppChatFragment.InAppChatActionBarProvider {
-
-  override fun onCreate(savedInstanceState: Bundle?) {
-    super.onCreate(savedInstanceState)
-    //App-wide night mode toggle
-    AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
-    //Single activity night mode toggle
-    delegate.localNightMode = AppCompatDelegate.MODE_NIGHT_YES
-    //Single activity night mode toggle using InAppChat model
-    DarkModeUtils.setActivityDarkMode(this, InAppChatDarkMode.DARK_MODE_YES)
-  }
-
-}
-```
-
-<details><summary>expand to see Java code</summary>
-<p>
-
-```java
-public class MainActivity extends AppCompatActivity implements InAppChatFragment.InAppChatActionBarProvider {
-
-    @Override
-    protected void onCreate(@Nullable Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        //App-wide night mode toggle
-        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
-        //Single activity night mode toggle
-        getDelegate().setLocalNightMode(AppCompatDelegate.MODE_NIGHT_YES);
-        //Single activity night mode toggle using InAppChat model
-        DarkModeUtils.setActivityDarkMode(this, InAppChatDarkMode.DARK_MODE_YES);
-    }
-    
-}
-```
-
-</p>
-</details>
-
-> ### Note:
-> Dark mode feature is currently offered only on mobile.
+The correct way to deal with dark and light mode is to set [Android theme](#android-theme) together with [Livechat widget theme](#livechat-widget-theme) in run-time, as explained in previous section.
+This means, you are responsible for checking the current system mode, and apply the desired themes. The old way of dealing with dark mode is now deprecated, and its use is not recommended at all. 
+It will be removed in a future release.
 
 # Handle notification taps
 
@@ -887,6 +836,10 @@ class MainActivity: AppCompatActivity() {
         //Useful livechat widget information
       }
 
+      override fun onChatWidgetThemeChanged(widgetThemeName: String) {
+        //Applied widget theme name
+      }
+
     }
 
     //3. Sets InAppChatView.ErrorsHandler to handle InAppChatView errors on your own
@@ -988,6 +941,12 @@ public class MainActivity extends AppCompatActivity {
         public void onChatWidgetInfoUpdated(@NonNull WidgetInfo widgetInfo) {
           //Useful livechat widget information
         }
+
+        @Override
+        public void onChatWidgetThemeChanged(@NonNull String widgetThemeName) {
+            //Applied widget theme name
+        }
+        
       });
 
       //3. Sets your own InAppChatView.ErrorsHandler to handle InAppChatView errors
@@ -1020,7 +979,7 @@ public class MainActivity extends AppCompatActivity {
 
 ### InAppChatView public functions
 
-The `InAppChatView` provides you with options to set a language, create a message with an attachment, send a message draft, send contextual data, and execute internal chat navigation in case you use multiple chat threads.
+The `InAppChatView` provides you with options to set a language, create a message with an attachment, send a message draft, send contextual data, execute internal chat navigation in case you use multiple chat threads and much more.
 
 ```kotlin
 class InAppChatView {
@@ -1112,8 +1071,15 @@ class InAppChatView {
      * @param attachment to create an attachment, use [InAppChatMobileAttachment]'s constructor where you provide attachment's mimeType, base64, and filename
      */
     fun sendChatMessage(message: String?, attachment: InAppChatMobileAttachment? = null)
-    
-    ...
+
+    /**
+     * Set the theme of the Livechat Widget.
+     * You can define widget themes in Live chat widget setup page(https://portal.infobip.com/apps/livechat/widgets) in Infobip Portal, section `Advanced customization`.
+     * Please check widget documentation(https://www.infobip.com/docs/live-chat/widget-customization) for more details.
+     *
+     * @param widgetThemeName unique theme name, empty or blank value is ignored
+     */
+    fun setWidgetTheme(widgetThemeName: String) 
 }
 ```
 
@@ -1127,7 +1093,7 @@ public class InAppChatView {
     public void restartConnection();
     public void stopConnection();
     public void setLanguage(@NotNull Locale locale);
-    public void sendContextualMetaData(@NotNull String data, @NotNull Boolean allMultiThreadStrategy);
+    public void sendContextualData(@NotNull String data, @NotNull Boolean allMultiThreadStrategy);
     public void showThreadList();
     public void sendInputDraft(@NotNull String draft);
     public void sendChatMessage(@Nullable String message);
@@ -1138,8 +1104,7 @@ public class InAppChatView {
     public void setErrorsHandler(@NotNull InAppChatView.ErrorsHandler errorsHandler);
     @NotNull public InAppChatView.ErrorsHandler getErrorsHandler();
     @NotNull public InAppChatView.ErrorsHandler getDefaultErrorsHandler();
-    
-    ...
+    public void setWidgetTheme(@NotNull String widgetThemeName);
 }
 ```
 
