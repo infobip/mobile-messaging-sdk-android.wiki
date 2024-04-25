@@ -45,4 +45,4 @@ Within the example application we offer the `chat` flavour for testing all avail
 
 In order to test the In-app chat in example application follow instructions in In-app chat [quick start guide](https://github.com/infobip/mobile-messaging-sdk-android/wiki/In%E2%80%90app-chat#quick-start-guide).
 
-Our `chat` flavour has different list of options, from the basic ways of presenting the In-app chat (as Activity, Fragment or View), to customising the chat, not forgetting the change of language for the UI, setting light or dark mode, etc. We invite you to play with it and discover everything Livechat has to offer.
+Our `chat` flavour has different list of options, from the basic ways of presenting the In-app chat (as Activity, Fragment or View), to customising the chat, not forgetting the change of language for the UI, etc. We invite you to play with it and discover everything Livechat has to offer.
