@@ -1,3 +1,4 @@
+* [Migration from `12.3.x` to `12.4.x`](#migration-from-123x-to-124x)
 * [Migration from `11.x` to `12.x`](#migration-from-11x-to-12x)
 * [Migration from `11.0.x` to `11.1.x`](#migration-from-110x-to-111x)
 * [Migration from `10.x` to `11.x`](#migration-from-10x-to-11x)
@@ -11,6 +12,20 @@
 * [Migration from `3.x` to `4.x`](#migration-from-3x-to-4x)
 * [Migration from `2.x` to `3.x`](#migration-from-2x-to-3x)
 * [Migration from `1.x` to `2.x`](#migration-from-1x-to-2x)
+
+## Migration from '12.3.x' to '12.4.x'
+
+### Changes for the in-app chat
+
+Version [12.4.0](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/12.4.0) onwards introduces following changes:
+
+- added public function `InAppChatView.EventsListener.onChatWidgetThemeChanged(widgetThemeName)` to detect when Livechat widget theme is changed
+- added public variable `WidgetInfo.themeNames`
+- added public variable `WidgetInfo.multiChannelConversationEnabled`
+- renamed public variable `WidgetInfo.callsAvailable` to `WidgetInfo.callsEnabled`
+- removed public variable `WidgetInfo.language`
+- removed public variable `InAppChatStyle.isIbDefaultTheme`
+- removed public variable `InAppChatToolbarStyle.isIbDefaultTheme`
 
 ## Migration from '11.x' to '12.x'
 
@@ -36,7 +51,6 @@ Version [11.1.0](https://github.com/infobip/mobile-messaging-sdk-android/release
 
 - added public function `InAppChatView.EventsListener.onChatReconnected()` to detect when chat is reconnected
 - removed public variable `InAppChatView.isChatLoaded`.
-
 
 ## Migration from '10.x' to '11.x'
 

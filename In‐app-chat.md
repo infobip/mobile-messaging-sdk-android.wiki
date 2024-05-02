@@ -44,6 +44,7 @@ The In-app chat SDK declares the following as [`dangerous`](https://developer.an
 - [`READ_MEDIA_IMAGES`](https://developer.android.com/reference/android/Manifest.permission#READ_MEDIA_IMAGES)
 - [`READ_MEDIA_VIDEO`](https://developer.android.com/reference/android/Manifest.permission#READ_MEDIA_VIDEO)
 - [`READ_MEDIA_AUDIO`](https://developer.android.com/reference/android/Manifest.permission#READ_MEDIA_AUDIO)
+- [`CAMERA`](https://developer.android.com/reference/android/Manifest.permission#CAMERA)
 
 Runtime check and request for all dangerous permissions is handled by library UI components. There is also one more `normal` permission [`ACCESS_NETWORK_STATE`](https://developer.android.com/reference/android/Manifest.permission#ACCESS_NETWORK_STATE) declared in library.
 
@@ -133,8 +134,8 @@ Final value for every customizable attribute is resolved from multiple source-by
 
 Sources by priority:
 1. `InAppChatTheme` provided in runtime
-2. New-approach `IB_AppTheme.Chat` android theme attribute defined in xml
-3. Old-approach `IB_AppTheme.Chat` android theme attribute defined in xml
+2. New-approach `IB_AppTheme.Chat` android theme attribute defined in xml, with items `ibChatToolbarStyle`, `ibChatAttachmentToolbarStyle`, `ibChatInputStyle` and `ibChatStyle`
+3. Old-approach `IB_AppTheme.Chat` android theme attribute defined in xml, with items `colorPrimary`, `colorPrimaryDark`, `colorControlNormal` and `titleTextColor`
 4. [LiveChat widget theme](https://www.infobip.com/docs/live-chat/widget-customization#theme-settings) 
 5. [In-app chat default theme](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-chat-sdk/src/main/res/values/styles.xml)
 
@@ -1068,8 +1069,11 @@ class InAppChatView {
 
     /**
      * Set the theme of the Livechat Widget.
-     * You can define widget themes in Live chat widget setup page(https://portal.infobip.com/apps/livechat/widgets) in Infobip Portal, section `Advanced customization`.
-     * Please check widget documentation(https://www.infobip.com/docs/live-chat/widget-customization) for more details.
+     * You can define widget themes in <a href="https://portal.infobip.com/apps/livechat/widgets">Live chat widget setup page</a> in Infobip Portal, section `Advanced customization`.
+     * Please check widget <a href="https://www.infobip.com/docs/live-chat/widget-customization">documentation</a> for more details.
+     *
+     * Function allows to change widget theme while chat is shown - in runtime.
+     * If you set widget theme before chat is initialized by [InAppChatView.init] the theme will be used once chat is loaded.
      *
      * @param widgetThemeName unique theme name, empty or blank value is ignored
      */
