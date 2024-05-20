@@ -476,6 +476,7 @@ receive with intents in broadcast receivers:
 | [`UNREAD_MESSAGES_COUNTER_UPDATED`](#unread_messages_counter_updated) | Unread messages count | Triggered when the number of unread messages is changed. |
 | [`CHAT_VIEW_CHANGED`](#chat_view_changed) | InAppChat view name | Triggered when the view in the InAppChat is changed. |
 | [`LIVECHAT_REGISTRATION_ID_UPDATED`](#livechat_registration_id_updated) | Livechat registration id | Triggered when livechat registration id is updated. |
+| [`CHAT_AVAILABILITY_UPDATED`](#chat_availability_updated) | Boolean telling if chat is available | Triggered when chat availability is updated.|
 
 You will need to register a receiver for each event of interest. In your receiver, you will be able to process parameters according to the table above, for example:
 
@@ -577,6 +578,29 @@ override fun onReceive(context: Context, intent: Intent) {
 @Override
 public void onReceive(Context context, Intent intent) {
     String livechatRegistrationId = intent.getStringExtra(BroadcastParameter.EXTRA_LIVECHAT_REGISTRATION_ID);
+}
+```
+
+</p>
+</details>
+
+
+### CHAT_AVAILABILITY_UPDATED
+
+Action name to subscribe to: `org.infobip.mobile.messaging.chat.CHAT_AVAILABILITY_UPDATED`. Receiving event data in BroadcastReceiver:
+
+```kotlin
+override fun onReceive(context: Context, intent: Intent) {
+    val isChatAvailable = intent.getStringExtra(BroadcastParameter.EXTRA_IS_CHAT_AVAILABLE)
+}
+```
+<details><summary>expand to see Java code</summary>
+<p>
+
+```java
+@Override
+public void onReceive(Context context, Intent intent) {
+    String isChatAvailable = intent.getStringExtra(BroadcastParameter.EXTRA_IS_CHAT_AVAILABLE);
 }
 ```
 
