@@ -35,9 +35,12 @@ new NotificationSettings.Builder(this)
     .withDefaultTitle("MyCustomNotificationTitle")
     .build();
 ```
-
 </p>
 </details>
+
+> ### Note:
+> To force custom title and message body for In-App chat notifications please read [Customize notifications](In-app-chat#customize-notifications)
+
 
 ### Notification Icon
 Default notification icon is launcher icon (_R.mipmap.ic_launcher_). Custom icon resource id can also be supplied to overwrite default behavior. If supplied, the icon should follow guidelines described here: https://m2.material.io/design/iconography/system-icons.html#design-principles

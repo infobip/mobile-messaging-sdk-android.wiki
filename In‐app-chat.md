@@ -13,6 +13,7 @@
 - [Customize an In-app chat](#customize-an-in-app-chat)
    - [Android theme](#android-theme)
    - [Livechat widget theme](#livechat-widget-theme)
+- [Customize notifications](#customize-notifications)
 - [Handle notification taps](#handle-notification-taps)
 - [In-app chat events](#in-app-chat-events)
 - [Attachments](#attachments)
@@ -1311,6 +1312,28 @@ InAppChat.getInstance(context).setWidgetTheme("myThemeName")
 InAppChat.getInstance(context).setWidgetTheme("myThemeName");
 ```
 
+</p>
+</details>
+
+# Customize notifications
+
+Set title and message body in in-app chat notifications and override default values.
+Default value for title is `Chat message`.
+Default value for body is original message content from push notification.
+To use default values again you have to set `setChatPushTitle(null)` and `setChatPushBody(null)`.
+
+
+```kotlin
+InAppChat.getInstance(context).setChatPushTitle("Custom chat push title")
+InAppChat.getInstance(context).setChatPushBody("Custom chat push body")
+```
+<details><summary>expand to see Java code</summary>
+<p>
+
+```java
+InAppChat.getInstance(context).setChatPushTitle("Custom chat push title");
+InAppChat.getInstance(context).setChatPushBody("Custom chat push body");
+```
 </p>
 </details>
 
