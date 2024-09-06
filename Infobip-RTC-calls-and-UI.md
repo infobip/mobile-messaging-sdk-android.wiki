@@ -496,13 +496,21 @@ InfobipRtcUi.getInstance(context).setErrorMapper(error -> {
 
 # Firebase Messaging Service delegation
 
-Let's assume that you use an FCM to process push-from-native backend and you don't want to migrate all code to use Infobip. There still can be a use case where you want to send notifications directly to Firebase. If this is the case, you have your own service that extends FirebaseMessagingService. Infobip SDK also extends the same service and if your service is registered in the manifest, Infobip's service won't be used for message handling (won't be able to receive calls).
+Let's assume that you use an FCM to process push-from-native backend and you don't want to migrate all code to use Infobip. There still can be a use case where you want to send notifications directly to Firebase. In that case, you have your own service that extends `FirebaseMessagingService`. Infobip SDK also extends the same service and if your service is registered in the manifest, Infobip's service won't be used for message handling (won't be able to receive calls).
 
-To solve this issue you need to extend `IncomingCallService` and put your current Firebase implementation there. Mobile Messaging SDK message and token handling is covered by `IncomingCallService`. 
-<mark>Don't forget to register your service</mark> in `Manifest.xml`.
+We provide `InfobipRtcUiFirebaseService` to solve this issue. You have 2 options:
+1. Inherit from the service - it is easier, faster and more error-prone way.
+2. Use service's static functions - it provides you full control over Firebase's `RemoteMessage` handling, but it is your responsibility to integrate it in proper way to make calls working.
+
+### Inherit form `InfobipRtcUiFirebaseService`
+
+Inherit from our `InfobipRtcUiFirebaseService` and put your Firebase implementation into delegates methods you must override. [Message delegation to Mobile Messaging SDK](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-can-I-achieve-handling-by-Infobip's-Firebase-and-my-Firebase-messaging-service%3F) and token handling is covered. <b>Don't forget to register your service</b> in `Manifest.xml`.
 
 ```kotlin
-class YourIncomingCallService : IncomingCallService() {
+import com.google.firebase.messaging.RemoteMessage
+import com.infobip.webrtc.ui.service.InfobipRtcUiFirebaseService
+
+class YourFirebaseService : InfobipRtcUiFirebaseService() {
     override fun onMessageReceivedDelegate(message: RemoteMessage) {
         // process non-Infobip notifications here
         // TODO your code
@@ -518,7 +526,10 @@ class YourIncomingCallService : IncomingCallService() {
 <p>
 
 ```java
-class YourIncomingCallService extends IncomingCallService {
+import com.google.firebase.messaging.RemoteMessage;
+import com.infobip.webrtc.ui.service.InfobipRtcUiFirebaseService;
+
+class YourFirebaseService extends InfobipRtcUiFirebaseService {
    @Override
    void onMessageReceivedDelegate(RemoteMessage message) {
       // process non-Infobip notifications here
@@ -536,9 +547,91 @@ class YourIncomingCallService extends IncomingCallService {
 </details>
 
 
+Declare service inside your `AndroidManifest.xml`.
 ```xml
 <service
-        android:name=".YourIncomingCallService"
+        android:name=".YourFirebaseService"
+        android:exported="false">
+   <intent-filter>
+      <action android:name="com.google.firebase.MESSAGING_EVENT" />
+   </intent-filter>
+</service>
+```
+
+### Use `InfobipRtcUiFirebaseService`'s static functions
+
+There are cases when you need full control over message handling and cannot inherit from our service. Both [Mobile Messaging SDK](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-can-I-achieve-handling-by-Infobip's-Firebase-and-my-Firebase-messaging-service%3F) and InfobipRtcUi SDK provides public functions you are supposed to use. <b>It is your responsibility to call them in correct places</b> to achieve expected behaviour. Without proper integration:
+- Mobile Messaging SDK will not process push notifications
+- InfobipRtcUi SDK will not receive incoming calls
+
+```kotlin
+import com.google.firebase.messaging.FirebaseMessagingService
+import com.google.firebase.messaging.RemoteMessage
+
+class YourFirebaseService : FirebaseMessagingService() {
+   override fun onMessageReceived(remoteMessage: RemoteMessage) {
+      super.onMessageReceived(remoteMessage)
+      if (MobileMessagingFirebaseService.onMessageReceived(this, remoteMessage)) {
+         return
+      }
+      if (InfobipRtcUiFirebaseService.onMessageReceived(this, remoteMessage)) {
+         return
+      }
+      // process non-Infobip notifications here
+      // TODO your code
+   }
+
+   override fun onNewToken(token: String) {
+      super.onNewToken(token)
+      MobileMessagingFirebaseService.onNewToken(this, token)
+      InfobipRtcUiFirebaseService.onNewToken(this, token)
+      // process Firebase token here
+      // TODO your code
+   }
+}
+```
+
+<details><summary>expand to see Java code</summary>
+<p>
+
+```java
+import com.google.firebase.messaging.FirebaseMessagingService;
+import com.google.firebase.messaging.RemoteMessage;
+
+class YourFirebaseService extends FirebaseMessagingService {
+   @Override
+   public void onMessageReceived(@NonNull RemoteMessage remoteMessage) {
+      super.onMessageReceived(remoteMessage);
+      if (MobileMessagingFirebaseService.onMessageReceived(this, remoteMessage)) {
+         //remoteMessage belongs to Mobile Messaging SDK and was handled
+         return;
+      }
+      if (InfobipRtcUiFirebaseService.onMessageReceived(this, remoteMessage)) { 
+         //remoteMessage belongs to InfobipRtcUi SDK and was handled
+         return;
+      }
+      // process non-Infobip notifications here
+      // TODO your code
+   }
+
+   @Override
+   public void onNewToken(@NonNull String token) {
+      super.onNewToken(s);
+      MobileMessagingFirebaseService.onNewToken(this, token);
+      InfobipRtcUiFirebaseService.onNewToken(this, token);
+      // process Firebase token here
+      // TODO your code
+   }
+}
+```
+
+</p>
+</details>
+
+Declare service inside your `AndroidManifest.xml`.
+```xml
+<service
+        android:name=".YourFirebaseService"
         android:exported="false">
    <intent-filter>
       <action android:name="com.google.firebase.MESSAGING_EVENT" />
