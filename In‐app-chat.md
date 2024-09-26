@@ -16,6 +16,8 @@
 - [Customize notifications](#customize-notifications)
 - [Handle notification taps](#handle-notification-taps)
 - [In-app chat events](#in-app-chat-events)
+    - [Chat runtime events](#chat-runtime-events)
+    - [Broadcast events](#broadcast-events)
 - [Attachments](#attachments)
     - [Sending](#sending)
     - [Supported types](#supported-types)
@@ -230,7 +232,7 @@ public class MainActivity extends AppCompatActivity implements InAppChatFragment
 
 ### Full ownership
 
-Full code of example integration of `InAppChatFragment` can be checked in the [ChatExample application](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-demo/src/chat/java/org/infobip/mobile/messaging/demo/InAppChatFragmentDemoFragment.java).
+Full code of example integration of `InAppChatFragment` can be checked in the [ChatExample application](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-demo/src/chatCommon/java/org/infobip/mobile/messaging/demo/InAppChatFragmentDemoFragment.java).
 
 Version [12.8.0](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/12.8.0) onwards introduces many new public properties and functions in `InAppChatFragment` class.
 You can control visibility of navigation toolbar and message input. You can decide to hide it if you want to implement custom replacement. Although you have a full control over the chat screen 
@@ -300,6 +302,13 @@ class MainActivity: AppCompatActivity() {
              * @param widgetThemeName name of the applied theme
              */
             override fun onChatWidgetThemeChanged(widgetThemeName: String) {}
+
+            /**
+             * Chat message has been received.
+             *
+             * @param rawMessage raw message received by the chat
+             */
+            override fun onChatRawMessageReceived(rawMessage: String) {}
 
             /**
              * Called when attachment from chat has been interacted.
@@ -433,6 +442,14 @@ class MainActivity extends AppCompatActivity {
             public void onChatWidgetThemeChanged(@NonNull String widgetThemeName) {}
 
             /**
+             * Chat message has been received.
+             *
+             * @param rawMessage raw message received by the chat
+             */
+            @Override
+            public void onChatRawMessageReceived(@NonNull String rawMessage) {}
+
+            /**
              * Called when attachment from chat has been interacted.
              *
              * It allows you to handle attachment preview on your own. Return true if you handled attachment preview.
@@ -505,8 +522,9 @@ class InAppChatFragment {
 
     /**
      * [InAppChatFragment] events listener allows you to listen to chat related events.
+     * Your in-app chat events listener set using [InAppChat.setEventsListener] is used as initial default value.
      */
-    var eventsListener: InAppChatFragment.EventsListener? = null
+    var eventsListener: InAppChatFragment.EventsListener? = InAppChat.getInstance(context).eventsListener
 
     /**
      * Allows you to set custom [InAppChatFragment.ErrorsHandler] handler to process chat errors on your own.
@@ -672,6 +690,9 @@ public class InAppChatFragment {
 </details>
 
 ## Display an in-app chat as view
+
+Full code of example integration of `InAppChatView` can be checked in the [ChatExample application](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-demo/src/chatCommon/java/org/infobip/mobile/messaging/demo/InAppChatViewDemoFragment.java).
+
 Version [8.0.0](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/8.0.0) onwards introduces an `InAppChatView` which you can embed into your Activity or Fragment. It allows you to use the InAppChat with your custom-made toolbar, message input, and whatever you wish to have in the chat screen. To customize the `InAppChatView` see the [chat style](#chat-style) section. Although you have a full control over the chat screen content, there are mandatory set-up steps you have to follow:
 
 1. Add the `InAppChatView` into your layout.
@@ -758,6 +779,10 @@ class MainActivity: AppCompatActivity() {
 
       override fun onChatWidgetThemeChanged(widgetThemeName: String) {
         //Applied widget theme name
+      }
+
+      override fun onChatRawMessageReceived(rawMessage: String) { 
+        //You can use raw message for further processing on your side
       }
 
     }
@@ -865,6 +890,11 @@ public class MainActivity extends AppCompatActivity {
         @Override
         public void onChatWidgetThemeChanged(@NonNull String widgetThemeName) {
             //Applied widget theme name
+        }
+
+        @Override
+        public void onChatRawMessageReceived(@NonNull String rawMessage) {
+            //You can use raw message for further processing on your side
         }
         
       });
@@ -1410,6 +1440,29 @@ Message message = Message.createFrom(intent);
 
 # In-app chat events
 
+## Chat runtime events
+
+In-app chat SDK provides you multiple useful chat related events. Based on the approach you use to display a chat, there are different ways to subscribe for chat events. 
+If you display chat:
+- as [`InAppChatScreen`](#display-an-in-app-chat-screen) or `InAppChatFragment` with [assisted approach](#assisted-approach), you can observe the events using [`InAppChatEventsListener`](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-chat-sdk/src/main/java/org/infobip/mobile/messaging/chat/view/InAppChatEventsListener.kt) interface:
+  ```kotlin
+  InAppChat.getInstance(context).setEventsListener(InAppChatEventsListener)
+  ```
+- as `InAppChatFragment` with [full ownership approach](#full-ownership), you can observe the events using [`InAppChatFragment.EventsListener`](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-chat-sdk/src/main/java/org/infobip/mobile/messaging/chat/view/InAppChatFragment.kt#L83-L105) interface:
+  ```kotlin
+  InAppChatFragment.eventsListener = object : InAppChatFragment.EventsListener {
+    //TODO override interface callbacks
+  }
+  ```
+- as [`InAppChatView`](#display-an-in-app-chat-as-view), you can observe the events using [`InAppChatView.EventsListener`](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-chat-sdk/src/main/java/org/infobip/mobile/messaging/chat/view/InAppChatView.kt#L53-L58) interface:
+  ```kotlin
+  InAppChatView.eventsListener = object : InAppChatView.EventsListener {
+    //TODO override interface callbacks
+  }
+  ```
+  
+## Broadcast events
+
 The In-app chat library supports all [core SDK library events](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Library-events) plus the following chat-specific events, which you can 
 receive with intents in broadcast receivers:
 
@@ -1448,13 +1501,13 @@ LocalBroadcastManager.getInstance(context).registerReceiver(eventReceiver, new I
 </p>
 </details>
 
-## Examples
+### Examples
 
-### CHAT_CONFIGURATION_SYNCED
+#### CHAT_CONFIGURATION_SYNCED
 
 Action name to subscribe to: `org.infobip.mobile.messaging.chat.CHAT_CONFIGURATION_SYNCED`.
 
-### UNREAD_MESSAGES_COUNTER_UPDATED
+#### UNREAD_MESSAGES_COUNTER_UPDATED
 
 Action name to subscribe to: `org.infobip.mobile.messaging.chat.UNREAD_MESSAGES_COUNTER_UPDATED`. Receiving event data in BroadcastReceiver:
 
@@ -1476,7 +1529,7 @@ public void onReceive(Context context, Intent intent) {
 </p>
 </details>
 
-### CHAT_VIEW_CHANGED
+#### CHAT_VIEW_CHANGED
 
 Action name to subscribe to: `org.infobip.mobile.messaging.chat.CHAT_VIEW_CHANGED`. Receiving event data in BroadcastReceiver:
 
@@ -1505,7 +1558,7 @@ Supported InAppChat `view` values:
 LOADING, THREAD_LIST, LOADING_THREAD, THREAD, CLOSED_THREAD, SINGLE_MODE_THREAD
 ```
 
-### LIVECHAT_REGISTRATION_ID_UPDATED
+#### LIVECHAT_REGISTRATION_ID_UPDATED
 
 Action name to subscribe to: `org.infobip.mobile.messaging.chat.LIVECHAT_REGISTRATION_ID_UPDATED`. Receiving event data in BroadcastReceiver:
 
@@ -1527,8 +1580,7 @@ public void onReceive(Context context, Intent intent) {
 </p>
 </details>
 
-
-### CHAT_AVAILABILITY_UPDATED
+#### CHAT_AVAILABILITY_UPDATED
 
 Action name to subscribe to: `org.infobip.mobile.messaging.chat.CHAT_AVAILABILITY_UPDATED`. Receiving event data in BroadcastReceiver:
 
