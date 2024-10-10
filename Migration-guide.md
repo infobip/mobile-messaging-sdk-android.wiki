@@ -1,3 +1,4 @@
+* [Migration from `12.x.x` to `13.x.x`](#migration-from-123x-to-124x)
 * [Migration from `12.3.x` to `12.4.x`](#migration-from-123x-to-124x)
 * [Migration from `11.x` to `12.x`](#migration-from-11x-to-12x)
 * [Migration from `11.0.x` to `11.1.x`](#migration-from-110x-to-111x)
@@ -12,6 +13,27 @@
 * [Migration from `3.x` to `4.x`](#migration-from-3x-to-4x)
 * [Migration from `2.x` to `3.x`](#migration-from-2x-to-3x)
 * [Migration from `1.x` to `2.x`](#migration-from-1x-to-2x)
+
+## Migration from '12.x.x' to '13.x.x'
+
+### Introduction of Android 15
+Since this version, we provide support for Android 15:
+* compileSdkVersion was changed from 34 to 35
+* targetSdkVersion was changed from 34 to 35
+
+### Deprecated Geofencing feature
+> ### **Notice!**
+> Geofencing feature is **DEPRECATED** and not supported from SDK version [13.0.0](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/13.0.0) onwards.
+
+Since Geofencing feature is deprecated, you might have geo messages table remain on devices database (if you used this feature). To remove the table, you can implement the following code:
+```SQL
+    SQLiteDatabase db = this.getWritableDatabase();
+    db.execSQL("DROP TABLE IF EXISTS geo_messages");
+```
+
+Scheduled jobs for Geofencing are removed from the system and no longer supported:
+* GEO_TRANSITION_JOB_ID
+* GEO_CONSISTENCY_JOB_ID
 
 ## Migration from '12.3.x' to '12.4.x'
 

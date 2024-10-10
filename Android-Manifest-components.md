@@ -75,7 +75,7 @@ All required components are included into library manifest and manifest merger s
 </manifest>
 ```
 
-# Geo
+# ~~Geo~~ (Deprecated)
 ```xml  
 <manifest>
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />

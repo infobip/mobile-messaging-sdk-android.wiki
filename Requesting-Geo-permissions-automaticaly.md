@@ -1,3 +1,8 @@
+> ### **Notice!**
+> Geofencing feature is **DEPRECATED** and not supported from SDK version [13.0.0](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/13.0.0) onwards.
+
+
+## DEPRECATED
 Starting from [6.1.0](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/6.1.0) version process of requesting permissions for Geofencing feature could be easier. Mobile Messaging SDK could request permissions automatically for you.
 
 ## How it works

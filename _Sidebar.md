@@ -16,7 +16,7 @@
   - [In-app notifications](In-app-notifications)
 * [Inbox](Inbox)
   - [Inbox authorization](Inbox-authorization)
-* [Geofencing API](Geofencing-API)
+* [~~Geofencing API~~ - DEPRECATED](Geofencing-API)
 * [Android Manifest components](Android-Manifest-components)
 * [Privacy settings](Privacy-settings)
 * [In-app chat](In‐app-chat)
