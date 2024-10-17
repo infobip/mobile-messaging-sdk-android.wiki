@@ -4,9 +4,9 @@ For `5.x` version - [Example Application Guide 5.x](Example-application-guide-5.
 
 ## Prepare application configuration in portal
 As the first step, you will need to have a [Mobile Messaging application profile](https://www.infobip.com/docs/mobile-app-messaging/getting-started#create-and-enable-a-mobile-application-profile) set up in [Infobip Portal](https://portal.infobip.com/push/applications) for your account with push registration enabled. If you already have it, then you can skip this section, otherwise:
-1. Prepare your [Firebase Cloud Messaging](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Firebase-Cloud-Messaging-(FCM-HTTP-v1-API)) to get `google-services.json` file and Server API Key.
+1. Prepare your [Firebase Cloud Messaging](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Firebase-Cloud-Messaging-(FCM-HTTP-v1-API)) to get `google-services.json` file and Private Key JSON file.
 2. Prepare your Infobip account to get your `application code`:
-    1. [Create new application](https://www.infobip.com/docs/mobile-app-messaging/create-mobile-application-profile) on Infobip portal.
+    1. [Create new application](https://www.infobip.com/docs/mobile-app-messaging/getting-started#create-and-enable-a-mobile-application-profile) on Infobip portal.
     2. Navigate to your Application where you will get the `application code`.
     3. Mark the "Available on Android" checkbox.
     4. Upload previously obtained Google Private Key JSON file.

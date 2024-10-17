@@ -16,7 +16,7 @@ Check latest version [here](https://github.com/infobip/mobile-messaging-sdk-andr
 
 ## Fetching Inbox messages
 
-Inbox messages can be fetched _only_ by personalized users (learn more about personalization [here](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Users-and-installations#personalization-phone-numbers-emails-and-external-user-id)). It is important to mention that only personalization by External User Id is supported, however, since this Id can be any meaningful string, you can specify a unique users Phone number or Email as an External User Id but keep in mind that this is the case-sensitive data.
+Inbox messages can be fetched _only_ by personalized users (learn more about personalization [here](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Users-and-installations#personalization-external-user-id-emails-and-phone-numbers)). It is important to mention that only personalization by External User Id is supported, however, since this Id can be any meaningful string, you can specify a unique users Phone number or Email as an External User Id but keep in mind that this is the case-sensitive data.
 
 Mobile Messaging Inbox SDK provides two APIs for fetching messages:
 - API that requires user to be authenticated (uses access token based authorization)
@@ -79,7 +79,7 @@ MobileInbox.getInstance(this).fetchInbox(
 </p>
 </details>
 
-This API only works for Sandbox App Profiles (make sure you have created a Sandbox App Profile on [Infobip Portal](https://portal.infobip.com/apps/mam/profiles) and should be used only for testing and demo purposes. It has no additional requirements and it's simple to use. In order to enable this API for your App Profile choose the "Application code" radio button in "Inbox authorization type" section on your [App Profile's configuration page](https://portal.infobip.com/apps/mam/profiles).
+This API only works for Sandbox App Profiles (make sure you have created a Sandbox App Profile on [Infobip Portal](https://portal.infobip.com/apps/mam/profiles)) and should be used only for testing and demo purposes. It has no additional requirements and it's simple to use. In order to enable this API for your App Profile choose the "Application code" radio button in "Inbox authorization type" section on your [App Profile's configuration page](https://portal.infobip.com/apps/mam/profiles).
 
 ### Possible errors responses
 
@@ -152,10 +152,10 @@ You can specify the following filtering options to fetch Inbox messages:
 ```kotlin
 val now = Date()
 val calendar = Calendar.getInstance()
-calendar.set(Calendar.HOUR_OF_DAY, 0);
-calendar.set(Calendar.MINUTE, 0);
-calendar.set(Calendar.SECOND, 0);
-calendar.set(Calendar.MILLISECOND, 0);
+calendar.set(Calendar.HOUR_OF_DAY, 0)
+calendar.set(Calendar.MINUTE, 0)
+calendar.set(Calendar.SECOND, 0)
+calendar.set(Calendar.MILLISECOND, 0)
 val startTime = calendar.time
 val todaysMessagesFilter = MobileInboxFilterOptions(startTime, now, null, null)
 MobileInbox.getInstance(this).fetchInbox(

@@ -6,7 +6,7 @@ For `6.x` version - [Example Application Guide](Example-application-guide)
 As the first step, you will need to have an Application with Push enabled set up in Infobip Portal for your account. If you already have it, then you can skip this section, otherwise:
 1. Prepare your [Cloud Messaging credentials](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Firebase-Cloud-Messaging) to get Sender ID and Server API Key.
 2. Prepare your Infobip account (https://portal.infobip.com/push/applications) to get your Application Code:
-    1. [Create new application](https://www.infobip.com/docs/mobile-app-messaging/create-mobile-application-profile) on Infobip Push portal.
+    1. [Create new application](https://www.infobip.com/docs/mobile-app-messaging/getting-started#create-and-enable-a-mobile-application-profile) on Infobip Push portal.
     2. Navigate to your Application where you will get the Application Code.
     3. Mark the "Available on Android" checkbox.
     4. Insert previously obtained FCM Server Key (Server API Key).

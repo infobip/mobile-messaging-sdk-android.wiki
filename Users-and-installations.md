@@ -1,11 +1,12 @@
 ## Table of contents
 - [Terminology](#terminology)
 - [Installation](#installation)
+  * [How to find a specific installation on Infobip portal](#how-to-find-a-specific-installation-on-infobip-portal)
   * [Enabling/disabling push registration](#enablingdisabling-push-registration)
   * [Setting installation as primary](#setting-installation-as-primary)
   * [Custom attributes](#custom-attributes)
 - [User](#user)
-  * [Personalization: phone numbers, emails and external user ID](#personalization-phone-numbers-emails-and-external-user-id)
+  * [Personalization: external user ID, emails and phone numbers](#personalization-external-user-id-emails-and-phone-numbers)
     + [External User ID](#external-user-id)
     + [Depersonalization](#depersonalization)
     + [Personalize with force depersonalization](#personalize-with-force-depersonalization)
@@ -20,13 +21,13 @@ Mobile Messaging SDK employs specific terms in order to address different type o
 
 <center><img src="images/UserAndInstallation.png" alt="Seaching for user profile"></center>
 
-* `Installation` is a specific installation of your application. You can see it as `Mobile App Messaging (Push Notifications)` destination under "Contact Information" tab of a user profile. A single user can have zero or more installations of different applications. You can change some specific settings of each installation of a user, add `Custom attributes` to it or do a remote `Logout` of a specific installation.
+* `Installation` is a specific installation of your application. Each application installation on a device receives unique installation ID - `pushRegistrationId`. `pushRegistrationId` is a permanent ID assigned to the app once it’s launched up until the moment it’s uninstalled from the device. In this documentation, the terms 'installation' and 'push registration' are used interchangeably and denote the same concept. You can see it as `Mobile App Messaging (Push Notifications)` destination under `Contact Information` tab of a user profile. A single user can have zero or more installations of different applications. You can change some specific settings of each installation of a user, add `Custom attributes` to it or do a remote `Logout` of a specific installation.
 * `User` represents a single person profile with `Standard attributes`, `Custom attributes` and `Tags` which you can set via the SDK.
 
 Both user and installation objects are initialized once Mobile Messaging SDK is successfully started.
 
 ## Installation
-`Installation` is a specific installation (or instance) of your application on a user's device. One user can have multiple installations.
+`Installation` is a specific installation (or instance) of your application on a user's device. Standard attributes and their descriptions are available in [docs](https://www.infobip.com/docs/mobile-app-messaging/mobile-audience-profiling#application-install-default-system-data-and-standard-attributes), code - [Installation](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-sdk/src/main/java/org/infobip/mobile/messaging/Installation.java#L45). One user can have multiple installations. 
 You can get current installation details from server:
 ```kotlin
 MobileMessaging.getInstance(context).fetchInstallation(object : ResultListener<Installation>() {
@@ -65,6 +66,10 @@ List<Installation> installations = user.getInstallations();
 
 </p>
 </details>
+
+### How to find a specific installation on Infobip Portal
+Infobip creates an empty user profile as soon as device registers on the platform. Afterwards you should be able to find this user profile at [Infobip Portal](https://portal.infobip.com/people/people) using for example `pushRegistrationId` (or other attributes, such as phone number, in case the installation was personalized) provided via the SDK:
+<center><img src="images/SearchPerson.png" alt="Searching for user profile"></center>
 
 ### Enabling/disabling push registration
 You can temporarily "disable" your installation if you don't want to receive push notifications:
@@ -208,54 +213,30 @@ MobileMessaging.getInstance(context).fetchUser(new MobileMessaging.ResultListene
 </p>
 </details>
 
-### Personalization: phone numbers, emails and external user ID
-Each user can have `Phone numbers`, `Emails` and `External user ID`. These fields are unique identifiers of a user profile on Infobip platform and provide capability to **personalize** any app installation with a user profile. The platform provides data grouping functions based on these parameters. For example, if two installations of a particular app will try to save the same `Phone number`, then both of them will be collected under a single user. `Phone number`, `Email` and `External user ID` are also widely used when targeting users with messages across different channels via Infobip platform.
+### Personalization: external user ID, emails and phone numbers
+Each user can have `External user ID`, `Emails` and `Phone numbers`. These fields are unique identifiers of a user profile on Infobip platform and provide capability to **personalize** any app installation with a user profile. The platform provides data grouping functions based on these parameters. For example, if two installations of a particular app will try to save the same `External user ID`, then both of them will be collected under a single user. `Phone number`, `Email` and `External user ID` are also widely used when targeting users with messages across different channels via Infobip platform.
 
 Following restrictions apply:
 
-* Phone number: string, https://en.wikipedia.org/wiki/E.164, i.e. `"79210000000"`)
-* Email: string, format described in https://tools.ietf.org/html/rfc2822, i.e. `"user@mail.com"`)
 * External User Id: any string, except any form of "null", "Null", "NULL" etc are not supported and would be considered as JSON ```null```
+* Phone number: string, https://en.wikipedia.org/wiki/E.164, i.e. `"38516419710"`)
+* Email: string, format described in https://tools.ietf.org/html/rfc2822, i.e. `"user@mail.com"`)
 
-```kotlin
-val user = User()
-user.phones = HashSet(listOf("79210000000"))
-user.emails = HashSet(listOf("john.doe@infobip.com"))
-user.externalUserId = "ExternalId"
-MobileMessaging.getInstance(context).saveUser(user, object: MobileMessaging.ResultListener<User>() {
-    override fun onResult(result:Result<User, MobileMessagingError>) {
-                    
-    }
-})
-```
-<details><summary>expand to see Java code</summary>
-<p>
-
-```java
-User user = new User();
-user.setPhones(new HashSet<>(Arrays.asList("79210000000"));
-user.setEmails(new HashSet<>(Arrays.asList("john.doe@infobip.com"));
-user.setExternalUserId("ExternalId");
-
-MobileMessaging.getInstance(context).saveUser(user, new MobileMessaging.ResultListener<User>() {
-    @Override
-    public void onResult(Result<User, MobileMessagingError> result) {
-
-    }
-});
-```
-
-</p>
-</details>
-
-Please note that `saveUser()` may return a `USER_MERGE_INTERRUPTED` error if you have provided an already existing Phone number, Email, or External User Id that are already taken by another existing user profile. In other words, that particular phone/email/externalUserId is a unique identifier of an already existing user, different from the one that this installation is currently personalized with. You can find more details about this, and other possible errors at [Server errors](Server-errors). If you wish to personalize the app installation with another existing user, that is, merge current user with another one, please use our Personalize API:
+It is also possible to set User attributes on personalization using UserAttributes. It will override any existing values, so use carefully.
 
 ```kotlin
 val userIdentity = UserIdentity()
-userIdentity.phones = HashSet(listOf("79210000000"))
-userIdentity.emails = HashSet(listOf("john.doe@infobip.com"))
 userIdentity.externalUserId = "ExternalId"
-MobileMessaging.getInstance(context).personalize(userIdentity, null, object:ResultListener<User>() {
+// OR
+// userIdentity.phones = HashSet(listOf("38516419710"))
+// userIdentity.emails = HashSet(listOf("john.doe@infobip.com"))
+val userAttributes = UserAttributes()
+//replaces existing values set to the person with provided ones
+userAttributes.firstName = "John"
+userAttributes.lastName = "Doe"
+userAttributes.gender = UserAttributes.Gender.Male
+userAttributes.birthday = SimpleDateFormat("yyyy-MM-dd").parse("1968-02-10")
+MobileMessaging.getInstance(context).personalize(userIdentity, userAttributes, object:ResultListener<User>() {
     override fun onResult(result:Result<User, MobileMessagingError>) {
     
     }
@@ -266,17 +247,23 @@ MobileMessaging.getInstance(context).personalize(userIdentity, null, object:Resu
 
 ```java
 UserIdentity userIdentity = new UserIdentity();
-userIdentity.setPhones(new HashSet<>(Arrays.asList("79210000000"));
-userIdentity.setEmails(new HashSet<>(Arrays.asList("john.doe@infobip.com"));
 userIdentity.setExternalUserId("ExternalId");
-MobileMessaging.getInstance(context).personalize(userIdentity, null, new ResultListener<User>() {
+// OR
+// userIdentity.setPhones(new HashSet<>(Arrays.asList("38516419710"));
+// userIdentity.setEmails(new HashSet<>(Arrays.asList("john.doe@infobip.com"));
+UserAttributes userAttributes = new UserAttributes();
+//replaces existing values set to the person with provided ones
+userAttributes.setFirstName("John");
+userAttributes.setLastName("Doe");
+userAttributes.setGender(User.Gender.Male);
+userAttributes.setBirthday(new SimpleDateFormat("yyyy-MM-dd").parse("1968-02-10"));
+MobileMessaging.getInstance(context).personalize(userIdentity, userAttributes, new ResultListener<User>() {
     @Override
     public void onResult(Result<User, MobileMessagingError> result) {
         
     }
 });
 ```
-
 </p>
 </details>
 
@@ -307,7 +294,7 @@ MobileMessaging.getInstance(context).depersonalize(new ResultListener<SuccessPen
 </p>
 </details>
 
-You also can depersonalize any installation that is personalized with the current user:
+You also can depersonalize any installation that is personalized with the current user (perform remote logout):
 ```kotlin
 val pushRegId: String = < push reg id of another installation of user >
 MobileMessaging.getInstance(context).depersonalizeInstallation(pushRegId, object: ResultListener<List<Installation>>() {
@@ -320,7 +307,7 @@ MobileMessaging.getInstance(context).depersonalizeInstallation(pushRegId, object
 <p>
 
 ```java
-String pushRegId = < push reg id of another installation of user >
+String pushRegId = < push reg id of another installation of user >;
 MobileMessaging.getInstance(context).depersonalizeInstallation(pushRegId, new ResultListener<List<Installation>>() {
     @Override
     public void onResult(Result<List<Installation>, MobileMessagingError> result) {
@@ -337,14 +324,12 @@ MobileMessaging.getInstance(context).depersonalizeInstallation(pushRegId, new Re
 * you leverage user attributes functionality
 * your application has "log out"/"sign out" feature
 * you don't want a newly logged in (signed up) user to be targeted by other user's data (such as phone numbers, first name, custom attributes etc.) and receive personalized messages
-* you want logged out (signed out) user to still receive broadcast notifications (if not, you need to [disable push registration](#enabling-disabling-push-registration))
+* you want logged out (signed out) user to still receive broadcast notifications (if not, you need to [disable push registration](#enablingdisabling-push-registration))
 
 #### Personalize with force depersonalization
-If you want previous personalization to be reset, in other words, you want current users other installations to depersonalized, provide a special argument `forceDepersonalize`:
+If you want previous personalization to be reset, in other words, depersonalize this particular installation, provide a special argument `forceDepersonalize`:
 ```kotlin
 val userIdentity = UserIdentity()
-userIdentity.phones = HashSet(listOf("79210000000"))
-userIdentity.emails = HashSet(listOf("john.doe@infobip.com"))
 userIdentity.externalUserId = "ExternalId"
 MobileMessaging.getInstance(context).personalize(userIdentity, null, true, object:ResultListener<User>() {
     override fun onResult(result:Result<User, MobileMessagingError>) {
@@ -357,8 +342,6 @@ MobileMessaging.getInstance(context).personalize(userIdentity, null, true, objec
 
 ```java
 UserIdentity userIdentity = new UserIdentity();
-userIdentity.setPhones(new HashSet<>(Arrays.asList("79210000000"));
-userIdentity.setEmails(new HashSet<>(Arrays.asList("john.doe@infobip.com"));
 userIdentity.setExternalUserId("ExternalId");
 MobileMessaging.getInstance(context).personalize(userIdentity, null, true, new ResultListener<User>() {
     @Override
@@ -406,6 +389,10 @@ MobileMessaging.getInstance(context).saveUser(user, new MobileMessaging.ResultLi
 
 </p>
 </details>
+
+Please note that `saveUser()` may return a `USER_MERGE_INTERRUPTED` error if you have provided an already existing Phone number, Email, or External User Id that are already taken by another existing user profile. In other words, that particular phone/email/externalUserId is a unique identifier of an already existing user, different from the one that this installation is currently personalized with. You can find more details about this, and other possible errors at [Server errors](Server-errors). If you wish to personalize the app installation with another existing user, that is, merge current user with another one, please use our [Personalize API](https://www.infobip.com/docs/api/customer-engagement/people/personalize-push-instance) or [SDK method](#personalization-external-user-id-emails-and-phone-numbers).
+
+For editing any attributes of the existing user, perform `fetchUser` first to get server data. Setting values to null (and saving user afterwards) will remove them from the user.
 
 ### Custom attributes
 Apart from a list of standard attributes, each `User` can have a set of custom ones. These are commonly used to cover any use-cases about targeting and segmentation, which are not covered by the platform out of the box. Custom attributes are key-value pairs. Keys are of `string` type, values can be of `string`, `number`, `boolean`, `date`, `datetime` or `list of objects` data type. 
@@ -573,4 +560,4 @@ new MobileMessaging.Builder(application)
 ```
 
 </p>
-<details>
+</details>
