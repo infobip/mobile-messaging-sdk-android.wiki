@@ -1,5 +1,5 @@
 > ### **Notice!**
-> Geofencing feature is **DEPRECATED** and not supported from SDK version [13.0.0](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/13.0.0) onwards.
+> Geofencing feature is **DEPRECATED** and not supported from SDK version [13.0.3](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/13.0.3) onwards.
 
 
 ## DEPRECATED

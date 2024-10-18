@@ -120,7 +120,7 @@ Following interactive events are being reported using [InteractiveEvent](https:/
 | [`MODAL_IN_APP_NOTIFICATION_IS_READY_TO_DISPLAY`](#modal_in_app_notification_is_ready_to_display) | Triggered by core module when modal in-app notification is ready to be shown. |
 
 > ### **Notice!**
-> Geofencing feature is **DEPRECATED** and not supported from SDK version [13.0.0](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/13.0.0) onwards.
+> Geofencing feature is **DEPRECATED** and not supported from SDK version [13.0.3](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/13.0.3) onwards.
 
 Following geo events are being reported using [~~GeoEvent~~](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-geo-sdk/src/main/java/org/infobip/mobile/messaging/geo/GeoEvent.java) ([~~geo module~~](https://github.com/infobip/mobile-messaging-sdk-android/tree/master/infobip-mobile-messaging-android-geo-sdk)) class:
 
