@@ -6,10 +6,12 @@
   * [Setting installation as primary](#setting-installation-as-primary)
   * [Custom attributes](#custom-attributes)
 - [User](#user)
+  * [User types (roles)](#user-types-roles)
   * [Personalization: external user ID, emails and phone numbers](#personalization-external-user-id-emails-and-phone-numbers)
     + [External User ID](#external-user-id)
     + [Depersonalization](#depersonalization)
     + [Personalize with force depersonalization](#personalize-with-force-depersonalization)
+    + [Personalize but keep profile as Lead](#personalize-but-keep-profile-as-lead)
   * [Standard attributes](#standard-attributes)
   * [Custom attributes](#custom-attributes-1)
   * [Tags](#tags)
@@ -213,6 +215,30 @@ MobileMessaging.getInstance(context).fetchUser(new MobileMessaging.ResultListene
 </p>
 </details>
 
+### User types (roles)
+There are two types of user profiles: `Lead` and `Customer`:
+
+#### Leads
+Leads are profiles with the person`s name and contact information that has not been verified.
+
+#### Customers
+Leads are changed to Customers during personalization using the provided identifiers. If profile is already a `Customer`, profile is updated with the information about the installation.
+
+```kotlin
+val type = user.type  //LEAD or CUSTOMER
+```
+
+<details><summary>expand to see Java code</summary>
+<p>
+
+```java
+User.Type type = user.getType();  //LEAD or CUSTOMER
+```
+
+</p>
+</details>
+
+
 ### Personalization: external user ID, emails and phone numbers
 Each user can have `External user ID`, `Emails` and `Phone numbers`. These fields are unique identifiers of a user profile on Infobip platform and provide capability to **personalize** any app installation with a user profile. The platform provides data grouping functions based on these parameters. For example, if two installations of a particular app will try to save the same `External user ID`, then both of them will be collected under a single user. `Phone number`, `Email` and `External user ID` are also widely used when targeting users with messages across different channels via Infobip platform.
 
@@ -351,6 +377,23 @@ MobileMessaging.getInstance(context).personalize(userIdentity, null, true, new R
 });
 ```
 
+</p>
+</details>
+
+#### Personalize but keep profile as Lead
+
+If you want to do a personalization without promoting profile to `Customer` you can set `keepAsLead` parameter to `true`.
+
+```kotlin
+    MobileMessaging.getInstance(context).personalize(userIdentity = userIdentity, userAttributes = null, forceDepersonalize = false, keepAsLead = true)
+```
+
+<details><summary>expand to see Java code</summary>
+<p>
+
+```java
+MobileMessaging.getInstance(context).personalize(userIdentity, null, false, true);
+```
 </p>
 </details>
 
