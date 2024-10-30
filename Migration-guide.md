@@ -1,3 +1,4 @@
+* [Changes in documentation](#changes-in-documentation)
 * [Migration from `12.x.x` to `13.x.x`](#migration-from-123x-to-124x)
 * [Migration from `12.3.x` to `12.4.x`](#migration-from-123x-to-124x)
 * [Migration from `11.x` to `12.x`](#migration-from-11x-to-12x)
@@ -13,6 +14,10 @@
 * [Migration from `3.x` to `4.x`](#migration-from-3x-to-4x)
 * [Migration from `2.x` to `3.x`](#migration-from-2x-to-3x)
 * [Migration from `1.x` to `2.x`](#migration-from-1x-to-2x)
+
+## Changes in documentation
+
+`Basic In-App notifications` renamed to [Mirror Push notifications](Mirror-push-notifications), `Full featured in-app notifications` renamed to [In-App messages](In-App-messages).
 
 ## Migration from '12.x.x' to '13.x.x'
 
@@ -109,8 +114,8 @@ Version [10.0.0](https://github.com/infobip/mobile-messaging-sdk-android/release
 
 ## Migration from `8.x` to `9.x`
 
-Added support for the [Full-Featured In-App notifications](In-app-notifications#full-featured-in-app-notifications). This feature is disabled by default, check [Enabling Full-featured In-Apps](In-app-notifications#enabling-full-featured-in-apps).
-> **Notice:**  If you enabled the Full-features In-App feature, JavaScript will be enabled for the webView.
+Added support for the [In-App messages](In-App-messages). This feature is disabled by default, check [Enabling In-App messages](In-app-messages#enabling-in-app-messages).
+> **Notice:**  If you enabled the In-App messages feature, JavaScript will be enabled for the webView.
 
 ### Changes to the in-app notifications
 

@@ -18,8 +18,10 @@ Check latest version [here](https://github.com/infobip/mobile-messaging-sdk-andr
 
 Inbox messages can be fetched _only_ by personalized users (learn more about personalization [here](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Users-and-installations#personalization-external-user-id-emails-and-phone-numbers)). It is important to mention that only personalization by External User Id is supported, however, since this Id can be any meaningful string, you can specify a unique users Phone number or Email as an External User Id but keep in mind that this is the case-sensitive data.
 
-Mobile Messaging Inbox SDK provides two APIs for fetching messages:
-- API that requires user to be authenticated (uses access token based authorization)
+Mobile Messaging Inbox SDK provides API for fetching messages.
+
+This API requires a securely signed JWT (JSON Web Token encoded in Base64 format) in order to pass authentication on Infobip's server side ([See how to generate JWT](Inbox-authorization)). In order to enable this API, generate JSON Web Token (JWT) for inbox at App Profile configuration page by navigating to "JWT private keys for mobile app inbox" and press "Generate key".
+
     ```kotlin
     MobileInbox.getInstance(this).fetchInbox(
         "<# token - your JWT in Base64 #>",
@@ -48,10 +50,9 @@ MobileInbox.getInstance(this).fetchInbox(
 
 </p>
 </details>
-    
-This API is more secure and should be used in production although it requires additional effort to be used. This API requires a securely signed JWT (JSON Web Token encoded in Base64 format) in order to pass authentication on Infobip's server side (See [how to generate JWT](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Inbox-authorization#Example)). In order to enable this API, choose the "JSON Web Token (JWT)" radio button in "Inbox authorization type" section on your [App Profile configuration page](https://portal.infobip.com/apps/mam/profiles).
 
-- API that does not require user to be authenticated (uses application code based authorization)
+For Sandbox App Profiles we also provide API that does not require user to be authenticated (uses application code based authorization):
+
     ```kotlin
     MobileInbox.getInstance(this).fetchInbox(
         "<# externalUserId - some user Id #>",
@@ -79,7 +80,7 @@ MobileInbox.getInstance(this).fetchInbox(
 </p>
 </details>
 
-This API only works for Sandbox App Profiles (make sure you have created a Sandbox App Profile on [Infobip Portal](https://portal.infobip.com/apps/mam/profiles)) and should be used only for testing and demo purposes. It has no additional requirements and it's simple to use. In order to enable this API for your App Profile choose the "Application code" radio button in "Inbox authorization type" section on your [App Profile's configuration page](https://portal.infobip.com/apps/mam/profiles).
+This API has no additional requirements authorization and simple to use, but can be used only for testing and demo purposes. In order to enable this API for your App Profile choose the "Application code" radio button in "Inbox authorization type" section on your [App Profile's configuration page](https://portal.infobip.com/apps/mam/profiles).
 
 ### Possible errors responses
 

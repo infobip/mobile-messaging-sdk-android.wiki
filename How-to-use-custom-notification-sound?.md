@@ -6,7 +6,7 @@ For playing custom sounds, make sure you have [sound file in your application pr
 Place custom sound files in your project in `res/raw` directory. If the folder does not exist, create it. Make sure that your file is in one of the [supported audio formats](https://developer.android.com/guide/topics/media/media-formats.html#audio-formats).
 
 ## Send message
-In order for custom notification sound to be played by the OS, you need to [send message by API](https://dev.infobip.com/#programmable-communications/mobile-app-messaging/send-single-push-notification) with the name of the sound (with or without extension) by using `soundName` parameter in `notificationOptions`.
+In order for custom notification sound to be played by the OS, you need to [send message by API](https://infobip.com/docs/api/channels/mobile-app-messaging/send-single-push-notification) with the name of the sound (with or without extension) by using `soundName` parameter in `notificationOptions`.
 
 ## Why don't I hear my custom sound?
 

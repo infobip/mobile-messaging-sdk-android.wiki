@@ -206,8 +206,8 @@ new NotificationSettings.Builder(this)
 </p>
 </details>
 
-### Modal in-app notifications
-By default SDK will show [Modal in-app notifications](https://github.com/infobip/mobile-messaging-sdk-android/wiki/In-app-notifications#modal). You can disable modal in-app notifications using method described below.
+### Modal mirror push notifications
+By default SDK will show [Modal mirror push notifications](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Mirror-push-notifications#modal). You can disable modal mirror push notifications using method described below.
 ```kotlin
 NotificationSettings.Builder(this)
 .withoutModalInAppNotifications()

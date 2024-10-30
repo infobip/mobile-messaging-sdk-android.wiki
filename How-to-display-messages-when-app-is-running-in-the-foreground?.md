@@ -1,5 +1,5 @@
-## Using built-in in-app feature
-Mobile Messaging SDK has a built-in logic to display in-app messages with a minimum development effort, more details here: [In-app notifications](https://github.com/infobip/mobile-messaging-sdk-android/wiki/In-app-notifications)
+## Using built-in Mirror push notification feature
+Mobile Messaging SDK has a built-in logic to display Mirror push notifications with a minimum development effort, more details here: [Mirror push notifications](Mirror-push-notifications)
 
 ## Writing custom handler
 MobileMessaging library provides ```NotificationSettings``` configuration class which configures how notification will look like if the library is displaying it. To display messages when app is running in the foreground, you have to:

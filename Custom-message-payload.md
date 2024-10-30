@@ -4,7 +4,7 @@ By using Custom Payload you can send custom data together with broadcast push me
 | --------------- | --------------- |
 | <img src="images/CustomPayloadKeyValue.png?raw=true" alt="CUP Settings"/> | <img src="images/CustomPayloadJSON.png?raw=true" alt="CUP Settings"/> |
 
-It is also possible to send Custom Payload using [Single PUSH message](https://dev.infobip.com/docs/send-push-notifications) and [Multiple PUSH messages](https://dev.infobip.com/docs/send-bulk-push-notifications) APIs.
+It is also possible to send Custom Payload using [Single PUSH message](https://www.infobip.com/docs/api/channels/mobile-app-messagings) and [Multiple PUSH messages](https://www.infobip.com/docs/api/channels/mobile-app-messaging/send-multiple-push-notifications) APIs.
 
 The following example code shows how you can retrieve the custom payload bundle from within your application by [subscribing to message received Event](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Library-events):
 
