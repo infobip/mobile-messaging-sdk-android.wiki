@@ -110,10 +110,14 @@ For [interactive notifications](#interactive-notifications), actions defined for
 <img src="images/InAppPredefinedActionsAndroid.png?raw=true" alt="In app dialog with predefined actions (interactive) in Android" width="300px"/>
 
 ### Customize button text color
-Button text color on in-app dialog is managed by style attribute `colorAccent`, such as:
+Button text color on in-app dialog can be defined in a style named `InAppDialog`, such as:
 ```xml
-<style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
-    <item name="colorAccent">@color/colorAccent</item>
+<style name="InAppDialog" parent="Theme.AppCompat.Light.Dialog.Alert">
+    <item name="buttonBarButtonStyle">@style/DialogButtonStyle</item>
+</style>
+
+<style name="DialogButtonStyle" parent="Widget.AppCompat.Button.ButtonBar.AlertDialog">
+    <item name="android:textColor">@android:color/black</item>
 </style>
 ```
 
