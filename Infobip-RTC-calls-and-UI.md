@@ -226,12 +226,32 @@ To use InfobipRtcUi theme customization you have to define your own custom theme
     <style name="InfobipRtcUi">
         <!-- color of text and elements in foreground -->
         <item name="rtc_ui_color_foreground">#ffffff</item>
-        <!-- color of call notification -->
-        <item name="rtc_ui_color_actions_background">#fff000<item>
-        <!--  background color of call action buttons in active state -->
-        <item name="rtc_ui_color_actions_background_checked">#ffff00</item>
+        <!-- background color of UI elements and layouts -->
+        <item name="rtc_ui_color_background">#242424</item>
+        <!-- color of less prominent texts -->
+        <item name="rtc_ui_color_text_secondary">#7AFFFFFF</item>
+        <!-- background color of toolbar in video call -->
+        <item name="rtc_ui_color_overlay_background">#80242424</item>
+        <!-- background color of accept call action button, icon use rtc_ui_color_actions_icon -->
+        <item name="rtc_ui_color_accept">#29B899</item>
+        <!-- background color of hangup call action button, icon use rtc_ui_color_actions_icon -->
+        <item name="rtc_ui_color_hangup">#C84714</item>
+        <!-- background color of alerts during a call -->
+        <item name="rtc_ui_color_alert_background">#99050708</item>
+        <!-- color of text in alerts during a call -->
+        <item name="rtc_ui_color_alert_text">#ffffff</item>
+        <!-- muted microphone alert icon during a call -->
+        <item name="rtc_ui_icon_alert_mic_off">@drawable/ic_mic_off</item>
+        <!-- weak connection alert icon during a call -->
+        <item name="rtc_ui_icon_alert_weak_connection">@drawable/ic_alert_triangle</item>
+        <!-- call reconnecting alert icon during a call -->
+        <item name="rtc_ui_icon_alert_reconnecting">@drawable/ic_alert_triangle</item>
+        <!-- background color of call action buttons excluding hangup and accept call -->
+        <item name="rtc_ui_color_actions_background">#15FFFFFF</item>
+        <!-- background color of call action buttons in active state -->
+        <item name="rtc_ui_color_actions_background_checked">#ffffff</item>
         <!-- color of call action icon -->
-        <item name="rtc_ui_color_actions_icon">#fffff0</item>
+        <item name="rtc_ui_color_actions_icon">#ffffff</item>
         <!-- color of call action icon in active state -->
         <item name="rtc_ui_color_actions_icon_checked">#B2242424</item>
         <!-- background color of secondary call action buttons -->
@@ -240,52 +260,42 @@ To use InfobipRtcUi theme customization you have to define your own custom theme
         <item name="rtc_ui_color_actions_row_icon">#ffffff</item>
         <!-- color of secondary call action label -->
         <item name="rtc_ui_color_actions_row_label">#ffffff</item>
-        <!-- color of sheet's dragging "pill" -->
+        <!-- color of actions bottom sheet dragging "pill" -->
         <item name="rtc_ui_color_sheet_pill">#15FFFFFF</item>
-        <!-- color of divider line between main and secondary call action icons -->
+        <!-- color of actions bottom sheet divider line -->
         <item name="rtc_ui_color_actions_divider">#15FFFFFF</item>
-        <!-- color of bottom sheet's background -->
+        <!-- background color of actions bottom sheet -->
         <item name="rtc_ui_color_sheet_background">#242424</item>
-        <!-- color of less prominent texts -->
-        <item name="rtc_ui_color_text_secondary">#00ffff</item>
-        <!-- background color of calls -->
-        <item name="rtc_ui_color_background">#000fff</item>
-        <!-- background color of toolbar in video call -->
-        <item name="rtc_ui_color_overlay_background">#0000ff</item>
-        <!-- background color of alerts during a call -->
-        <item name="rtc_ui_color_alert_background">#00000f</item>
-        <!-- color of text in alerts during a call -->
-        <item name="rtc_ui_color_alert_text">#00000f</item>
-        <!-- background color of accept call button, icon use rtc_ui_color_actions_icon -->
-        <item name="rtc_ui_color_accept">#000000</item>
-        <!-- background color of hangup call button, icon use rtc_ui_color_actions_icon -->
-        <item name="rtc_ui_color_hangup">#00ff00</item>
-        <!-- drawable references for icons and images -->
-        <item name="rtc_ui_icon_unMute">@drawable/ic_unmute</item>
+        <!-- drawable references for action icons and call images -->
+        <item name="rtc_ui_icon_mic">@drawable/ic_mic</item>
+        <item name="rtc_ui_icon_micOff">@drawable/ic_mic_off</item>
         <item name="rtc_ui_icon_screenShare">@drawable/ic_screen_share</item>
         <item name="rtc_ui_icon_screenShareOff">@drawable/ic_screen_share_off</item>
-        <item name="rtc_ui_icon_avatar">@drawable/ic_user_grayscale</item>
         <item name="rtc_ui_icon_video">@drawable/ic_video</item>
         <item name="rtc_ui_icon_videoOff">@drawable/ic_video_off</item>
         <item name="rtc_ui_icon_speaker">@drawable/ic_speaker</item>
         <item name="rtc_ui_icon_speakerOff">@drawable/ic_speaker_off</item>
-        <item name="rtc_ui_icon_mute">@drawable/ic_mute</item>
-        <item name="rtc_ui_icon_accept">@drawable/ic_rtc_ui_30</item>
         <item name="rtc_ui_icon_flipCamera">@drawable/ic_flip_camera</item>
-        <item name="rtc_ui_icon_endCall">@drawable/ic_end_call</item>
         <item name="rtc_ui_icon_collapse">@drawable/ic_collapse</item>
+        <item name="rtc_ui_icon_accept">@drawable/ic_calls_30</item>
         <item name="rtc_ui_icon_decline">@drawable/ic_clear_large</item>
-        <item name="rtc_ui_icon_callsIcon">@drawable/ic_calls</item>
-        <item name="rtc_ui_icon_alertTriangle">@drawable/ic_alert_triangle</item>
-        <!-- incoming call message customizations -->
+        <item name="rtc_ui_icon_endCall">@drawable/ic_endcall</item>
+        <item name="rtc_ui_icon_avatar">@drawable/ic_user_grayscale</item>
+        <item name="rtc_ui_icon_caller">@drawable/ic_calls_30</item>
+        <!-- incoming call screen customizations -->
         <item name="rtc_ui_incoming_call_headline">@string/incoming_call_headline</item>
         <item name="rtc_ui_incoming_call_headline_appearance">@style/TextAppearance.AppCompat.Title</item>
-        <item name="rtc_ui_incoming_call_headline_text_color">@color/black</item>
-        <item name="rtc_ui_incoming_call_headline_background">@drawable/incoming_message_background</item>
+        <item name="rtc_ui_incoming_call_headline_text_color">#ffffff</item>
+        <item name="rtc_ui_incoming_call_headline_background">@null</item>
         <item name="rtc_ui_incoming_call_message">@string/incoming_call_message</item>
         <item name="rtc_ui_incoming_call_message_appearance">@style/TextAppearance.AppCompat.Title</item>
-        <item name="rtc_ui_incoming_call_message_text_color">@color/black</item>
-        <item name="rtc_ui_incoming_call_message_background">@drawable/incoming_message_background</item>
+        <item name="rtc_ui_incoming_call_message_text_color">#ffffff</item>
+        <item name="rtc_ui_incoming_call_message_background">@null</item>
+        <item name="rtc_ui_incoming_call_caller_name">@null</item>
+        <item name="rtc_ui_incoming_call_caller_name_appearance">@style/TextAppearance.AppCompat.Body</item>
+        <item name="rtc_ui_incoming_call_caller_icon_visible">true</item>
+        <!-- in call screen customizations -->
+        <item name="rtc_ui_in_call_caller_name">@string/in_call_caller_name</item>
     </style>
     ```
 
@@ -294,9 +304,12 @@ To use InfobipRtcUi theme customization you have to define your own custom theme
     ```kotlin
     InfobipRtcUi.getInstance(context).setTheme(
         InfobipRtcUiTheme(
-            incomingCallMessageStyle = IncomingCallMessageStyle(
+            incomingCallScreenStyle = IncomingCallScreenStyle(
                 headlineText = "your custom headline",
                 messageText = "your custom message"
+            ),
+            inCallScreenStyle = InCallScreenStyle(
+                callerName = "your custom caller name"
             ),
             colors = Colors(
                 //define your custom colors
@@ -314,7 +327,10 @@ To use InfobipRtcUi theme customization you have to define your own custom theme
     ```java
     InfobipRtcUi.getInstance(context).setTheme(
         new InfobipRtcUiTheme(
-            new IncomingCallMessageStyle(
+            new IncomingCallScreenStyle(
+                 //define your custom style
+            ),
+            new InCallScreenStyle(
                  //define your custom style
             ),
             new Colors(
@@ -339,8 +355,8 @@ Sources by priority:
 2. `InfobipRtcUi` style provided in xml.
 3. Default `InfobipRtcUi` style defined by InfobipRtcUi library
 
-Final value for every theme attribute is evaluated separately. It means you can define `InfobipRtcUiTheme.incomingCallMessageStyle` in runtime, colors in xml and skip icons. Library will
-use `InfobipRtcUiTheme.incomingCallMessageStyle` you defined in runtime, colors you defined in xml and default icons provided by library itself.
+Final value for every theme attribute is evaluated separately. It means you can define `InfobipRtcUiTheme.incomingCallScreenStyle` in runtime, colors in xml and skip icons. Library will
+use `InfobipRtcUiTheme.incomingCallScreenStyle` you defined in runtime, colors you defined in xml and default icons provided by library itself.
 
 ### Call action buttons
 
