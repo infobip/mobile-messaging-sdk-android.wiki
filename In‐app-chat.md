@@ -600,8 +600,23 @@ class InAppChatFragment {
      * @param allMultiThreadStrategy multithread strategy flag, true -> ALL, false -> ACTIVE
      * @see [InAppChatFragment.EventsListener.onChatLoaded] to detect if chat is loaded
      */
+    @Deprecated(message = "Use sendContextualData(@Nullable String data, @Nullable InAppChatMultiThreadFlag flag) instead")
     fun sendContextualData(data: String, allMultiThreadStrategy: Boolean)
 
+    /**
+     * Set contextual data of the Livechat Widget.
+     *
+     * If the function is called when [InAppChatFragment] is attached and the chat is loaded,
+     * data will be sent immediately, otherwise they will be sent to the chat once it is loaded.
+     *
+     * Every function invocation will overwrite the previous contextual data.
+     *
+     * @param data contextual data in the form of JSON string
+     * @param flag multithread strategy [InAppChatMultiThreadFlag]
+     * @see [InAppChatFragment.EventsListener.onChatLoaded] to detect if chat is loaded
+     */
+    fun sendContextualData(data: String, strategy: MultithreadStrategy)
+    
     /**
      * Navigates Livechat widget from [InAppChatWidgetView.THREAD] back to [InAppChatWidgetView.THREAD_LIST]
      * destination in multithread widget. It does nothing if widget is not multithread.
@@ -676,7 +691,8 @@ public class InAppChatFragment {
     public void setHandleBackPress(@NotNull Boolean handleBackPress);
     @NotNull public Boolean getHandleBackPress();
     public void setLanguage(@NotNull Locale locale);
-    public void sendContextualData(@NotNull String data, @NotNull Boolean allMultiThreadStrategy);
+    @Deprecated public void sendContextualData(@NotNull String data, @NotNull Boolean allMultiThreadStrategy);
+    public void sendContextualData(@NotNull String data, @NotNull InAppChatMultiThreadFlag flag);
     public void showThreadList();
     public void sendChatMessageDraft(@NotNull String draft);
     public void sendChatMessage(@Nullable String message);
@@ -1008,8 +1024,23 @@ class InAppChatView {
      * @param allMultiThreadStrategy multithread strategy flag, true -> ALL, false -> ACTIVE
      * @see [InAppChatView.EventsListener.onChatLoaded] to detect if chat is loaded
      */
+    @Deprecated("Use sendContextualData(data: String, strategy: MultithreadStrategy) instead")
     fun sendContextualData(data: String, allMultiThreadStrategy: Boolean)
 
+    /**
+     * Set contextual data of the Livechat Widget.
+     *
+     * If the function is called when the chat is loaded,
+     * data will be sent immediately, otherwise they will be sent to the chat once it is loaded.
+     *
+     * Every function invocation will overwrite the previous contextual data.
+     *
+     * @param data contextual data in the form of JSON string
+     * @param flag multithread strategy [InAppChatMultiThreadFlag]
+     * @see [InAppChatView.EventsListener.onChatLoaded] to detect if chat is loaded
+     */
+    fun sendContextualData(data: String, strategy: MultithreadStrategy)
+    
     /**
      * Navigates a Livechat widget from thread detail back to thread's list destination only in multithread widgets.
      */
@@ -1052,7 +1083,8 @@ public class InAppChatView {
     public void restartConnection();
     public void stopConnection();
     public void setLanguage(@NotNull Locale locale);
-    public void sendContextualData(@NotNull String data, @NotNull Boolean allMultiThreadStrategy);
+    @Deprecated public void sendContextualData(@NotNull String data, @NotNull Boolean allMultiThreadStrategy);
+    public void sendContextualData(@NotNull String data, @NotNull InAppChatMultiThreadFlag flag);
     public void showThreadList();
     public void sendChatMessageDraft(@NotNull String draft);
     public void sendChatMessage(@Nullable String message);
@@ -1743,7 +1775,7 @@ Predefined messages prompted within the In-app chat (such as status updates, but
 InAppChat.getInstance(context).setLanguage("es-ES");
 ```
 
-# Sending Contextual Data / Metadata
+#  Sending Contextual Data / Metadata
 It is possible to send contextual data / metadata to Infobip’s Conversations via the In-App chat SDK. Data can be sent several times but only last sent data are stored in conversation. Every sent 
 data will overwrite the previously sent contextual data.
 
@@ -1756,12 +1788,11 @@ There are two possible scenarios:
 In-app chat supports having [multiple conversations](#multiple-chat-threads) between an agent and a customer. Considering this, In-app chat needs to know to which conversations send contextual data:
 - `ACTIVE` - sends metadata to a currently active conversation
 - `ALL` - sends metadata to all conversations between an agent and a customer (This field has no impact in case of a single-thread LiveChat widget.)
+- `ALL_PLUS_NEW` - Sends metadata to all non-closed conversations for the widget and to any newly created conversations within the current session. If you send an event of a different type in the same session after using `ALL_PLUS_NEW`, it will override the previous metadata settings, and newly created chats will no longer receive metadata from the earlier usage of `ALL_PLUS_NEW`.
 
 In-app chat SDK function to send contextual data has two parameters:
 1. The mandatory data, sent as string, in a format of JavaScript objects and values (for guidance, it must be accepted by JSON.stringify())
-2. An optional parameter, a multithread strategy that can be omitted and will use `false` as a default value. Possible values are:
-   - `true` = metadata sent to `ALL` non-closed conversations for a widget
-   - `false` = metadata sent to `ACTIVE` only conversation for a widget
+2. Mandatory multithread strategy enum `InAppChatMultiThreadFlag` flag. Possible values ACTIVE, ALL or ALL_PLUS_NEW.
 
 Usage:
 
@@ -1770,7 +1801,7 @@ InAppChat chat = InAppChat.getInstance(context);
 // Present and wait till the chat is loaded and ready, then simply call
 chat.sendContextualData("{name: 'Robert'}");
 // or with multithread flag
-chat.sendContextualData("{name: 'Robert'}", true);
+chat.sendContextualData("{name: 'Robert'}", ACTIVE);
 ```
 
 > ### Note:
