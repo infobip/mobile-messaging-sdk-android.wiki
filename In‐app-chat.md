@@ -600,7 +600,7 @@ class InAppChatFragment {
      * @param allMultiThreadStrategy multithread strategy flag, true -> ALL, false -> ACTIVE
      * @see [InAppChatFragment.EventsListener.onChatLoaded] to detect if chat is loaded
      */
-    @Deprecated(message = "Use sendContextualData(@Nullable String data, @Nullable InAppChatMultiThreadFlag flag) instead")
+    @Deprecated(message = "Use sendContextualData(@Nullable String data, @Nullable MultithreadStrategy flag) instead")
     fun sendContextualData(data: String, allMultiThreadStrategy: Boolean)
 
     /**
@@ -612,7 +612,7 @@ class InAppChatFragment {
      * Every function invocation will overwrite the previous contextual data.
      *
      * @param data contextual data in the form of JSON string
-     * @param flag multithread strategy [InAppChatMultiThreadFlag]
+     * @param flag multithread strategy [MultithreadStrategy]
      * @see [InAppChatFragment.EventsListener.onChatLoaded] to detect if chat is loaded
      */
     fun sendContextualData(data: String, strategy: MultithreadStrategy)
@@ -692,7 +692,7 @@ public class InAppChatFragment {
     @NotNull public Boolean getHandleBackPress();
     public void setLanguage(@NotNull Locale locale);
     @Deprecated public void sendContextualData(@NotNull String data, @NotNull Boolean allMultiThreadStrategy);
-    public void sendContextualData(@NotNull String data, @NotNull InAppChatMultiThreadFlag flag);
+    public void sendContextualData(@NotNull String data, @NotNull MultithreadStrategy flag);
     public void showThreadList();
     public void sendChatMessageDraft(@NotNull String draft);
     public void sendChatMessage(@Nullable String message);
@@ -1036,7 +1036,7 @@ class InAppChatView {
      * Every function invocation will overwrite the previous contextual data.
      *
      * @param data contextual data in the form of JSON string
-     * @param flag multithread strategy [InAppChatMultiThreadFlag]
+     * @param flag multithread strategy [MultithreadStrategy]
      * @see [InAppChatView.EventsListener.onChatLoaded] to detect if chat is loaded
      */
     fun sendContextualData(data: String, strategy: MultithreadStrategy)
@@ -1084,7 +1084,7 @@ public class InAppChatView {
     public void stopConnection();
     public void setLanguage(@NotNull Locale locale);
     @Deprecated public void sendContextualData(@NotNull String data, @NotNull Boolean allMultiThreadStrategy);
-    public void sendContextualData(@NotNull String data, @NotNull InAppChatMultiThreadFlag flag);
+    public void sendContextualData(@NotNull String data, @NotNull MultithreadStrategy flag);
     public void showThreadList();
     public void sendChatMessageDraft(@NotNull String draft);
     public void sendChatMessage(@Nullable String message);
@@ -1792,7 +1792,7 @@ In-app chat supports having [multiple conversations](#multiple-chat-threads) bet
 
 In-app chat SDK function to send contextual data has two parameters:
 1. The mandatory data, sent as string, in a format of JavaScript objects and values (for guidance, it must be accepted by JSON.stringify())
-2. Mandatory multithread strategy enum `InAppChatMultiThreadFlag` flag. Possible values ACTIVE, ALL or ALL_PLUS_NEW.
+2. Mandatory multithread strategy enum `MultithreadStrategy` flag. Possible values ACTIVE, ALL or ALL_PLUS_NEW.
 
 Usage:
 
