@@ -45,10 +45,10 @@ In-app chat is a mobile component for connecting and interacting with the [Infob
 
 The In-app chat SDK declares the following as [`dangerous`](https://developer.android.com/guide/topics/permissions/overview#runtime) permissions:
 - [`WRITE_EXTERNAL_STORAGE`](https://developer.android.com/reference/android/Manifest.permission#WRITE_EXTERNAL_STORAGE)
-- [`READ_MEDIA_IMAGES`](https://developer.android.com/reference/android/Manifest.permission#READ_MEDIA_IMAGES)
-- [`READ_MEDIA_VIDEO`](https://developer.android.com/reference/android/Manifest.permission#READ_MEDIA_VIDEO)
-- [`READ_MEDIA_AUDIO`](https://developer.android.com/reference/android/Manifest.permission#READ_MEDIA_AUDIO)
 - [`CAMERA`](https://developer.android.com/reference/android/Manifest.permission#CAMERA)
+- [`READ_MEDIA_IMAGES`](https://developer.android.com/reference/android/Manifest.permission#READ_MEDIA_IMAGES) - required up to version [13.8.0](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/13.8.0)
+- [`READ_MEDIA_VIDEO`](https://developer.android.com/reference/android/Manifest.permission#READ_MEDIA_VIDEO) - required up to version [13.8.0](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/13.8.0)
+- [`READ_MEDIA_AUDIO`](https://developer.android.com/reference/android/Manifest.permission#READ_MEDIA_AUDIO) - required up to version [13.8.0](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/13.8.0)
 
 Runtime check and request for all dangerous permissions is handled by library UI components. There is also one more `normal` permission [`ACCESS_NETWORK_STATE`](https://developer.android.com/reference/android/Manifest.permission#ACCESS_NETWORK_STATE) declared in library.
 
