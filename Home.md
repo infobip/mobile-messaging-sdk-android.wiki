@@ -41,7 +41,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 * [How to use "deeplink" to land user to a particular app page?](How-to-use-"deeplink"-to-land-user-to-a-particular-app-page%3F)
 * [How to use custom notification sound?](How-to-use-custom-notification-sound%3F)
 * [How do I get Infobip's unique (push registration) ID?](How-do-I-get-Infobip's-unique-(push-registration)-ID%3F)
-* [How can I achieve handling by Infobip's Firebase and my Firebase messaging service?](How-can-I-achieve-handling-by-Infobip's-Firebase-and-my-Firebase-messaging-service%3F)
+* [How to integrate the Infobip Mobile Messaging SDK with another push notifications provider using a custom FirebaseMessagingService?](How-to-integrate-the-Infobip-Mobile-Messaging-SDK-with-another-push-notifications-provider-using-a-custom-FirebaseMessagingService%3F)
 * [Why cannot I receive push messages?](Why-cannot-I-receive-push-messages%3F)
 * [How to define specific action on notification or in-app primary button tap(open url, deeplink)?](How-to-define-specific-action-on-notification-or-in-app-primary-button-tap(open-url,-deeplink)%3F)
 * [How to display modal Mirror push notification manually?](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-to-display-modal-mirror-push-notification-manually)

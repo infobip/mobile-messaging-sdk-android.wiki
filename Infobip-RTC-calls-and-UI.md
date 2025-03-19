@@ -520,7 +520,7 @@ We provide `InfobipRtcUiFirebaseService` to solve this issue. You have 2 options
 
 ### Inherit form `InfobipRtcUiFirebaseService`
 
-Inherit from our `InfobipRtcUiFirebaseService` and put your Firebase implementation into delegates methods you must override. [Message delegation to Mobile Messaging SDK](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-can-I-achieve-handling-by-Infobip's-Firebase-and-my-Firebase-messaging-service%3F) and token handling is covered. <b>Don't forget to register your service</b> in `Manifest.xml`.
+Inherit from our `InfobipRtcUiFirebaseService` and put your Firebase implementation into delegates methods you must override. [Message delegation to Mobile Messaging SDK](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-to-integrate-the-Infobip-Mobile-Messaging-SDK-with-another-push-notifications-provider-using-a-custom-FirebaseMessagingService%3F) and token handling is covered. <b>Don't forget to register your service</b> in `Manifest.xml`.
 
 ```kotlin
 import com.google.firebase.messaging.RemoteMessage
@@ -576,7 +576,7 @@ Declare service inside your `AndroidManifest.xml`.
 
 ### Use `InfobipRtcUiFirebaseService`'s static functions
 
-There are cases when you need full control over message handling and cannot inherit from our service. Both [Mobile Messaging SDK](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-can-I-achieve-handling-by-Infobip's-Firebase-and-my-Firebase-messaging-service%3F) and InfobipRtcUi SDK provides public functions you are supposed to use. <b>It is your responsibility to call them in correct places</b> to achieve expected behaviour. Without proper integration:
+There are cases when you need a full control over message handling and cannot inherit from our service. Both [Mobile Messaging SDK](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-to-integrate-the-Infobip-Mobile-Messaging-SDK-with-another-push-notifications-provider-using-a-custom-FirebaseMessagingService%3F) and InfobipRtcUi SDK provide public functions you are supposed to use. <b>It is your responsibility to call them in the correct places</b> to achieve the expected behaviour. Without proper integration:
 - Mobile Messaging SDK will not process push notifications
 - InfobipRtcUi SDK will not receive incoming calls
 

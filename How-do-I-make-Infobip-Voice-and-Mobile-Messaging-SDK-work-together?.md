@@ -14,5 +14,5 @@ dependencies {
     }
 }
 ```
-4. Firebase setup of WebRTC library requires creating of your own `FcmService` class which extends `FirebaseMessagingService`, so you'll need to follow [this article](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-can-I-achieve-handling-by-Infobip's-Firebase-and-my-Firebase-messaging-service%3F) for Mobile Messaging library to process push messages
+4. To set up the the WebRTC library's Firebase, you need to create your own `FcmService` class which extends the `FirebaseMessagingService`. Follow [this article](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-to-integrate-the-Infobip-Mobile-Messaging-SDK-with-another-push-notifications-provider-using-a-custom-FirebaseMessagingService%3F) for Mobile Messaging library for processing push messages.
 
