@@ -26,7 +26,7 @@ of these methods will be called upon, you have to add the following to your app 
 ```
 An Android application is supposed to have only one service registered for a `com.google.firebase.MESSAGING_EVENT` action. 
 If there are multiple services registered for a `com.google.firebase.MESSAGING_EVENT` action, only the first one declared in your app's
-`AndroidManifest.xml` will be used. To make sure that your custom service is the one that has this action and to not rely on the order specfified in the manifest, 
+`AndroidManifest.xml` will be used. To make sure that your custom service is the one that has this action and to not rely on the order specified in the manifest, 
 add the following to your app's `AndroidManifest.xml` under the `<application>` tag for all services that extend the `FirebaseMessagingService`:
 
 ```xml
