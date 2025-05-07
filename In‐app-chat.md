@@ -275,20 +275,20 @@ class MainActivity: AppCompatActivity() {
                 //Chat connection has been resumed.
             }
 
-            override fun onChatMessageSent(result: LivechatWidgetResult<String?>) {
-                //Called when chat message is sent.
-            }
-
-            override fun onChatDraftSent(result: LivechatWidgetResult<String?>) {
-                //Called when chat draft message is sent.
-            }
-
             override fun onChatContextualDataSent(result: LivechatWidgetResult<String?>) {
                 //Called when chat contextual data are sent.
             }
 
+            override fun onChatSent(result: LivechatWidgetResult<LivechatWidgetMessage?>) {
+                //Called when chat message was sent.
+            }
+
             override fun onChatThreadsReceived(result: LivechatWidgetResult<LivechatWidgetThreads>) {
                 //Called when chat threads were requested.
+            }
+
+            override fun onChatThreadCreated(result: LivechatWidgetResult<LivechatWidgetMessage?>) {
+                //Called when chat thread was created.
             }
 
             override fun onChatActiveThreadReceived(result: LivechatWidgetResult<LivechatWidgetThread?>) {
@@ -413,18 +413,18 @@ class MainActivity extends AppCompatActivity {
             }
 
             @Override
-            public void onChatMessageSent(@NonNull LivechatWidgetResult<String> result) {
-                //Called when chat message is sent.
-            }
-
-            @Override
-            public void onChatDraftSent(@NonNull LivechatWidgetResult<String> result) {
-                //Called when chat draft message is sent.
+            public void onChatSent(@NonNull LivechatWidgetResult<? extends LivechatWidgetMessage> result) {
+                //Called when chat message was sent.
             }
 
             @Override
             public void onChatContextualDataSent(@NonNull LivechatWidgetResult<String> result) {
-                //Called when chat contextual data are sent.
+                //Called when chat contextual data was sent.
+            }
+
+            @Override
+            public void onChatThreadCreated(@NonNull LivechatWidgetResult<? extends LivechatWidgetMessage> result) {
+                //Called when chat thread was created.
             }
 
             @Override
@@ -659,6 +659,7 @@ class InAppChatFragment {
      *
      * @param draft message
      */
+    @Deprecated("Use send(payload: MessagePayload) with MessagePayload.Draft() instead")
     fun sendChatMessageDraft(draft: String)
 
     /**
@@ -666,10 +667,21 @@ class InAppChatFragment {
      *
      * Does nothing if [InAppChatFragment] not attached.
      *
-     * @param message message to be send, max length allowed is 4096 characters
+     * @param message message to be sent, max length allowed is 4096 characters
      * @param attachment to create attachment use [InAppChatMobileAttachment]'s constructor where you provide attachment's mimeType, base64 and filename
      */
+    @Deprecated("Use send(payload: MessagePayload) with MessagePayload.Basic() instead")
     fun sendChatMessage(message: String?, attachment: InAppChatMobileAttachment? = null)
+
+    /**
+     * Sends a message defined by [payload] data with optional [threadId].
+     *
+     * You can observe result by [InAppChatFragment.EventsListener.onChatSent] event.
+     *
+     * @param payload data defining message to be sent
+     * @param threadId id of existing thread to send message into, if not provided, it will be sent to the active thread
+     */
+    fun send(payload: MessagePayload, threadId: String? = null)
 
     /**
      * Set the theme of the Livechat Widget.
@@ -701,6 +713,15 @@ class InAppChatFragment {
      * It is default InAppChatFragment back navigation logic.
      */
     fun navigateBackOrCloseChat()
+
+    /**
+     * Creates a new thread with an initial message defined by the given [payload].
+     *
+     * You can observe the result via the [InAppChatFragment.EventsListener.onChatThreadCreated] event.
+     *
+     * @param payload The message payload used to start the new thread.
+     */
+    fun createThread(payload: MessagePayload)
 
     /**
      * Requests current threads from livechat widget.
@@ -766,11 +787,14 @@ public class InAppChatFragment {
     @NotNull public LivechatWidgetLanguage getLanguage();
     @Deprecated public void sendContextualData(@NotNull String data, @NotNull Boolean allMultiThreadStrategy);
     public void sendContextualData(@NotNull String data, @NotNull MultithreadStrategy flag);
-    public void sendChatMessageDraft(@NotNull String draft);
-    public void sendChatMessage(@Nullable String message);
-    public void sendChatMessage(@Nullable String message, @Nullable InAppChatMobileAttachment attachment);
+    @Deprecated public void sendChatMessageDraft(@NotNull String draft);
+    @Deprecated public void sendChatMessage(@Nullable String message);
+    @Deprecated public void sendChatMessage(@Nullable String message, @Nullable InAppChatMobileAttachment attachment);
+    public void send(@NotNull MessagePayload payload, @Nullable String threadId);
+    public void send(@NotNull MessagePayload payload);
     public void setWidgetTheme(@NotNull String widgetThemeName);
     @Nullable public String getWidgetTheme();
+    public void createThread(@NotNull MessagePayload payload);
     public void getThreads();
     public void getActiveThread();
     public void showThread(@NotNull String threadId);
@@ -830,16 +854,16 @@ class MainActivity: AppCompatActivity() {
           //Chat connection has been resumed.
       }
 
-      override fun onChatMessageSent(result: LivechatWidgetResult<String?>) {
-          //Called when chat message is sent.
-      }
-
-      override fun onChatDraftSent(result: LivechatWidgetResult<String?>) {
-          //Called when chat draft message is sent.
+      override fun onChatSent(result: LivechatWidgetResult<LivechatWidgetMessage?>) {
+          //Called when chat message was sent.
       }
 
       override fun onChatContextualDataSent(result: LivechatWidgetResult<String?>) {
           //Called when chat contextual data are sent.
+      }
+
+      override fun onChatThreadCreated(result: LivechatWidgetResult<LivechatWidgetMessage?>) {
+          //Called when chat thread was created.
       }
 
       override fun onChatThreadsReceived(result: LivechatWidgetResult<LivechatWidgetThreads>) {
@@ -975,18 +999,18 @@ public class MainActivity extends AppCompatActivity {
         }
 
         @Override
-        public void onChatMessageSent(@NonNull LivechatWidgetResult<String> result) {
-            //Called when chat message is sent.
-        }
-
-        @Override
-        public void onChatDraftSent(@NonNull LivechatWidgetResult<String> result) {
-            //Called when chat draft message is sent.
+        public void onChatSent(@NonNull LivechatWidgetResult<? extends LivechatWidgetMessage> result) {
+            //Called when chat message was sent.
         }
 
         @Override
         public void onChatContextualDataSent(@NonNull LivechatWidgetResult<String> result) {
             //Called when chat contextual data are sent.
+        }
+
+        @Override
+        public void onChatThreadCreated(@NonNull LivechatWidgetResult<? extends LivechatWidgetMessage> result) {
+            //Called when chat thread was created.
         }
 
         @Override
@@ -1247,14 +1271,27 @@ class InAppChatView {
      * Sends draft message to be show in chat to peer's chat.
      * @param draft message
      */
+    @Deprecated("Use send(payload: MessagePayload) with MessagePayload.Draft() instead")
     fun sendChatMessageDraft(draft: String)
 
     /**
      * Sends a message to the chat with optional [InAppChatMobileAttachment].
-     * @param message message to be send
+     * @param message message to be sent
      * @param attachment to create an attachment, use [InAppChatMobileAttachment]'s constructor where you provide attachment's mimeType, base64, and filename
      */
+    @Deprecated("Use send(payload: MessagePayload) with MessagePayload.Basic() instead")
     fun sendChatMessage(message: String?, attachment: InAppChatMobileAttachment? = null)
+
+    /**
+     * Sends a message defined by the given [payload] to the specified [threadId], if provided.
+     * Otherwise, the message will be sent to the currently active thread.
+     *
+     * You can observe the result via the [InAppChatView.EventsListener.onChatSent] event.
+     *
+     * @param payload The message payload to send.
+     * @param threadId The ID of the existing thread to send the message to. If `null`, the active thread will be used.
+     */
+    fun send(payload: MessagePayload, threadId: String? = null)
 
     /**
      * Set the theme of the Livechat Widget.
@@ -1274,6 +1311,15 @@ class InAppChatView {
      * @return applied theme name of livechat widget
      */
     fun getWidgetTheme(): String?
+
+    /**
+     * Creates a new thread with an initial message defined by the given [payload].
+     *
+     * You can observe the result via the [InAppChatView.EventsListener.onChatThreadCreated] event.
+     *
+     * @param payload The message payload used to start the new thread.
+     */
+    fun createThread(payload: MessagePayload)
 
     /**
      * Requests current threads from livechat widget.
@@ -1321,9 +1367,11 @@ public class InAppChatView {
     @NotNull public LivechatWidgetLanguage getLanguage();
     @Deprecated public void sendContextualData(@NotNull String data, @NotNull Boolean allMultiThreadStrategy);
     public void sendContextualData(@NotNull String data, @NotNull MultithreadStrategy flag);
-    public void sendChatMessageDraft(@NotNull String draft);
-    public void sendChatMessage(@Nullable String message);
-    public void sendChatMessage(@Nullable String message, @Nullable InAppChatMobileAttachment attachment);
+    @Deprecated public void sendChatMessageDraft(@NotNull String draft);
+    @Deprecated public void sendChatMessage(@Nullable String message);
+    @Deprecated public void sendChatMessage(@Nullable String message, @Nullable InAppChatMobileAttachment attachment);
+    public void send(@NotNull MessagePayload payload, @Nullable String threadId);
+    public void send(@NotNull MessagePayload payload);
     public boolean isMultiThread();
     public void setEventListener(@Nullable InAppChatView.EventListener eventListener);
     @Nullable public InAppChatView.EventListener getEventListener();
@@ -1332,6 +1380,7 @@ public class InAppChatView {
     @NotNull public InAppChatView.ErrorsHandler getDefaultErrorsHandler();
     public void setWidgetTheme(@NotNull String widgetThemeName);
     public @Nullable String getWidgetTheme();
+    public void createThread(@NotNull MessagePayload payload);
     public void getThreads();
     public void getActiveThread();
     public void showThread(@NotNull String threadId);
@@ -2252,32 +2301,24 @@ interface LivechatWidgetApi {
     fun resumeConnection()
 
     /**
-     * Sends a message with optional [InAppChatMobileAttachment].
+     * Sends a message defined by the given [payload] to the specified [threadId], if provided.
+     * Otherwise, the message will be sent to the currently active thread.
      *
-     * You can observe result by [LivechatWidgetEventsListener.onMessageSent] event.
+     * You can observe the result via the [LivechatWidgetEventsListener.onSent] event.
      *
-     * @param message message to be send, max length allowed is 4096 characters
-     * @param attachment to create attachment use [InAppChatMobileAttachment]'s constructor where you provide attachment's mimeType, base64 and filename
+     * @param payload The message payload to send.
+     * @param threadId The ID of the existing thread to send the message to. If `null`, the active thread will be used.
      */
-    fun sendMessage(message: String?, attachment: InAppChatMobileAttachment? = null)
-
+    fun send(payload: MessagePayload, threadId: String? = null)
+  
     /**
-     * Sends a message
+     * Sends a message defined by the given [payload] to the currently active thread.
      *
-     * You can observe result by [LivechatWidgetEventsListener.onMessageSent] event.
+     * You can observe the result via the [LivechatWidgetEventsListener.onSent] event.
      *
-     * @param message message to be send, max length allowed is 4096 characters
+     * @param payload The message payload to send.
      */
-    fun sendMessage(message: String?) = sendMessage(message = message, attachment = null)
-
-    /**
-     * Sends a draft message.
-     *
-     * You can observe result by [LivechatWidgetEventsListener.onDraftSent] event.
-     *
-     * @param draft draft message to be send
-     */
-    fun sendDraft(draft: String)
+    fun send(payload: MessagePayload) = send(payload = payload, threadId = null)
 
     /**
      * Sends contextual data.
@@ -2288,6 +2329,15 @@ interface LivechatWidgetApi {
      * @param multiThreadFlag multithread strategy flag
      */
     fun sendContextualData(data: String, multiThreadFlag: MultithreadStrategy)
+
+    /**
+     * Creates a new thread with an initial message defined by the given [payload].
+     *
+     * You can observe the result via the [LivechatWidgetEventsListener.onThreadCreated] event.
+     *
+     * @param payload The message payload used to start the new thread.
+     */
+    fun createThread(payload: MessagePayload)
 
     /**
      * Requests current threads from livechat widget.
@@ -2366,10 +2416,10 @@ public interface LivechatWidgetApi {
     void loadWidget();
     void pauseConnection();
     void resumeConnection();
-    void sendMessage(@Nullable String message, @Nullable InAppChatMobileAttachment attachment);
-    void sendMessage(@NotNull String message);
-    void sendDraft(@NotNull String draft);
+    void send(@NotNull MessagePayload payload, @Nullable String threadId);
+    void send(@NotNull MessagePayload payload);
     void sendContextualData(@NotNull String data, @NotNull MultithreadStrategy multiThreadFlag);
+    void createThread(@NotNull MessagePayload payload);
     void getThreads();
     void getActiveThread();
     void showThread(@NotNull String threadId);
@@ -2382,6 +2432,185 @@ public interface LivechatWidgetApi {
 
 </p>
 </details>
+
+### LivechatWidgetApi events listener
+
+To get the real return value from the Livechat widget, you should use the `LivechatWidgetEventsListener`.
+This listener provides events that you can handle to get the actual data from the widget.
+
+```kotlin
+/**
+ * Interface for listening to events from livechat widget.
+ *
+ * You can use [DefaultLivechatWidgetEventsListener] to override only necessary methods.
+ */
+interface LivechatWidgetEventsListener {
+
+    /**
+     * Called when livechat widget page starts loading.
+     */
+    fun onPageStarted(url: String?)
+
+    /**
+     * Called when livechat widget page loading finished.
+     */
+    fun onPageFinished(url: String?)
+
+    /**
+     * Called when the livechat widget has finished loading.
+     * A success result indicates that the loading process is complete.
+     * The boolean flag in the payload specifies whether the widget is fully loaded and ready for use.
+     * Typically, this flag will be true. However, there are scenarios where the loading completes successfully, but the widget is not loaded,
+     * such as when [LivechatWidgetApi.reset] is called.
+     */
+    fun onLoadingFinished(result: LivechatWidgetResult<Boolean>)
+
+    /**
+     * Called when livechat widget connection is paused.
+     */
+    fun onConnectionPaused(result: LivechatWidgetResult<Unit>)
+
+    /**
+     * Called when livechat widget connection is resumed.
+     */
+    fun onConnectionResumed(result: LivechatWidgetResult<Unit>)
+
+    /**
+     * Called when any message payload is sent.
+     */
+    fun onSent(result: LivechatWidgetResult<LivechatWidgetMessage?>)
+
+    /**
+     * Called when contextual data is sent.
+     */
+    fun onContextualDataSent(result: LivechatWidgetResult<String?>)
+
+    /**
+     * Called when livechat widget threads were requested.
+     */
+    fun onThreadsReceived(result: LivechatWidgetResult<LivechatWidgetThreads>)
+
+    /**
+     * Called when livechat widget active thread was requested.
+     * Success result can contain null if there is no existing thread for current user session or current widget destination is not [LivechatWidgetView.THREAD].
+     */
+    fun onActiveThreadReceived(result: LivechatWidgetResult<LivechatWidgetThread?>)
+
+    /**
+     * Called when livechat widget thread was created.
+     */
+    fun onThreadCreated(result: LivechatWidgetResult<LivechatWidgetMessage?>)
+
+    /**
+     * Called when livechat widget thread is shown.
+     */
+    fun onThreadShown(result: LivechatWidgetResult<LivechatWidgetThread>)
+
+    /**
+     * Called when livechat widget thread list is shown.
+     */
+    fun onThreadListShown(result: LivechatWidgetResult<Unit>)
+
+    /**
+     * Called when livechat widget language is changed.
+     */
+    fun onLanguageChanged(result: LivechatWidgetResult<String?>)
+
+    /**
+     * Called when livechat widget theme is changed.
+     */
+    fun onThemeChanged(result: LivechatWidgetResult<String?>)
+
+    /**
+     * Called when livechat widget controls visibility changes.
+     * It says when you can show or hide input field.
+     */
+    fun onControlsVisibilityChanged(visible: Boolean)
+
+    /**
+     * Called when livechat widget attachment preview is interacted.
+     */
+    fun onAttachmentPreviewOpened(url: String?, type: String?, caption: String?)
+
+    /**
+     * Called when livechat widget view changes.
+     */
+    fun onWidgetViewChanged(view: LivechatWidgetView)
+
+    /**
+     * Called when raw message is received from livechat widget.
+     */
+    fun onRawMessageReceived(message: String?)
+}
+```
+
+### Message payload types
+
+There are three types of messages you can send:
+* Drafts, which are seen only by the agents in Conversations.
+* Basic, for sending either a text or an attachment.
+* Custom Data, which allows you to send a structured custom data related to the conversation, and optionally messages only visible for the agents, or visible by both, the agent and your Livechat user.
+
+`MessagePayload` is base class of all message payload types of Livechat widget.
+
+```kotlin
+/**
+ * Base class for all message payload types of livechat widget.
+ *
+ * Each subclass represents a specific kind of message that can be sent, such as text, draft, attachment, or custom data.
+ *
+ * @property type The type identifier of the message, used to distinguish payload variants.
+ */
+sealed class MessagePayload(
+    val type: LivechatWidgetMessageType
+) {
+
+    /**
+     * Represents a draft message.
+     *
+     * @property message The text content of the draft. Must be non-blank and no longer than
+     * [LivechatWidgetApi.MESSAGE_MAX_LENGTH] characters.
+     *
+     * @throws IllegalArgumentException If [message] is blank or exceeds the maximum allowed length.
+     */
+    data class Draft @Throws(IllegalArgumentException::class) constructor(
+        val message: String
+    ) : MessagePayload(LivechatWidgetMessageType.DRAFT) 
+
+    /**
+     * Represents a basic text message, optionally containing an attachment.
+     *
+     * Either [message] or [attachment] must be provided.
+     *
+     * @property message The text content of the message. Must be non-blank and no longer than
+     * [LivechatWidgetApi.MESSAGE_MAX_LENGTH] characters, if present.
+     * @property attachment An optional attachment associated with the message. Must be valid if provided.
+     *
+     * @throws IllegalArgumentException If both [message] and [attachment] are null,
+     * if [message] is blank or too long, or if [attachment] is invalid.
+     */
+    data class Basic @Throws(IllegalArgumentException::class) @JvmOverloads constructor(
+        val message: String?,
+        override val attachment: InAppChatMobileAttachment? = null,
+    ) : MessagePayload(LivechatWidgetMessageType.BASIC)
+
+    /**
+     * Represents a message containing structured custom data related to the conversation.
+     *
+     * This type of message can optionally include contextual text from the agent and/or the user.
+     *
+     * @property customData A JSON string representing the custom data payload. Must be a valid JSON object.
+     * @property agentMessage An optional message visible only to the agent providing context for the custom data.
+     * @property userMessage An optional message visible only to the user and agent related to the custom data.
+     */
+    data class CustomData @JvmOverloads constructor(
+        val customData: String,
+        val agentMessage: String? = null,
+        val userMessage: String? = null
+    ) : MessagePayload(LivechatWidgetMessageType.CUSTOM_DATA)
+
+}
+```
 
 # Troubleshooting
 
