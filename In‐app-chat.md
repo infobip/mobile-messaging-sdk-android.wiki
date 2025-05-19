@@ -2240,40 +2240,59 @@ interface LivechatWidgetApi {
     var domain: String?
 
     /**
+     * Timeout duration for loading the LiveChat widget, in milliseconds.
+     *
+     * This value must be set **before** calling [loadWidget].
+     *
+     * - **Minimum allowed:** 5,000 ms (5 seconds)
+     * - **Maximum allowed:** 300,000 ms (5 minutes)
+     * - **Default value:** 10,000 ms (10 seconds)
+     *
+     * @throws IllegalStateException if the value is set outside the allowed range.
+     */
+    @set:Throws(IllegalStateException::class)
+    var loadingTimeoutMillis: Long
+
+    /**
      * Triggers livechat widget loading. Does nothing, if widget is already loaded.
      * You can observe loading's result by [LivechatWidgetEventsListener.onLoadingFinished] event.
      * If you want to force load widget again, you need to call [reset] first.
      * If you want to load widget with current `InAppChat` configuration, you can call [loadWidget] without parameters.
+     * You can control widget loading timeout by setting [loadingTimeoutMillis] property.
      *
      * @param widgetId livechat widget id to be loaded, if not provided, it will be taken from current configuration
      * @param jwt jwt token for authentication, if not provided, it will be taken from current `InAppChat` configuration
      * @param domain domain for livechat widget, if not provided, it will be taken from current `InAppChat` configuration
      * @param theme theme for livechat widget, if not provided, it will be taken from current `InAppChat` configuration
+     * @param language language for livechat widget, if not provided, it will be taken from current `InAppChat` configuration
      */
     fun loadWidget(
         widgetId: String? = null,
         jwt: String? = null,
         domain: String? = null,
         theme: String? = null,
+        language: LivechatWidgetLanguage? = null,
     )
 
     /**
      * Triggers livechat widget loading with current `InAppChat` configuration. Does nothing, if widget is already loaded.
      * You can observe loading's result by [LivechatWidgetEventsListener.onLoadingFinished] event.
      * If you want to force load widget again, you need to call [reset] first.
+     * You can control widget loading timeout by setting [loadingTimeoutMillis] property.
      *
      * @param widgetId livechat widget id to be loaded, if not provided, it will be taken from current configuration
      */
     fun loadWidget(
         widgetId: String? = null,
-    ) = loadWidget(widgetId, jwt = null, domain = null, theme = null)
+    ) = loadWidget(widgetId, jwt = null, domain = null, theme = null, language = null)
 
     /**
      * Triggers livechat widget loading with current `InAppChat` configuration. Does nothing, if widget is already loaded.
      * You can observe loading's result by [LivechatWidgetEventsListener.onLoadingFinished] event.
      * If you want to force load widget again, you need to call [reset] first.
+     * You can control widget loading timeout by setting [loadingTimeoutMillis] property.
      */
-    fun loadWidget() = loadWidget(widgetId = null, jwt = null, domain = null, theme = null)
+    fun loadWidget() = loadWidget(widgetId = null, jwt = null, domain = null, theme = null, language = null)
 
     /**
      * Pauses livechat widget connection, but widget stay loaded in WebView.
@@ -2411,7 +2430,9 @@ public interface LivechatWidgetApi {
     @Nullable JwtProvider getJwtProvider();
     void setDomain(@Nullable String domain);
     @Nullable String getDomain();
-    void loadWidget(@Nullable String widgetId, @Nullable String jwt, @Nullable String domain, @Nullable String theme);
+    @Throws(IllegalArgumentException) void setLoadingTimeoutMillis(@NotNull Long timeout);
+    @NotNull Long getLoadingTimeoutMillis();
+    void loadWidget(@Nullable String widgetId, @Nullable String jwt, @Nullable String domain, @Nullable String theme, @Nullable LivechatWidgetLanguage language);
     void loadWidget(@Nullable String widgetId);
     void loadWidget();
     void pauseConnection();
