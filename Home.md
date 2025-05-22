@@ -14,6 +14,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 * [Users and installations](Users-and-installations)
   - [Events](Events)
   - [Personalization implementation for mobile apps with authorization](Personalization-implementation-for-mobile-apps-with-authorization)
+  - [User data authorization](User-data-authorization)
 * Messages and notifications management
   - [Message seen status](Message-seen-status)
   - [Message store](Message-Store)
@@ -32,6 +33,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 * [In-app chat](In‐app-chat)
 * [Infobip RTC calls and UI](Infobip-RTC-calls-and-UI)
 * [Backup rules](Backup-rules)
+* [JsonWebToken (JWT) structure and generation example](JsonWebToken-(JWT)-structure-and-generation-example)
 
 ## FAQ
 * [How to display messages when app is running in the foreground?](How-to-display-messages-when-app-is-running-in-the-foreground%3F)
