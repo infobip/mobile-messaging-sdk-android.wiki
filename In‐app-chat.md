@@ -1,4 +1,4 @@
-**Find out more about the Live chat product in the [Infobip docs](https://www.infobip.com/docs/live-chat).**
+**Find out more about the Live Chat product in the [Infobip docs](https://www.infobip.com/docs/live-chat).**
 
 - [Intro](#intro)
 - [Requirements](#requirements)
@@ -32,7 +32,7 @@
 
 # Intro
 
-In-app chat is a mobile component for connecting and interacting with the [Infobip's LiveChat](https://www.infobip.com/docs/live-chat) product. In-app chat is built on top of the [Mobile Messaging SDK](https://github.com/infobip/mobile-messaging-sdk-android) and that's why Mobile Messaging should be included in your application and properly configured.
+In-app chat is a mobile component for connecting and interacting with the [Infobip's Livechat](https://www.infobip.com/docs/live-chat) product. In-app chat is built on top of the [Mobile Messaging SDK](https://github.com/infobip/mobile-messaging-sdk-android) and that's why Mobile Messaging should be included in your application and properly configured.
 
 # Requirements
 
@@ -60,7 +60,7 @@ In-app chat requires from you a careful setup, both in your mobile app and in yo
 1. Include and set up the [Mobile Messaging SDK](https://github.com/infobip/mobile-messaging-sdk-android) in your application. If you haven't already, follow its [Quick start guide](https://github.com/infobip/mobile-messaging-sdk-android#quick-start-guide) carefully. Only by being able to receive a [`pushRegistrationId`](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-do-I-get-Infobip's-unique-(push-registration)-ID%3F) in your device, you'll be able to successfully connect to the In-app chat, which we explain in the next steps.
 
 
-2. Create a [LiveChat Widget](https://www.infobip.com/docs/live-chat/getting-started#web-widget) and [connect](https://www.infobip.com/docs/live-chat/getting-started#installation-mobile-in-app-chat) it with the [Mobile Messaging application profile](https://www.infobip.com/docs/mobile-app-messaging/getting-started#create-and-enable-a-mobile-application-profile) you've created in step 1 to the widget configuration.
+2. Create a [Livechat Widget](https://www.infobip.com/docs/live-chat/getting-started#web-widget) and [connect](https://www.infobip.com/docs/live-chat/getting-started#installation-mobile-in-app-chat) it with the [Mobile Messaging application profile](https://www.infobip.com/docs/mobile-app-messaging/getting-started#create-and-enable-a-mobile-application-profile) you've created in step 1 to the widget configuration.
 
 
 3. Add dependencies to your app's `build.gradle` file:
@@ -118,7 +118,7 @@ In-app chat SDK provides also another more flexible and customizable ways to sho
 
 # Customer's Chat History
 
-Once your app is installed, it is assigned a set of IDs for receiving push notifications and connecting to LiveChat. Additionally, a mostly empty "person" entity is automatically created on the Infobip side as part of the installation. For more details, see another page explaining [users and installations terminology](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Users-and-installations).
+Once your app is installed, it is assigned a set of IDs for receiving push notifications and connecting to Livechat. Additionally, a mostly empty "person" entity is automatically created on the Infobip side as part of the installation. For more details, see another page explaining [users and installations terminology](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Users-and-installations).
 
 While having an anonymous customer/person fits some use cases, most likely you'll have an authenticated customer you can/want to identify (for example, by their email, phone number, or some other unique ID). To do so, use the [Personalize feature](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Users-and-installations#personalization-external-user-id-emails-and-phone-numbers) of the Mobile messaging SDK. You can link your customer to your app installation and also you'll be able to recover a chat history with that customer.
 
@@ -685,7 +685,7 @@ class InAppChatFragment {
 
     /**
      * Set the theme of the Livechat Widget.
-     * You can define widget themes in <a href="https://portal.infobip.com/apps/livechat/widgets">Live chat widget setup page</a> in Infobip Portal, section `Advanced customization`.
+     * You can define widget themes in <a href="https://portal.infobip.com/apps/livechat/widgets">Live Chat widget setup page</a> in Infobip Portal, section `Advanced customization`.
      * Please check widget <a href="https://www.infobip.com/docs/live-chat/widget-customization">documentation</a> for more details.
      *
      * Function allows to change widget theme while chat is shown - in runtime.
@@ -1295,7 +1295,7 @@ class InAppChatView {
 
     /**
      * Set the theme of the Livechat Widget.
-     * You can define widget themes in <a href="https://portal.infobip.com/apps/livechat/widgets">Live chat widget setup page</a> in Infobip Portal, section `Advanced customization`.
+     * You can define widget themes in <a href="https://portal.infobip.com/apps/livechat/widgets">Live Chat widget setup page</a> in Infobip Portal, section `Advanced customization`.
      * Please check widget <a href="https://www.infobip.com/docs/live-chat/widget-customization">documentation</a> for more details.
      *
      * Function allows to change widget theme while chat is shown - in runtime.
@@ -1400,15 +1400,12 @@ In-app chat consists of native Android views and Livechat widget presented in `W
 
 ## Android theme
 
-Version [8.0.0](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/8.0.0) onwards introduces a new approach to customize the In-app chat with new attributes. Simultaneously, we have deprecated old customization approach while there is still fallback to the old customization attributes if the new ones are not present.
-
-Final value for every customizable attribute is resolved from multiple source-by-source priority. The source with the highest priority defines a final attribute value. If source does not define an attribute value, there is fallback to the source with lower priority.
+Version [8.0.0](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/8.0.0) onwards introduces a new approach to customizing the In-app chat with new attributes. The final value for every customizable attribute is resolved from multiple source-by-source priorities. The source with the highest priority defines the final attribute value. If a source does not define an attribute value, there is a fallback to the source with a lower priority.
 
 Sources by priority:
-1. `InAppChatTheme` provided in runtime
-2. New-approach `IB_AppTheme.Chat` android theme attribute defined in xml, with items `ibChatToolbarStyle`, `ibChatAttachmentToolbarStyle`, `ibChatInputStyle` and `ibChatStyle`
-3. Old-approach `IB_AppTheme.Chat` android theme attribute defined in xml, with items `colorPrimary`, `colorPrimaryDark`, `colorControlNormal` and `titleTextColor`
-4. [LiveChat widget theme](https://www.infobip.com/docs/live-chat/widget-customization#theme-settings) 
+1. [`InAppChatTheme`](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-chat-sdk/src/main/java/org/infobip/mobile/messaging/chat/view/styles/InAppChatTheme.kt) provided in runtime
+2. `IB_AppTheme.Chat` Android theme defined in xml
+4. [Livechat widget theme](https://www.infobip.com/docs/live-chat/widget-customization#theme-settings) 
 5. [In-app chat default theme](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-chat-sdk/src/main/res/values/styles.xml)
 
 To customize the In-app chat you have to define your own custom theme. There are two ways to do that:
@@ -1424,7 +1421,7 @@ To customize the In-app chat you have to define your own custom theme. There are
   <style name="Demo"/>
 </resources>
 ```
-2. In code, you can pass `InAppChatTheme` to `InAppChat.setTheme()`, which provides same customization as the xml approach.
+2. In code, you can pass [`InAppChatTheme`](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-chat-sdk/src/main/java/org/infobip/mobile/messaging/chat/view/styles/InAppChatTheme.kt) to `InAppChat.setTheme()`, which provides same customization as the xml approach.
 ```kotlin
 InAppChat.getInstance(context).setTheme(
     InAppChatTheme(
@@ -1646,7 +1643,7 @@ You can define your own custom theme for the chat view in `styles.xml` and chang
 
 ## Livechat widget theme
 
-Version [12.4.0](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/12.4.0) onwards introduces a new option to set Livechat widget theme. Livechat widget themes are defined on the [Live chat widget setup page](https://portal.infobip.com/apps/livechat/widgets) on Infobip Portal. You can define multiple custom themes and customize various widget attributes, read [Livechat documentation](https://www.infobip.com/docs/live-chat/widget-customization) to get information about all possible widget customization options.
+Version [12.4.0](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/12.4.0) onwards introduces a new option of setting a Livechat widget theme. Livechat widget themes are defined on the [Live Chat widget setup page](https://portal.infobip.com/apps/livechat/widgets) on Infobip Portal. You can define multiple custom themes and customize various widget attributes. Check out the [Livechat documentation](https://www.infobip.com/docs/live-chat/widget-customization) to learn about all possible widget customization options.
 
 To set Livechat theme in In-app chat you must:
 1. Define the name and values of your theme(s) in a JSON format, under widget section _Theme_ -> _Advance Customisation_, in Infobip Portal.
@@ -1930,16 +1927,19 @@ public void onReceive(Context context, Intent intent) {
 Version [3.1.0](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/3.1.0) onwards adds a feature to send and preview attachments. In order to capture a photo and a video In-app chat SDK declares [`CAMERA`](https://developer.android.com/reference/android/Manifest.permission#CAMERA) permission in `Manifest.xml`.
 
 > ### Note:
-> Media files captured from the camera are saved to the `/DCIM/Infobip` folder. Image files are scaled down to decrease the file size to match the attachment size limit 10MB.
+> Media files captured from the camera are saved to the `/DCIM/Infobip` folder. Image files are scaled down to decrease the file size to match the attachment size limit, by default, if there is not 
+> custom [setup in Livechat Widget](https://www.infobip.com/docs/live-chat/message-types#user-input) it is 10MB .
 
 ## Supported types
 
-| Media type | File size limit | File format                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-|------------|-----------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| image      | 10MB            | jpeg, bmp, gi, svg+xml, png, tiff                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| video      | 10MB            | x-msvideo, mpeg, quicktime, mp4                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| audio      | 10MB            | aac, mp3, amr, AMR, mpeg, ogg, x-wav                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| others     | 10MB            | xml, x-directory, javacript, x-wav, vnd.ms-excel, text/plain, vnd.oasis.opendocument.spreadsheet, vnd.oasis.opendocument.graphics, x-gzip, octet-stream, pdf, msword, json, rtg, text/html, vnd.oasis.opendocument.text, vnd.oasis.opendocument.presentation, zip, vnd.openxmlformats-officedocument.wordprocessingml.document, vnd.openxmlformats-officedocument.presentationml.presentation, vnd.openxmlformats-officedocument.spreadsheetml.sheet |
+By default, In-app chat supports the file types listed in the table below. If the Livechat widget is configured with [custom attachment settings](https://www.infobip.com/docs/live-chat/message-types#custom-allowed-extensions), In-app chat will follow that configuration instead.
+
+| Media type | File size limit | File format                                                                                                                |
+|------------|-----------------|----------------------------------------------------------------------------------------------------------------------------|
+| image      | 10MB            | .jpg, .jpeg, .jpe, .bmp, .gif, .svg, .svgz, .png, .tiff, .tif                                                              |
+| video      | 10MB            | .avi, .mpeg, .mpg, .mpe, .m1v, .m2v, .qt, .mov, .mp4, .mp4v, .mpg4                                                         |
+| audio      | 10MB            | .aac, .mpga, .mp2, .mp2a, .mp3, .m2a, .m3a, .oga, .ogg, .spx, .opus, .wav                                                  |
+| others     | 10MB            | .doc, .dot, .docx, .xls, .xlm, .xla, .xlc, .xlt, .xlw, .xlsx, .pdf, .txt, .text, .conf, .def, .list, .log, .in, .xml, .xsl |
 
 ## Preview
 
@@ -2031,12 +2031,12 @@ data will overwrite the previously sent contextual data.
 There are two possible scenarios:
 
 1. Contextual data is sent **before chat is present and loaded**. In-app chat SDK stores the data and automatically sends it once the chat is loaded.
-2. Contextual data is sent when **chat is present and loaded**. In a single thread, the data will be sent to an open conversation. In [multi-thread](#multiple-chat-threads), LiveChat widget tracks a list of open conversations, and based on the strategy, it will either send it to a currently `ACTIVE` conversation or `ALL` conversations.
+2. Contextual data is sent when **chat is present and loaded**. In a single thread, the data will be sent to an open conversation. In [multi-thread](#multiple-chat-threads), Livechat widget tracks a list of open conversations, and based on the strategy, it will either send it to a currently `ACTIVE` conversation or `ALL` conversations.
 
 ### Multi-thread strategy
 In-app chat supports having [multiple conversations](#multiple-chat-threads) between an agent and a customer. Considering this, In-app chat needs to know to which conversations send contextual data:
 - `ACTIVE` - sends metadata to a currently active conversation
-- `ALL` - sends metadata to all conversations between an agent and a customer (This field has no impact in case of a single-thread LiveChat widget.)
+- `ALL` - sends metadata to all conversations between an agent and a customer (This field has no impact in case of a single-thread Livechat widget.)
 - `ALL_PLUS_NEW` - Sends metadata to all non-closed conversations for the widget and to any newly created conversations within the current session. If you send an event of a different type in the same session after using `ALL_PLUS_NEW`, it will override the previous metadata settings, and newly created chats will no longer receive metadata from the earlier usage of `ALL_PLUS_NEW`.
 
 In-app chat SDK function to send contextual data has two parameters:
@@ -2059,7 +2059,7 @@ chat.sendContextualData("{name: 'Robert'}", ACTIVE);
 
 # Multiple chat threads
 
-A default LiveChat widget takes the name of a channel InAppChat uses in the backend and works with single chat threads: one customer can only have one conversation opened. You can customize this behavior and configure a LiveChat widget to allow for multiple chat threads.
+A default Livechat widget takes the name of a channel InAppChat uses in the backend and works with single chat threads: one customer can only have one conversation opened. You can customize this behavior and configure a Livechat widget to allow for multiple chat threads.
 
 <center><img src="images/InAppChatMultithread.png" alt="Multithread setting" width="400"></center>
 
@@ -2130,7 +2130,7 @@ public class MainActivity extends AppCompatActivity implements InAppChatFragment
 
 # Authenticated chat
 
-It is possible to authenticate a user before accesing InAppChat. To do so, you'll need to enable the following feature in a LiveChat widget.
+It is possible to authenticate a user before accesing InAppChat. To do so, you'll need to enable the following feature in a Livechat widget.
 <center><img src="images/InAppChatJwt.png" alt="Livechat widget JWT authentication setup" width="400"></center>
 
 The authentication is accomplished by combining the Mobile Messaging SDK [personalisation](https://github.com/infobip/mobile-messaging-sdk-android/wiki/users-and-installations) method with a JWT (JSON Web Token). The token needs to be generated at your end. For more details, see the [instructions](https://www.infobip.com/docs/live-chat/user-types#personalization-token-generator-code-examples-enable-authenticated-customers).
@@ -2240,7 +2240,7 @@ interface LivechatWidgetApi {
     var domain: String?
 
     /**
-     * Timeout duration for loading the LiveChat widget, in milliseconds.
+     * Timeout duration for loading the Livechat widget, in milliseconds.
      *
      * This value must be set **before** calling [loadWidget].
      *
@@ -2402,7 +2402,7 @@ interface LivechatWidgetApi {
      *
      * You can observe result by [LivechatWidgetEventsListener.onThemeChanged] event.
      *
-     * You can define widget themes in <a href="https://portal.infobip.com/apps/livechat/widgets">Live chat widget setup page</a> in Infobip Portal, section `Advanced customization`.
+     * You can define widget themes in <a href="https://portal.infobip.com/apps/livechat/widgets">Live Chat widget setup page</a> in Infobip Portal, section `Advanced customization`.
      * Please check widget <a href="https://www.infobip.com/docs/live-chat/widget-customization">documentation</a> for more details.
      *
      * @param themeName theme name to be set
