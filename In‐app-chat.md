@@ -13,8 +13,10 @@
 - [Customize an In-app chat](#customize-an-in-app-chat)
    - [Android theme](#android-theme)
    - [Livechat widget theme](#livechat-widget-theme)
-- [Customize notifications](#customize-notifications)
-- [Handle notification taps](#handle-notification-taps)
+- [Push notifications](#push-notifications)
+   - [Handle notification interaction](#handle-notification-interaction)
+   - [Customize in-app chat message push notifications](#customize-in-app-chat-message-push-notifications)
+   - [Unread in-app chat messages push notification counter](#unread-in-app-chat-messages-push-notification-counter)
 - [In-app chat events](#in-app-chat-events)
     - [Chat runtime events](#chat-runtime-events)
     - [Broadcast events](#broadcast-events)
@@ -22,7 +24,6 @@
     - [Sending](#sending)
     - [Supported types](#supported-types)
     - [Preview](#preview)
-- [Unread chat push messages counter](#unread-chat-push-messages-counter)
 - [Changing localization](#changing-localization)
 - [Sending Contextual Data / Metadata](#sending-contextual-data--metadata)
 - [Multiple chat threads](#multiple-chat-threads)
@@ -1663,13 +1664,111 @@ InAppChat.getInstance(context).setWidgetTheme("myThemeName");
 </p>
 </details>
 
-# Customize notifications
+# Push notifications
 
-Set title and message body in in-app chat notifications and override default values.
-Default value for title is `Chat message`.
-Default value for body is original message content from push notification.
-To use default values again you have to set `setChatPushTitle(null)` and `setChatPushBody(null)`.
+Mobile Messaging SDK triggers the [`NOTIFICATION_TAPPED`](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Library-events#notification_tapped) event when a user taps on a notification.
+There are several types of in-app chat-related notifications:
+ - **In-app chat message push notification** - posted for each message the chat receives while not active or in the background
+ - **[Mobile push notification](https://www.infobip.com/docs/mobile-app-messaging/push-notification) with on tap action _Open chatbot in LiveChat_**
+ - **[Mirror push notification](https://www.infobip.com/docs/mobile-app-messaging/push-notification#mirror-push-notifications) with primary button action _Open chatbot in LiveChat_**
+ - **[In-app message](https://www.infobip.com/docs/mobile-app-messaging/send-in-app-message) with on tap action _Open chatbot in LiveChat_**
 
+Note that in-app chat-related notifications may be recognized by the provided `Message`, in a following way:
+
+You can register a broadcast receiver for the [`NOTIFICATION_TAPPED`](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Library-events#notification_tapped) event and process the corresponding message:
+
+```kotlin
+val tapReceiver = object: BroadcastReceiver() {
+    override fun onReceive(context:Context, intent: Intent) {
+        val message = Message.createFrom(intent)
+        val action = OpenLivechatAction.parseFrom(message)
+        if (message.isChatMessage()) {
+            // in-app chat message push notification tapped
+        } else if (action != null) {
+            // notification action "Open chatbot in LiveChat" triggered
+        }
+    }
+}
+LocalBroadcastManager.getInstance(context).registerReceiver(tapReceiver, IntentFilter(Event.NOTIFICATION_TAPPED.key))
+```
+<details><summary>expand to see Java code</summary>
+<p>
+
+```java
+private final BroadcastReceiver tapReceiver = new BroadcastReceiver() {
+    @Override
+    public void onReceive(Context context, Intent intent) {
+        Message message = Message.createFrom(intent);
+        OpenLivechatAction action = OpenLivechatAction.parseFrom(message);
+        if (message.isChatMessage()) {
+            // in-app chat message notification tapped
+        } else if (action != null) {
+            // notification action "Open chatbot in LiveChat" triggered
+        }
+    }
+};
+
+LocalBroadcastManager.getInstance(context).registerReceiver(tapReceiver, new IntentFilter(Event.NOTIFICATION_TAPPED.getKey()));
+```
+</p>
+</details>
+
+## Handle notification interaction
+
+In-app chat SDK implements default behaviour:
+ - in-app chat message push notification tap opens application's default launcher activity (can be changed in [Notification settings](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Notification-settings#callback-activity)) 
+ - notification action _Open chatbot in LiveChat_ interaction opens the [in-app chat screen](#display-an-in-app-chat-screen)
+
+You can define custom notification interaction handling by implementing `InAppChatNotificationInteractionHandler` interface and passing the instance into the In-app chat SDK. 
+`InAppChatNotificationInteractionHandler.onNotificationInteracted(message: Message)` is triggered every time in-app chat-related notification has been interacted with.
+
+```kotlin
+val notificationInteractionHandler = object: InAppChatNotificationInteractionHandler() {
+    override fun onNotificationInteracted(message: Message) {
+        val action = OpenLivechatAction.parseFrom(message)
+        if (message.isChatMessage()) {
+            // in-app chat message push notification tapped
+        } else if (action != null) {
+            // notification action "Open chatbot in LiveChat" triggered
+        }
+    }
+}
+InAppChat.getInstance(context).setNotificationInteractionHandler(notificationInteractionHandler)
+```
+<details><summary>expand to see Java code</summary>
+<p>
+
+```java
+private InAppChatNotificationInteractionHandler notificationInteractionHandler = new InAppChatNotificationInteractionHandler() {
+    @Override
+    public void onNotificationInteracted(@NonNull Message message) {
+        OpenLivechatAction action = OpenLivechatAction.parseFrom(message);
+        if (message.isChatMessage()) {
+            // in-app chat message notification tapped
+        } else if (action != null) {
+            // notification action "Open chatbot in LiveChat" triggered
+        }
+    }
+};
+InAppChat.getInstance(context).setNotificationInteractionHandler(notificationInteractionHandler);
+```
+</p>
+</details>
+
+Additionally, you can get a default handler. So whenever it is needed, you can inject a custom handler, pass the `null` value to notification interactions that are not handled, or use a default handler again. 
+
+```kotlin
+val currentHandler = InAppChat.getInstance(context).getNotificationInteractionHandler()
+val defaultHandler = InAppChat.getInstance(context).getDefaultNotificationInteractionHandler()
+InAppChat.getInstance(context).setNotificationInteractionHandler(defaultHandler)
+```
+
+## Customize in-app chat message push notifications
+
+Set a title and a message body in the in-app chat message notifications and override default values.
+The default value for a title is `Chat message`.
+The default value for a body is the original message content from a push notification.
+To use default values again, set `setChatPushTitle(null)` and `setChatPushBody(null)`.
 
 ```kotlin
 InAppChat.getInstance(context).setChatPushTitle("Custom chat push title")
@@ -1685,72 +1784,63 @@ InAppChat.getInstance(context).setChatPushBody("Custom chat push body");
 </p>
 </details>
 
-# Handle notification taps
+## Unread in-app chat messages push notification counter
 
-Mobile Messaging SDK triggers the [`NOTIFICATION_TAPPED`](#events) event when a user taps on a chat message notification. 
-Note that chat messages may be recognized by the `Message.isChatMessage()` attribute:
-
-You can register broadcast receiver for this event and process the corresponding message:
-
+Version [5.3.0](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/5.3.0) onwards includes a new API to get and reset current unread chat messages push counter. The counter increments each time the application receives a chat message push. This usually happens when a chat screen is inactive or the application is in the background/terminated state. To get a current counter value use the following API.
 ```kotlin
-val tapReceiver = object: BroadcastReceiver() {
-    override fun onReceive(context:Context, intent: Intent) {
-        val message = Message.createFrom(intent)
-        if (message.isChatMessage()) {
-            // process message
-        }
-    }
+val messageCounter = InAppChat.getInstance(context).messageCounter
+// use the count the way that suits you
+```
+<details><summary>expand to see Java code</summary>
+<p>
+
+```java
+int unreadChatMessagesCount = InAppChat.getInstance(context).getMessageCounter();
+// use the count the way that suits you
+```
+
+</p>
+</details>
+
+In-app chat SDK automatically resets the counter to 0 whenever a user opens the chat screen. However, use the following API to manually reset the counter.
+```kotlin
+InAppChat.getInstance(context).resetMessageCounter()
+```
+
+<details><summary>expand to see Java code</summary>
+<p>
+
+```java
+InAppChat.getInstance(context).resetMessageCounter();
+```
+
+</p>
+</details>
+
+You can set up a broadcast receiver to get updates about the counter in runtime for the [`InAppChatEvent.UNREAD_MESSAGES_COUNTER_UPDATED`](#broadcast-events) event with an extra broadcast parameter `BroadcastParameter.EXTRA_UNREAD_CHAT_MESSAGES_COUNT` of the `int` value. For example:
+```xml
+<receiver android:name=".UnreadMessagesCounterReceiver" android:exported="false">
+    <intent-filter>
+        <action android:name="org.infobip.mobile.messaging.chat.UNREAD_MESSAGES_COUNTER_UPDATED"/>
+    </intent-filter>
+</receiver>
+```
+
+Receiver code:
+```kotlin
+override fun onReceive(context: Context?, intent: Intent) {
+    val unreadChatMessagesCounter = intent.getIntExtra(BroadcastParameter.EXTRA_UNREAD_CHAT_MESSAGES_COUNT)
 }
-LocalBroadcastManager.getInstance(context).registerReceiver(tapReceiver, IntentFilter(Event.NOTIFICATION_TAPPED.key))
 ```
+
 <details><summary>expand to see Java code</summary>
 <p>
 
 ```java
-private final BroadcastReceiver tapReceiver = new BroadcastReceiver() {
-    @Override
-    public void onReceive(Context context, Intent intent) {
-        Message message = Message.createFrom(intent);
-        
-        if (message.isChatMessage()) {
-            // process message
-        }
-    }
-};
-
-LocalBroadcastManager.getInstance(context).registerReceiver(tapReceiver, new IntentFilter(Event.NOTIFICATION_TAPPED.getKey()));
-```
-
-</p>
-</details>
-
-## Tap behavior
-
-The default behavior of the Mobile Messaging SDK is to open a default launcher activity when a user taps on a chat message notification. You can also specify your own activity stack to use:
-
-```kotlin
-InAppChat.getInstance(context).setActivitiesToStartOnMessageTap(FirstActivity::class.java, SecondActivity::class.java)
-```
-<details><summary>expand to see Java code</summary>
-<p>
-
-```java
-InAppChat.getInstance(context).setActivitiesToStartOnMessageTap(FirstActivity.class, SecondActivity.class);
-```
-
-</p>
-</details>
-
-In this case, the library will create a stack of activities in the order specified in the method call: `SecondActivity` will be on the top and then `FirstActivity`. Each activity will receive an intent with a `Message` inside:
-
-```kotlin
-val message: Message = Message.createFrom(intent)
-```
-<details><summary>expand to see Java code</summary>
-<p>
-
-```java
-Message message = Message.createFrom(intent);
+@Override
+public void onReceive(Context context, Intent intent) {
+    int unreadChatMessagesCounter = intent.getIntExtra(BroadcastParameter.EXTRA_UNREAD_CHAT_MESSAGES_COUNT);
+}
 ```
 
 </p>
@@ -1944,68 +2034,6 @@ By default, In-app chat supports the file types listed in the table below. If th
 ## Preview
 
 Version [3.4.0](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/3.4.0) onwards introduces a new feature, attachments preview. In order to save an attachment In-app chat SDK declares [`WRITE_EXTERNAL_STORAGE`](https://developer.android.com/reference/android/Manifest.permission#WRITE_EXTERNAL_STORAGE) permission in `Manifest.xml`.
-
-# Unread chat push messages counter
-
-Version [5.3.0](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/5.3.0) onwards includes a new API to get and reset current unread chat push messages counter. The counter increments each time the application receives a chat push message. This usually happens when a chat screen is inactive or the application is in the background/terminated state. To get a current counter value use the following API.
-```kotlin
-val messageCounter = InAppChat.getInstance(context).messageCounter
-// use the count the way that suits you
-```
-<details><summary>expand to see Java code</summary>
-<p>
-
-```java
-int unreadChatMessagesCount = InAppChat.getInstance(context).getMessageCounter();
-// use the count the way that suits you
-```
-
-</p>
-</details>
-
-The MobileMessaging SDK automatically resets the counter to 0 whenever a user opens the chat screen. However, use the following API in case you need to manually reset the counter.
-```kotlin
-InAppChat.getInstance(context).resetMessageCounter()
-```
-
-<details><summary>expand to see Java code</summary>
-<p>
-
-```java
-InAppChat.getInstance(context).resetMessageCounter();
-```
-
-</p>
-</details>
-
-You can set up a broadcast receiver for `InAppChatEvent.UNREAD_MESSAGES_COUNTER_UPDATED` with an extra broadcast parameter `BroadcastParameter.EXTRA_UNREAD_CHAT_MESSAGES_COUNT` of `int` value, in order to get updates about the counter in runtime, for example:
-```xml
-<receiver android:name=".UnreadMessagesCounterReceiver" android:exported="false">
-    <intent-filter>
-        <action android:name="org.infobip.mobile.messaging.chat.UNREAD_MESSAGES_COUNTER_UPDATED"/>
-    </intent-filter>
-</receiver>
-```
-
-Receiver code:
-```kotlin
-override fun onReceive(context: Context?, intent: Intent) {
-    val unreadChatMessagesCounter = intent.getIntExtra(BroadcastParameter.EXTRA_UNREAD_CHAT_MESSAGES_COUNT)
-}
-```
-
-<details><summary>expand to see Java code</summary>
-<p>
-
-```java
-@Override
-public void onReceive(Context context, Intent intent) {
-    int unreadChatMessagesCounter = intent.getIntExtra(BroadcastParameter.EXTRA_UNREAD_CHAT_MESSAGES_COUNT);
-}
-```
-
-</p>
-</details>
 
 #  Changing localization
 Predefined messages prompted within the In-app chat (such as status updates, button titles, input field prompts) by default are localized in English, but can be changed by selecting a supported language listed in `LivechatWidgetLanguage` enumerator.
