@@ -5,6 +5,7 @@ MobileMessaging.Builder(application)
                 .withoutCarrierInfo()
                 .withoutSystemInfo()
                 .withoutStoringUserData()
+                .withoutStoringInstallationData()
                 .withoutStoringApplicationCode(MyApplicationCodeProvider())
                 .withDisplayNotification(NotificationSettings.Builder(application)
 						.withoutModalInAppNotifications()
@@ -18,6 +19,7 @@ new MobileMessaging.Builder(getApplication())
                 .withoutCarrierInfo()
                 .withoutSystemInfo()
                 .withoutStoringUserData()
+				.withoutStoringInstallationData()
                 .withoutStoringApplicationCode(new MyApplicationCodeProvider())
 				.withDisplayNotification(new NotificationSettings.Builder(application)
 					.withoutModalInAppNotifications()
@@ -62,6 +64,7 @@ public class MyApplicationCodeProvider implements ApplicationCodeProvider {
 - `withoutCarrierInfo()`: Method to opt-out of sending the carrier information to the server by MobileMessaging SDK. Default value is `false`.
 - `withoutSystemInfo()`: Method to opt-out of sending the system information such as OS version, device model, application version to the server by MobileMessaging SDK. Default value is `false`.
 - `withoutStoringUserData()`: Method to opt-out of storing the [User Data](https://github.com/infobip/mobile-messaging-sdk-android/wiki/User-data) locally. Persisting user data locally gives you quick access to the data and eliminates a need to implement the persistent storage yourself. Default value is `false`.
+- `withoutStoringInstallationData()`: Method to opt-out of storing the [Installation Data](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Users-and-installations#installation) locally.
 - `withoutStoringApplicationCode(ApplicationCodeProvider)`: Method to opt-out of storing application code locally (on disk) by MobileMessaging SDK. Use it when you want to take more care about privacy and don't want to store Application code in <i>infobip_application_code</i> string resource nor in our persistent storage, but would like to use it only from memory. In this case, you should provide it on demand. For example, you should implement <b>sync</b> API call to your server where you store required Application code and provide it to `ApplicationCodeProvider.resolve()` method as a return type.
 Sync (not async) API call should be used because we already handle your code in a background thread.
 
