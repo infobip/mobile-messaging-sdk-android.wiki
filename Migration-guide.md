@@ -1,4 +1,5 @@
 * [Changes in documentation](#changes-in-documentation)
+* [Migration from `13.18.x` to `13.19.x`](#migration-from-1318x-to-1319x)
 * [Migration from `13.8.x` to `13.9.x`](#migration-from-138x-to-139x)
 * [Migration from `12.x.x` to `13.x.x`](#migration-from-12xx-to-13xx)
 * [Migration from `12.3.x` to `12.4.x`](#migration-from-123x-to-124x)
@@ -19,6 +20,12 @@
 ## Changes in documentation
 
 `Basic In-App notifications` renamed to [Mirror Push notifications](Mirror-push-notifications), `Full featured in-app notifications` renamed to [In-App messages](In-App-messages).
+
+## Migration from '13.18.x' to '13.19.x'
+
+### Changes for the privacy settings
+
+Since this version we provided possibility to remove and not to store sensitive installation information by calling `withoutStoringInstallationData()` on Mobile Messaging Builder. See more in [Privacy-settings](Privacy-settings).
 
 ## Migration from '13.8.x' to '13.9.x'
 
