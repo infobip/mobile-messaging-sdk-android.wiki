@@ -1,4 +1,5 @@
 * [Changes in documentation](#changes-in-documentation)
+* [Migration from `13.21.x` to `13.22.x`](#migration-from-1321x-to-1322x)
 * [Migration from `13.18.x` to `13.19.x`](#migration-from-1318x-to-1319x)
 * [Migration from `13.8.x` to `13.9.x`](#migration-from-138x-to-139x)
 * [Migration from `12.x.x` to `13.x.x`](#migration-from-12xx-to-13xx)
@@ -20,6 +21,12 @@
 ## Changes in documentation
 
 `Basic In-App notifications` renamed to [Mirror Push notifications](Mirror-push-notifications), `Full featured in-app notifications` renamed to [In-App messages](In-App-messages).
+
+## Migration from '13.21.x' to '13.22.x'
+
+### Changes for the JWT error codes
+
+From this version, the JWT error codes are remapped from `20013` and `20014` to `JWT_TOKEN_STRUCTURE_INVALID` and `JWT_TOKEN_EXPIRED`, accordingly.
 
 ## Migration from '13.18.x' to '13.19.x'
 
