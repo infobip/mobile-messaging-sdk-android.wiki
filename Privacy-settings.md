@@ -76,3 +76,31 @@ Sync (not async) API call should be used because we already handle your code in 
 	> This method was introduced at 2.2.0 library version, switching from using this library version with private shared prefs back to MM SDK version < 2.2.0 is not backwards compatible since older SDK versions use just public prefs by default (and by using this method only private prefs are maintained)
 
 - `NotificationSettings.Builder(this).withoutModalInAppNotifications().build()`: Method to disable displaying of [Mirror push notifications](Mirror-push-notifications) and [In-App messages](In-app-messages). Since [9.0.0-rc](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/9.0.0-rc) version of SDK, Javascript is enabled for the webView for In-App messages' proper work, so you may disable In-Apps by calling this method.
+
+### Removing Logs in Production
+To prevent potential data leakage through logs in production builds, consider using ProGuard rules to remove all logging statements. Add the following rules to your `proguard-rules.pro` file:
+
+```
+# Remove all Android Log calls
+-assumenosideeffects class android.util.Log {
+    public static int v(...);
+    public static int d(...);
+    public static int i(...);
+    public static int w(...);
+    public static int e(...);
+    public static boolean isLoggable(java.lang.String, int);
+}
+
+# Remove MobileMessagingLogger calls
+-assumenosideeffects class org.infobip.mobile.messaging.logging.MobileMessagingLogger {
+    public static void v(...);
+    public static void d(...);
+    public static void i(...);
+    public static void w(...);
+    public static void e(...);
+    public static java.lang.String objectToPrettyString(...);
+}
+```
+
+### Runtime Application Protection
+For additional security, consider implementing runtime application protection measures such as hooking detection to prevent unauthorized runtime manipulation of your application.

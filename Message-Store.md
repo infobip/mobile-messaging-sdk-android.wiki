@@ -155,3 +155,6 @@ Collections.sort(messages);
 
 </p>
 </details>
+
+### Security Considerations
+Since stored messages may contain sensitive user data, consider encrypting the database at rest using established encryption solutions for SQLite databases.
