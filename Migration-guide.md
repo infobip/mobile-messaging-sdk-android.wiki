@@ -1,4 +1,5 @@
 * [Changes in documentation](#changes-in-documentation)
+* [Migration from `13.22.x` to `14.x.x`](#migration-from-1322x-to-14xx)
 * [Migration from `13.21.x` to `13.22.x`](#migration-from-1321x-to-1322x)
 * [Migration from `13.18.x` to `13.19.x`](#migration-from-1318x-to-1319x)
 * [Migration from `13.8.x` to `13.9.x`](#migration-from-138x-to-139x)
@@ -21,6 +22,13 @@
 ## Changes in documentation
 
 `Basic In-App notifications` renamed to [Mirror Push notifications](Mirror-push-notifications), `Full featured in-app notifications` renamed to [In-App messages](In-App-messages).
+
+## Migration from '13.22.x' to '14.x.x'
+
+### Introduction of Android 16
+Since this version, we provide support for Android 16:
+* compileSdkVersion was changed from 35 to 36
+* targetSdkVersion was changed from 35 to 36
 
 ## Migration from '13.21.x' to '13.22.x'
 
