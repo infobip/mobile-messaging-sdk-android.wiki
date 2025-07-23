@@ -2163,11 +2163,13 @@ It is possible to authenticate a user before accesing InAppChat. To do so, you'l
 
 The authentication is accomplished by combining the Mobile Messaging SDK [personalisation](https://github.com/infobip/mobile-messaging-sdk-android/wiki/users-and-installations) method with a JWT (JSON Web Token). The token needs to be generated at your end. For more details, see the [instructions](https://www.infobip.com/docs/live-chat/user-types#personalization-token-generator-code-examples-enable-authenticated-customers).
 
-Authentication will use a unique identifier for your user, such as an email address, a phone number, or an external identifier. It is crucial that the identifier is valid and matches the identity defined in the `UserIdentity` you've passed in the Mobile Messaging SDK [personalisation](https://github.com/infobip/mobile-messaging-sdk-android/wiki/users-and-installations) call. Otherwise, you'll end up with an authentication error.
+Authentication will use a unique identifier for your user, such as an email address, a phone number, or an external identifier. It is crucial that the identifier is valid and matches the identity 
+defined in the `UserIdentity` you've passed in the Mobile Messaging SDK [personalisation](https://github.com/infobip/mobile-messaging-sdk-android/wiki/users-and-installations) call. Otherwise, you'll end up with an authentication error.
 
-InAppChat contains a `JwtProvider` interface to give InAppChat ability to authenticate. Implement the interface and pass the instance into InAppChat. The `JwtProvider.provideJwt()` function can be 
-triggered multiple times during the InAppChat's lifetime due to various events like screen orientation change, internet re-connection, etc. If you can ensure JWT expiration time is more than the
-InAppChat's lifetime, you can return a cached token. Otherwise, it is important to provide a <b>fresh new token for each invocation.</b>
+> ### Note:
+> We highly recommend to visit [JWT payload structure table](https://www.infobip.com/docs/live-chat/users-and-authentication#generate-the-personalization-token-web-authentication) and follow the description for each field.
+
+InAppChat contains a `JwtProvider` interface to give InAppChat ability to authenticate. Implement the interface and pass the instance into InAppChat. The `JwtProvider.provideJwt(JwtCallback)` function may be invoked multiple times during the widget's lifecycle due to events such as screen orientation changes or network reconnections. <b>It is essential to supply a fresh new, valid JWT on each invocation.</b>
 
 ```kotlin
 /*
@@ -2176,10 +2178,17 @@ InAppChat's lifetime, you can return a cached token. Otherwise, it is important 
 3 - You can now display a chat as authenticated by doing the following:
 */
 
-InAppChat.getInstance(context).widgetJwtProvider = JwtProvider {
-    //every invocation creates and returns a fresh token
-    "your JWT"
-}
+InAppChat.getInstance(context).setWidgetJwtProvider(
+  object : JwtProvider {
+    override fun provideJwt(callback: JwtProvider.JwtCallback) {
+      val jwt = "test-jwt" //Network call to get JWT
+      if (jwt.isNotBlank())
+        callback.onJwtReady(jwt)
+      else
+        callback.onJwtError(IllegalStateException("Failed to obtain JWT"))
+    }
+  }
+)
 InAppChat.getInstance(context).inAppChatScreen().show()
 ```
 
@@ -2194,11 +2203,14 @@ InAppChat.getInstance(context).inAppChatScreen().show()
 */
 
 InAppChat.getInstance(context).setWidgetJwtProvider(new JwtProvider() {
-    @Override
-    public String provideJwt() {
-        //every invocation creates and returns a fresh token
-        return "your JWT";
-    }
+  @Override
+  public void provideJwt(@NonNull JwtCallback callback) {
+    String jwt = "test-jwt"; //Network call to get JWT
+    if (jwt != null && !jwt.isEmpty())
+      callback.onJwtReady(jwt);
+    else
+      callback.onJwtError(new IllegalStateException("Failed to obtain JWT"));
+  }
 });
 InAppChat.getInstance(context).inAppChatScreen().show();
 ```
