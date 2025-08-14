@@ -76,6 +76,10 @@ All required components are included into library manifest and manifest merger s
 ```
 
 # ~~Geo~~ (Deprecated)
+
+<details><summary>expand to see code</summary>
+<p>
+
 ```xml  
 <manifest>
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
@@ -142,6 +146,9 @@ All required components are included into library manifest and manifest merger s
 ```
 
 **NOTE:** [RECEIVE_BOOT_COMPLETED](https://developer.android.com/reference/android/Manifest.permission.html#RECEIVE_BOOT_COMPLETED) permission is required in order to properly handle delayed monitoring of geofencing campaigns on a device.
+
+</p>
+</details>
 
 # In-app chat
 ```xml
