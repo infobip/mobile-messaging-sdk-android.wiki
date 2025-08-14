@@ -16,6 +16,9 @@ Also, you can provide WebView URL for push or [Mirror push notification](Mirror-
 
 No additional coding is needed, but you could [customize web view appearance](#customize-web-view-appearance).
 
+> #### Security Notice
+> For enhanced security when opening URLs, you can configure trusted domains to restrict which URLs the SDK is allowed to open. See [Trusted Domains Security](Trusted-domains-security) for more information.
+
 ### Customize web view appearance
 
 You can define your own custom **theme** for the webView in `styles.xml` and change action bar / toolbar and notification bar colors, `colorPrimary` and `colorPrimaryDark` respectively. Use `IB_AppTheme.WebView` name.

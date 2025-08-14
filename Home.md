@@ -34,6 +34,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 * [Infobip RTC calls and UI](Infobip-RTC-calls-and-UI)
 * [Backup rules](Backup-rules)
 * [JsonWebToken (JWT) structure and generation example](JsonWebToken-(JWT)-structure-and-generation-example)
+* [Trusted domains security](Trusted-domains-security)
 
 ## FAQ
 * [How to display messages when app is running in the foreground?](How-to-display-messages-when-app-is-running-in-the-foreground%3F)

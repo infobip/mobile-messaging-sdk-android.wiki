@@ -25,6 +25,9 @@ Will be opened automatically without additional coding.
 
 Example can be found by the link - [How to use "deeplink" to land user to a particular app page?](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-to-use-%22deeplink%22-to-land-user-to-a-particular-app-page%3F)
 
+> #### Security Notice
+> For enhanced security when opening URLs, you can configure trusted domains to restrict which URLs the SDK is allowed to open. See [Trusted Domains Security](Trusted-domains-security) for more information.
+
 ## `Message` object
 
 `Message` object can contain following fields, depending on action, which is used.

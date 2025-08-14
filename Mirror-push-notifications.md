@@ -22,6 +22,9 @@ Mirror push notifications are alerts shown in foreground when user opens the app
 ## Usage
 Default displaying of mirror push notifications is available by using of our SDK and sending a mirror push notification. If you want to opt out and create your own mirror push notifications use [this](Notification-settings#modal-mirror-push-notifications) setting.
 
+> #### Security Notice
+> For enhanced security when opening URLs, you can configure trusted domains to restrict which URLs the SDK is allowed to open. See [Trusted Domains Security](Trusted-domains-security) for more information.
+
 ### Send notification
 After you integrated Mobile Messaging SDK into your app, you just need to send a message using Push HTTP [single](https://www.infobip.com/docs/api/channels/mobile-app-messaging/send-single-push-notification), [multiple](https://www.infobip.com/docs/api/channels/mobile-app-messaging/send-multiple-push-notifications) or [OMNI](https://www.infobip.com/docs/api/channels/omni-failover/send-omni-failover-message) API providing the desired `inAppStyle` notification option - either `MODAL` or `BANNER`. The Mobile Messaging SDK will automatically display the message with appropriate style.
 
