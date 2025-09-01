@@ -69,7 +69,7 @@ In-app chat requires from you a careful setup, both in your mobile app and in yo
 ```groovy
 dependencies {
     ...
-    implementation "com.infobip:infobip-mobile-messaging-android-chat-sdk:12.+@aar"
+    implementation "com.infobip:infobip-mobile-messaging-android-chat-sdk:+@aar"
     implementation 'androidx.exifinterface:exifinterface:1.1.0'  // can be any 1.+ version, 1.1.0 is an example
    
     //since version 8.0.0 you need to add following depencies (if you do not have them already)
@@ -137,106 +137,7 @@ In-app chat screen consists of a 3 UI components: **navigation toolbar**, **mess
 
 ## Display an in-app chat as fragment
 
-There are 2 options how to show `InAppChatFragment`:
-
-1. **[DEPRECATED]** Assisted approach - Fragment instance is created and managed by In-app chat SDK. You can only show and hide fragment. It is similar solution as `InAppChatScreen`, only difference is you can embed fragment into your custom activity. Fragment shows navigation toolbar with logic for internal navigation in [chat with multiple thread](#multiple-chat-threads). Fragment shows also message input with logic required to send messages and attachments, including permissions requests. You have no option hide UI components. To show fragment see [assisted approach](#assisted-approach) section. 
-2. Full ownership - You create and show instance of `InAppChatFragment`. Fragment offers many public properties and functions what provides you significant flexibility. You can control visibility of chat UI components. To show fragment see [Full ownership](#full-ownership) section.
-
-### Assisted approach
-
-> ### Warning:
->
-> We have deprecated assisted approach and it will be removed in near future, use [full ownership](#full-ownership) approach instead.
-
-It is supported from version [4.3.0](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/4.3.0) onwards.
-
-To set up your Activity for using `InAppChatFragment` follow the steps below. Full code can be checked in the [ChatExample](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-demo/src/chat/java/org/infobip/mobile/messaging/demo/MainActivity.java)).
-
-1. Create a layout in your `activity.xml` to use it as a container for the fragment.
-   For `MainActivity` from the ChatExample we used `FrameLayout` - [activity_main.xml](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-demo/src/chat/res/layout/activity_main.xml)
-```xml
-<android.support.design.widget.CoordinatorLayout>
-...
-    <FrameLayout
-        android:id="@+id/fragmentContainer"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent" />
-
-</android.support.design.widget.CoordinatorLayout>
-```
-2. Use the following method to show an in-app chat as Fragment.
-   `containerId` - ID of the fragment container which was added in the previous step;
-   `fragmentManager` - `FragmentManager` an instance to make interaction with Fragment. You can get it from activity, calling `getSupportFragmentManager()`;
-
-```java
-InAppChat.getInstance(context).showInAppChatFragment(fragmentManager, containerId);
-```
-
-3. Implement the `InAppChatFragment.InAppChatActionBarProvider` interface in your Activity.
-
-```kotlin
-class MainActivity: AppCompatActivity(), InAppChatFragment.InAppChatActionBarProvider {
-
-    /* InAppChatActionBarProvider */
-
-    /**
-     * Provide the original ActionBar to give the in-app chat ability to hide it and use its own ActionBar.
-     * It will be hidden when an in-app Chat fragment is shown and returned back when an in-app Chat fragment hidden.
-     */
-    override val originalSupportActionBar: ActionBar?
-        get() = supportActionBar
-
-    /**
-     * Implement a back button behaviour.
-     * Call the following method with a corresponding parameter:
-     * {@link InAppChat#hideInAppChatFragment(FragmentManager)}
-     */
-    override fun onInAppChatBackPressed() {
-        InAppChat.getInstance(this).hideInAppChatFragment(supportFragmentManager)
-        //you can pass "true" as second argument to disconnect chat when fragment is hidden to receive push notifications
-        //InAppChat.getInstance(this).hideInAppChatFragment(supportFragmentManager, true)
-    }
-...
-}
-```
-
-<details><summary>expand to see Java code</summary>
-<p>
-
-```java
-public class MainActivity extends AppCompatActivity implements InAppChatFragment.InAppChatActionBarProvider {
-
-    /* InAppChatActionBarProvider */
-
-    /**
-     * Provide the original ActionBar to give the in-app chat ability to hide it and use its own ActionBar.
-     * It will be hidden when an in-app Chat fragment is shown and returned back when an in-app Chat fragment hidden.
-     */
-    @Nullable
-    @Override
-    public ActionBar getOriginalSupportActionBar() {
-        return getSupportActionBar();
-    }
-
-    /**
-     * Implement a back button behaviour.
-     * Call the following method with a corresponding parameter:
-     * {@link InAppChat#hideInAppChatFragment(FragmentManager)}
-     */
-    @Override
-    public void onInAppChatBackPressed() {
-        InAppChat.getInstance(MainActivity.this).hideInAppChatFragment(getSupportFragmentManager());
-        //you can pass "true" as second argument to disconnect chat when fragment is hidden to receive push notifications
-        //InAppChat.getInstance(this).hideInAppChatFragment(supportFragmentManager, true);
-    }
-...
-}
-```
-
-</p>
-</details>
-
-### Full ownership
+You create and show instance of `InAppChatFragment`. Fragment offers many public properties and functions what provides you significant flexibility. You can control visibility of chat UI components.
 
 Full code of example integration of `InAppChatFragment` can be checked in the [ChatExample application](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-demo/src/chatCommon/java/org/infobip/mobile/messaging/demo/InAppChatFragmentDemoFragment.java).
 
@@ -598,16 +499,6 @@ class InAppChatFragment {
     var handleBackPress: Boolean = true
 
     /**
-     * Set the language of the Livechat Widget.
-     *
-     * Does nothing if [InAppChatFragment] not attached.
-     *
-     * @param locale locale's language is used by Livechat Widget and native parts
-     */
-    @Deprecated("Use setLanguage(LivechatWidgetLanguage) instead")
-    fun setLanguage(locale: Locale)
-
-    /**
      * Set InAppChat language
      *
      * Does nothing if [InAppChatFragment] not attached.
@@ -631,49 +522,12 @@ class InAppChatFragment {
      *
      * Every function invocation will overwrite the previous contextual data.
      *
-     *
-     * @param data                   contextual data in the form of JSON string
-     * @param allMultiThreadStrategy multithread strategy flag, true -> ALL, false -> ACTIVE
-     * @see [InAppChatFragment.EventsListener.onChatLoaded] to detect if chat is loaded
-     */
-    @Deprecated(message = "Use sendContextualData(@Nullable String data, @Nullable MultithreadStrategy flag) instead")
-    fun sendContextualData(data: String, allMultiThreadStrategy: Boolean)
-
-    /**
-     * Set contextual data of the Livechat Widget.
-     *
-     * If the function is called when [InAppChatFragment] is attached and the chat is loaded,
-     * data will be sent immediately, otherwise they will be sent to the chat once it is loaded.
-     *
-     * Every function invocation will overwrite the previous contextual data.
-     *
      * @param data contextual data in the form of JSON string
      * @param flag multithread strategy [MultithreadStrategy]
      * @see [InAppChatFragment.EventsListener.onChatLoaded] to detect if chat is loaded
      */
     fun sendContextualData(data: String, strategy: MultithreadStrategy)
     
-    /**
-     * Sends draft message to be show in chat to peer's chat.
-     *
-     * Does nothing if [InAppChatFragment] not attached.
-     *
-     * @param draft message
-     */
-    @Deprecated("Use send(payload: MessagePayload) with MessagePayload.Draft() instead")
-    fun sendChatMessageDraft(draft: String)
-
-    /**
-     * Sends message to the chat with optional [InAppChatMobileAttachment].
-     *
-     * Does nothing if [InAppChatFragment] not attached.
-     *
-     * @param message message to be sent, max length allowed is 4096 characters
-     * @param attachment to create attachment use [InAppChatMobileAttachment]'s constructor where you provide attachment's mimeType, base64 and filename
-     */
-    @Deprecated("Use send(payload: MessagePayload) with MessagePayload.Basic() instead")
-    fun sendChatMessage(message: String?, attachment: InAppChatMobileAttachment? = null)
-
     /**
      * Sends a message defined by [payload] data with optional [threadId].
      *
@@ -783,14 +637,9 @@ public class InAppChatFragment {
     @NotNull public Boolean getDisconnectChatWhenHidden();
     public void setHandleBackPress(@NotNull Boolean handleBackPress);
     @NotNull public Boolean getHandleBackPress();
-    @Deprecated public void setLanguage(@NotNull Locale locale);
     public void setLanguage(@NotNull LivechatWidgetLanguage language);
     @NotNull public LivechatWidgetLanguage getLanguage();
-    @Deprecated public void sendContextualData(@NotNull String data, @NotNull Boolean allMultiThreadStrategy);
     public void sendContextualData(@NotNull String data, @NotNull MultithreadStrategy flag);
-    @Deprecated public void sendChatMessageDraft(@NotNull String draft);
-    @Deprecated public void sendChatMessage(@Nullable String message);
-    @Deprecated public void sendChatMessage(@Nullable String message, @Nullable InAppChatMobileAttachment attachment);
     public void send(@NotNull MessagePayload payload, @Nullable String threadId);
     public void send(@NotNull MessagePayload payload);
     public void setWidgetTheme(@NotNull String widgetThemeName);
@@ -1176,23 +1025,6 @@ class InAppChatView {
     fun pauseChatConnection()
 
     /**
-     * Stops chat connection.
-     *
-     * It is not needed to use it in most cases as chat connection is established and stopped based on [Lifecycle] provided in [init].
-     * Chat connection is stopped when [Lifecycle.State] is below [Lifecycle.State.STARTED].
-     *
-     * By chat connection you can control push notifications.
-     * Push notifications are active only when chat connection is not active.
-     *
-     * Can be used to enable chat's push notifications when [InAppChatView] is not visible.
-     * Use [restartConnection] to reestablish chat connection.
-     *
-     * To detect if chat connection is stopped use [EventsListener.onChatDisconnected] event from [EventsListener].
-     */
-    @Deprecated("Use pauseChatConnection() instead")
-    fun stopConnection()
-
-    /**
      * Use it to resume chat connection when you previously called [pauseChatConnection].
      *
      * It is not needed to use it in most cases as chat connection is established and stopped based on [Lifecycle] provided in [init].
@@ -1204,27 +1036,6 @@ class InAppChatView {
      * To detect if chat connection was resumed use [EventsListener.onChatConnectionResumed] event from [EventsListener].
      */
     fun resumeChatConnection()
-
-    /**
-     * Use it to re-establish chat connection when you previously called [stopConnection].
-     *
-     * It is not needed to use it in most cases as chat connection is established and stopped based on [Lifecycle] provided in [init].
-     * Chat connection is active only when [Lifecycle.State] is at least [Lifecycle.State.STARTED].
-     *
-     * By chat connection you can control push notifications.
-     * Push notifications are suppressed while the chat connection is active.
-     *
-     * To detect if chat connection was re-established use [EventsListener.onChatReconnected] event from [EventsListener].
-     */
-    @Deprecated("Use resumeChatConnection() instead")
-    fun restartConnection()
-
-    /**
-     * Sets the language of a Livechat Widget
-     * @param locale locale's language is used by Livechat Widget and native parts
-     */
-    @Deprecated("Use setLanguage(LivechatWidgetLanguage) instead",)
-    fun setLanguage(locale: Locale)
 
     /**
      * Set InAppChat language
@@ -1247,41 +1058,11 @@ class InAppChatView {
      *
      * Every function invocation will overwrite the previous contextual data.
      *
-     * @param data                   contextual data in the form of JSON string
-     * @param allMultiThreadStrategy multithread strategy flag, true -> ALL, false -> ACTIVE
-     * @see [InAppChatView.EventsListener.onChatLoaded] to detect if chat is loaded
-     */
-    @Deprecated("Use sendContextualData(data: String, strategy: MultithreadStrategy) instead")
-    fun sendContextualData(data: String, allMultiThreadStrategy: Boolean)
-
-    /**
-     * Set contextual data of the Livechat Widget.
-     *
-     * If the function is called when the chat is loaded,
-     * data will be sent immediately, otherwise they will be sent to the chat once it is loaded.
-     *
-     * Every function invocation will overwrite the previous contextual data.
-     *
      * @param data contextual data in the form of JSON string
      * @param flag multithread strategy [MultithreadStrategy]
      * @see [InAppChatView.EventsListener.onChatLoaded] to detect if chat is loaded
      */
     fun sendContextualData(data: String, strategy: MultithreadStrategy)
-
-    /**
-     * Sends draft message to be show in chat to peer's chat.
-     * @param draft message
-     */
-    @Deprecated("Use send(payload: MessagePayload) with MessagePayload.Draft() instead")
-    fun sendChatMessageDraft(draft: String)
-
-    /**
-     * Sends a message to the chat with optional [InAppChatMobileAttachment].
-     * @param message message to be sent
-     * @param attachment to create an attachment, use [InAppChatMobileAttachment]'s constructor where you provide attachment's mimeType, base64, and filename
-     */
-    @Deprecated("Use send(payload: MessagePayload) with MessagePayload.Basic() instead")
-    fun sendChatMessage(message: String?, attachment: InAppChatMobileAttachment? = null)
 
     /**
      * Sends a message defined by the given [payload] to the specified [threadId], if provided.
@@ -1359,18 +1140,11 @@ class InAppChatView {
 public class InAppChatView {
     
     public void init(@NotNull Lifecycle lifecycle);
-    @Deprecated public void restartConnection();
     public void resumeChatConnection();
-    @Deprecated public void stopConnection();
     public void pauseChatConnection();
-    @Deprecated public void setLanguage(@NotNull Locale locale);
     public void setLanguage(@NotNull LivechatWidgetLanguage language);
     @NotNull public LivechatWidgetLanguage getLanguage();
-    @Deprecated public void sendContextualData(@NotNull String data, @NotNull Boolean allMultiThreadStrategy);
     public void sendContextualData(@NotNull String data, @NotNull MultithreadStrategy flag);
-    @Deprecated public void sendChatMessageDraft(@NotNull String draft);
-    @Deprecated public void sendChatMessage(@Nullable String message);
-    @Deprecated public void sendChatMessage(@Nullable String message, @Nullable InAppChatMobileAttachment attachment);
     public void send(@NotNull MessagePayload payload, @Nullable String threadId);
     public void send(@NotNull MessagePayload payload);
     public boolean isMultiThread();
@@ -1852,21 +1626,23 @@ public void onReceive(Context context, Intent intent) {
 
 In-app chat SDK provides you multiple useful chat related events. Based on the approach you use to display a chat, there are different ways to subscribe for chat events. 
 If you display chat:
-- as [`InAppChatScreen`](#display-an-in-app-chat-screen) or `InAppChatFragment` with [assisted approach](#assisted-approach), you can observe the events using [`InAppChatEventsListener`](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-chat-sdk/src/main/java/org/infobip/mobile/messaging/chat/view/InAppChatEventsListener.kt) interface:
+- as [`InAppChatScreen`](#display-an-in-app-chat-screen), you can observe the events using [`InAppChatEventsListener`](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-chat-sdk/src/main/java/org/infobip/mobile/messaging/chat/view/InAppChatEventsListener.kt) interface:
   ```kotlin
   InAppChat.getInstance(context).setEventsListener(InAppChatEventsListener)
   ```
-- as `InAppChatFragment` with [full ownership approach](#full-ownership), you can observe the events using [`InAppChatFragment.EventsListener`](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-chat-sdk/src/main/java/org/infobip/mobile/messaging/chat/view/InAppChatFragment.kt#L83-L105) interface:
+- as `InAppChatFragment`, you can observe the events using [`InAppChatFragment.EventsListener`](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-chat-sdk/src/main/java/org/infobip/mobile/messaging/chat/view/InAppChatFragment.kt#L83-L105) interface:
   ```kotlin
   InAppChatFragment.eventsListener = object : InAppChatFragment.EventsListener {
     //TODO override interface callbacks
   }
+  inAppChatFragment.eventsListener = eventsListener
   ```
 - as [`InAppChatView`](#display-an-in-app-chat-as-view), you can observe the events using [`InAppChatView.EventsListener`](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-chat-sdk/src/main/java/org/infobip/mobile/messaging/chat/view/InAppChatView.kt#L53-L58) interface:
   ```kotlin
   InAppChatView.eventsListener = object : InAppChatView.EventsListener {
     //TODO override interface callbacks
   }
+  inAppChatView.eventsListener = eventsListener
   ```
   
 ## Broadcast events
@@ -2069,7 +1845,7 @@ In-app chat supports having [multiple conversations](#multiple-chat-threads) bet
 
 In-app chat SDK function to send contextual data has two parameters:
 1. The mandatory data, sent as string, in a format of JavaScript objects and values (for guidance, it must be accepted by JSON.stringify())
-2. Mandatory multithread strategy enum `MultithreadStrategy` flag. Possible values ACTIVE, ALL or ALL_PLUS_NEW.
+2. Mandatory multithread strategy enum `MultithreadStrategy` flag. Possible values `ACTIVE`, `ALL` or `ALL_PLUS_NEW`.
 
 Usage:
 
@@ -2101,60 +1877,11 @@ When the [setting](https://www.infobip.com/docs/live-chat/getting-started#multit
 
 The functionality for multiple chat threads works out of the box. There is no need for extra implementation on the mobile integrator side. But there is something you may need to consider regarding navigation bar and the back button:
 
-InAppChat, when multiple threads are in use, needs to take control over the back button to allow for a return to the threads list. In other words, InAppChat will handle the internal back navigation logic.
-For this reason, if you show [InAppChat as a fragment](#display-an-in-app-chat-as-fragment), it is mandatory to implement `InAppChatFragment.InAppChatActionBarProvider` in your UI component, as shown in the example below.
+InAppChat, when multiple threads are in use, needs to take control over the back button to allow for a return to the threads list. In other words, InAppChat, by default will show own navigation bar and handle the internal back navigation logic.
+For this reason, if you use [InAppChat as a fragment](#display-an-in-app-chat-as-fragment) you have 2 options:
+1. Hide your own navigation bar and leave InAppChat's navigation bar to handle internal navigation.
+2. Hide InAppChat's navigation bar and handle InAppChat navigation using fragment's public functions, see [advanced section](#display-an-in-app-chat-as-fragment).
 If you show InAppChat as an activity, ignore this setup.
-
-```kotlin
-class MainActivity: AppCompatActivity(), InAppChatFragment.InAppChatActionBarProvider {
-
-  override fun onCreate(savedInstanceState: Bundle?) {
-    super.onCreate(savedInstanceState)
-    //Shows in-app chat as Fragment
-    InAppChat.getInstance(applicationContext).showInAppChatFragment(supportFragmentManager, R.id.fragmentContainer)
-  }
-
-  override fun getOriginalSupportActionBar(): ActionBar? = supportActionBar
-
-  override fun onInAppChatBackPressed() {
-    InAppChat.getInstance(this).hideInAppChatFragment(supportFragmentManager)
-    //you can pass "true" as second argument to disconnect chat when fragment is hidden to receive push notifications
-    //InAppChat.getInstance(this).hideInAppChatFragment(supportFragmentManager, true)
-  }
-  
-}
-```
-
-<details><summary>expand to see Java code</summary>
-<p>
-
-```java
-public class MainActivity extends AppCompatActivity implements InAppChatFragment.InAppChatActionBarProvider {
-
-    @Override
-    protected void onCreate(@Nullable Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        //Shows in-app chat as Fragment
-        InAppChat.getInstance(getApplicationContext()).showInAppChatFragment(getSupportFragmentManager(), R.id.fragmentContainer);
-    }
-    
-    @Nullable
-    @Override
-    public ActionBar getOriginalSupportActionBar() {
-        return getSupportActionBar();
-    }
-
-    @Override
-    public void onInAppChatBackPressed() {
-        InAppChat.getInstance(MainActivity.this).hideInAppChatFragment(getSupportFragmentManager());
-        //you can pass "true" as second argument to disconnect chat when fragment is hidden to receive push notifications
-        //InAppChat.getInstance(MainActivity.this).hideInAppChatFragment(getSupportFragmentManager());
-    }
-}
-```
-
-</p>
-</details>
 
 # Authenticated chat
 
@@ -2652,7 +2379,7 @@ sealed class MessagePayload(
      */
     data class Basic @Throws(IllegalArgumentException::class) @JvmOverloads constructor(
         val message: String?,
-        override val attachment: InAppChatMobileAttachment? = null,
+        override val attachment: InAppChatAttachment? = null,
     ) : MessagePayload(LivechatWidgetMessageType.BASIC)
 
     /**
