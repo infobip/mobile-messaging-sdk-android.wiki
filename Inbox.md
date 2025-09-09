@@ -16,22 +16,22 @@ Check latest version [here](https://github.com/infobip/mobile-messaging-sdk-andr
 
 ## Fetching Inbox messages
 
-Inbox messages can be fetched _only_ by personalized users (learn more about personalization [here](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Users-and-installations#personalization-external-user-id-emails-and-phone-numbers)). It is important to mention that only personalization by External User Id is supported, however, since this Id can be any meaningful string, you can specify a unique users Phone number or Email as an External User Id but keep in mind that this is the case-sensitive data.
+Inbox messages can be fetched _only_ by personalized users (learn more about personalization [here](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Users-and-installations#personalization-external-user-id-emails-and-phone-numbers)). It is important to mention that only personalization by External User Id is supported, however, since this Id can be any meaningful string, you can specify a unique users Phone number or Email as an External User Id but keep in mind that this is case-sensitive data.
 
 Mobile Messaging Inbox SDK provides API for fetching messages.
 
 This API requires a securely signed JWT (JSON Web Token encoded in Base64 format) in order to pass authentication on Infobip's server side ([See how to generate JWT](Inbox-authorization)). In order to enable this API, generate JSON Web Token (JWT) for inbox at App Profile configuration page by navigating to "JWT private keys for mobile app inbox" and press "Generate key".
 
-    ```kotlin
-    MobileInbox.getInstance(this).fetchInbox(
-        "<# token - your JWT in Base64 #>",
-        "<# externalUserId - some user Id #>",
-        null,  // MobileInboxFilterOptions
-        object : MobileMessaging.ResultListener<Inbox>() {
-            override fun onResult(result: Result<Inbox, MobileMessagingError>) {
-            }
-        })
-    ```
+```kotlin
+MobileInbox.getInstance(this).fetchInbox(
+    "<# token - your JWT in Base64 #>",
+    "<# externalUserId - some user Id #>",
+    null,  // MobileInboxFilterOptions
+    object : MobileMessaging.ResultListener<Inbox>() {
+        override fun onResult(result: Result<Inbox, MobileMessagingError>) {
+        }
+    })
+```
   
 <details><summary>expand to see Java code</summary>
 <p>
@@ -53,15 +53,15 @@ MobileInbox.getInstance(this).fetchInbox(
 
 For Sandbox App Profiles we also provide API that does not require user to be authenticated (uses application code based authorization):
 
-    ```kotlin
-    MobileInbox.getInstance(this).fetchInbox(
-        "<# externalUserId - some user Id #>",
-        null,  // MobileInboxFilterOptions
-        object : MobileMessaging.ResultListener<Inbox>() {
-            override fun onResult(result: Result<Inbox, MobileMessagingError>) {
-            }
-        })
-    ```
+```kotlin
+MobileInbox.getInstance(this).fetchInbox(
+    "<# externalUserId - some user Id #>",
+    null,  // MobileInboxFilterOptions
+    object : MobileMessaging.ResultListener<Inbox>() {
+        override fun onResult(result: Result<Inbox, MobileMessagingError>) {
+        }
+    })
+```
 
 <details><summary>expand to see Java code</summary>
 <p>
@@ -82,14 +82,14 @@ MobileInbox.getInstance(this).fetchInbox(
 
 This API has no additional requirements authorization and simple to use, but can be used only for testing and demo purposes. In order to enable this API for your App Profile choose the "Application code" radio button in "Inbox authorization type" section on your [App Profile's configuration page](https://portal.infobip.com/apps/mam/profiles).
 
-### Possible errors responses
+### Possible error responses
 
 You need to be very cautious about the Infobip server response when fetching users messages using JWT token based authorization. 
 
 #### "UNAUTHORIZED"
 
 There are many reasons why you might get "UNAUTHORIZED" error response from Infobip backend. For security reasons, we don't disclose any details about the error, so you need to be even more cautious. One of the most common reasons for that error are:
-- Expiration of the JWT token. You always have to use "fresh" token and reissue the new one in case of expiration happened or is about to happen.
+- Expiration of the JWT token. You always have to use "fresh" token and reissue the new one in case the expiration happened or is about to happen.
 - Invalid JWT token payload (missing mandatory claims or headers, typos).
 - Wrong Application Code that is used to generate the JWT token. It's easy to make mistake when you have multiple App Profiles.
 - Invalid secret key used for signing (a typo occurred or the key could have been revoked by you/your colleagues on [App Profile page](https://portal.infobip.com/apps/mam/profiles)).
@@ -108,7 +108,7 @@ MobileInbox.getInstance(this).fetchInbox(
             if (result.error.code == "UNAUTHORIZED") {
                 //TODO: I'm pretty sure the JWT token payload is correct here,
                 // it's just the token got expired,
-                // I will call my backend to reissue the fresh token for me and try again.")
+                // I will call my backend to reissue the fresh token for me and try again.
             }
         }
     })
@@ -205,7 +205,7 @@ MobileInbox.getInstance(this).fetchInbox(
 </p>
 </details>
 
-- filtering by a specific topic can be handy if you have a specific UI/UX approach to separate messages by different topics. By default or in case of `null`, filter by topic is not applied.
+- filtering by a specific topic can be handy if you have a specific UI/UX approach to separate messages by different topics. By default, or in case of `null`, filter by topic is not applied.
 
 ```kotlin
 val promoMessagesFilter = MobileInboxFilterOptions(null, null, "myPromoTopic", null)
@@ -219,6 +219,19 @@ MobileInbox.getInstance(this).fetchInbox(
         }})
 ```
 
+- filtering by multiple topics can be handy if you have a specific UI/UX approach to show messages from multiple topics on the same place. By default, or in case of `null`, filter by topics is not applied.
+
+```kotlin
+val promoMessagesFilter = MobileInboxFilterOptions(null, null, Arrays.asList("myPromoTopic", "myOfferTopic"), null)
+MobileInbox.getInstance(this).fetchInbox(
+    "<# token - your JWT in Base64 #>",
+    "<# externalUserId - some user Id #>",
+    promoMessagesFilter,
+    object : MobileMessaging.ResultListener<Inbox>() {
+        override fun onResult(result: Result<Inbox, MobileMessagingError>) {
+            // get messages, message counters from `inbox` or handle `error`
+        }})
+```
 <details><summary>expand to see Java code</summary>
 <p>
 
