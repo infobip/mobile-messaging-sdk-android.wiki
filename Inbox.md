@@ -169,6 +169,8 @@ MobileInbox.getInstance(this).fetchInbox(
             // handle error or get inbox data:
             Log.d("inbox", "Total number of messages ${inbox?.countTotal}")
             Log.d("inbox", "Total number of unread messages ${inbox?.countUnread}")
+            Log.d("inbox", "Total number of filtered messages ${inbox?.countTotalFiltered}")
+            Log.d("inbox", "Total number of unread filtered messages ${inbox?.countUnreadFiltered}")
             Log.d("inbox", "Fetched messages ${inbox?.messages}")
         }})
 ```
@@ -196,6 +198,8 @@ MobileInbox.getInstance(this).fetchInbox(
             // handle error or get inbox data:
             Log.d("inbox", "Total number of messages " + (inbox != null ? inbox.getCountTotal() : 0));
             Log.d("inbox", "Total number of unread messages " + (inbox != null ? inbox.getCountUnread() : 0));
+            Log.d("inbox", "Total number of filtered messages " + (inbox != null ? inbox.getCountTotalFiltered() : 0));
+            Log.d("inbox", "Total number of unread filtered messages " + (inbox != null ? inbox.getCountUnreadFiltered() : 0));
             Log.d("inbox", "Fetched messages " + inbox.getMessages());
         }
     }
