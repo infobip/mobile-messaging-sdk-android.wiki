@@ -1976,10 +1976,10 @@ If you show InAppChat as an activity, ignore this setup.
 It is possible to authenticate a user before accesing InAppChat. To do so, you'll need to enable the following feature in a Livechat widget.
 <center><img src="images/InAppChatJwt.png" alt="Livechat widget JWT authentication setup" width="400"></center>
 
-The authentication is accomplished by combining the Mobile Messaging SDK [personalisation](https://github.com/infobip/mobile-messaging-sdk-android/wiki/users-and-installations) method with a JWT (JSON Web Token). The token needs to be generated at your end. For more details, see the [instructions](https://www.infobip.com/docs/live-chat/user-types#personalization-token-generator-code-examples-enable-authenticated-customers).
+The authentication is accomplished by combining the Mobile Messaging SDK [personalization](https://github.com/infobip/mobile-messaging-sdk-android/wiki/users-and-installations) method with a JWT (JSON Web Token). The token needs to be generated at your end. For more details, see the [instructions](https://www.infobip.com/docs/live-chat/user-types#personalization-token-generator-code-examples-enable-authenticated-customers).
 
 Authentication will use a unique identifier for your user, such as an email address, a phone number, or an external identifier. It is crucial that the identifier is valid and matches the identity 
-defined in the `UserIdentity` you've passed in the Mobile Messaging SDK [personalisation](https://github.com/infobip/mobile-messaging-sdk-android/wiki/users-and-installations) call. Otherwise, you'll end up with an authentication error.
+defined in the `UserIdentity` you've passed in the Mobile Messaging SDK [personalization](https://github.com/infobip/mobile-messaging-sdk-android/wiki/users-and-installations) call. Otherwise, you'll end up with an authentication error.
 
 > ### Note:
 > We highly recommend to visit [JWT payload structure table](https://www.infobip.com/docs/live-chat/users-and-authentication#generate-the-personalization-token-web-authentication) and follow the description for each field.

@@ -21,7 +21,7 @@
 
 Mobile Messaging SDK employs specific terms in order to address different type of information that you can synchronize towards Infobip Platform. You will see `User` and `Installation` terms in the SDK similarly to what you can see at [People section](https://portal.infobip.com/people/people) at Infobip Portal.
 
-<center><img src="images/UserAndInstallation.png" alt="Seaching for user profile"></center>
+<center><img src="images/UserAndInstallation.png" alt="Searching for user profile"></center>
 
 * `Installation` is a specific installation of your application. Each application installation on a device receives unique installation ID - `pushRegistrationId`. `pushRegistrationId` is a permanent ID assigned to the app once it’s launched up until the moment it’s uninstalled from the device. In this documentation, the terms 'installation' and 'push registration' are used interchangeably and denote the same concept. You can see it as `Mobile App Messaging (Push Notifications)` destination under `Contact Information` tab of a user profile. A single user can have zero or more installations of different applications. You can change some specific settings of each installation of a user, add `Custom attributes` to it or do a remote `Logout` of a specific installation.
 * `User` represents a single person profile with `Standard attributes`, `Custom attributes` and `Tags` which you can set via the SDK.
@@ -55,14 +55,14 @@ MobileMessaging.getInstance(context).fetchInstallation(new ResultListener<Instal
 
 All the current users installations are also available under user profile:
 ```kotlin
-val user: User = ...
+val user: User = MobileMessaging.getInstance(context).user
 val installations: List<Installation> = user.getInstallations()
 ```
 <details><summary>expand to see Java code</summary>
 <p>
 
 ```java
-User user = ...;
+User user = MobileMessaging.getInstance(context).getUser();
 List<Installation> installations = user.getInstallations();
 ```
 
@@ -76,7 +76,7 @@ Infobip creates an empty user profile as soon as device registers on the platfor
 ### Enabling/disabling push registration
 You can temporarily "disable" your installation if you don't want to receive push notifications:
 ```kotlin
-val installation = Installation()
+val installation = MobileMessaging.getInstance(context).installation
 installation.isPushRegistrationEnabled = false
 MobileMessaging.getInstance(context).saveInstallation(installation, object : ResultListener<Installation>() {
     override fun onResult(result: Result<Installation, MobileMessagingError>) {
@@ -88,7 +88,7 @@ MobileMessaging.getInstance(context).saveInstallation(installation, object : Res
 <p>
 
 ```java
-Installation installation = new Installation();
+Installation installation = MobileMessaging.getInstance(context).getInstallation();
 installation.setPushRegistrationEnabled(false);
 MobileMessaging.getInstance(context).saveInstallation(installation, new ResultListener<Installation>() {
     @Override
@@ -104,13 +104,13 @@ MobileMessaging.getInstance(context).saveInstallation(installation, new ResultLi
 ### Setting installation as primary
 On the Infobip account, a single user profile can have one or more mobile devices with the application installed. You might want to mark one of these devices as the primary device and send push messages only to this device (e.g. receive bank authorization codes only on one device). To achieve this and similar use-cases, you can utilize the APIs provided by the Mobile Messaging SDK.
 
-For this feature to work, the API request for sending the push notification must include a special parameter `targetOnlyPrimaryDevices` set to `true`. Parameters for sending a single push notification can be checked in the [Infobip API Docs](https://www.infobip.com/docs/api/channels/mobile-app-messaging/send-single-push-notification). With this parameter, push notifications will not be sent to any installations that are not marked as **primary**. This means that for this feature to work, **both** the mobile implementation and the API request parameter must be used in conjunction.
+For this feature to work, the API request for sending the push notification must include a special parameter `targetOnlyPrimaryDevices` set to `true`. Parameters for sending a single push notification can be checked in the [Infobip API Docs](https://www.infobip.com/docs/api/channels/mobile-app-messaging/send-push/send-push-notifications). With this parameter, push notifications will not be sent to any installations that are not marked as **primary**. This means that for this feature to work, **both** the mobile implementation and the API request parameter must be used in conjunction.
 
 By default, all installations are marked as non-primary. Note that the primary setting is being reset for installation after depersonalization. 
 
 To set a particular installation as primary, either the [Contact Information API](https://www.infobip.com/docs/api/customer-engagement/people/update-push-device-registration) or the following Mobile Messaging SDK API can be used:
 ```kotlin
-val installation = Installation()
+val installation = MobileMessaging.getInstance(context).installation
 installation.isPrimaryDevice = true
 MobileMessaging.getInstance(context).saveInstallation(installation, object: ResultListener<Installation>() {
     override fun onResult(result: Result<Installation, MobileMessagingError>) {
@@ -122,7 +122,7 @@ MobileMessaging.getInstance(context).saveInstallation(installation, object: Resu
 <p>
 
 ```java
-Installation installation = new Installation();
+Installation installation = MobileMessaging.getInstance(context).getInstallation();
 installation.setPrimaryDevice(true);
 MobileMessaging.getInstance(context).saveInstallation(installation, new ResultListener<Installation>() {
     @Override
@@ -137,7 +137,7 @@ MobileMessaging.getInstance(context).saveInstallation(installation, new ResultLi
 
 You can set/reset primary setting for any other installation of a current user:
 ```kotlin
-val pushRegId: String = < Push Registration ID of another installation >
+val pushRegId: String = "< Push Registration ID of another installation >"
 MobileMessaging.getInstance(context).setInstallationAsPrimary(pushRegId, true, object: ResultListener<List<Installation>>() {
     override fun onResult(result: Result<List<Installation>, MobileMessagingError>) {
                     
@@ -148,7 +148,7 @@ MobileMessaging.getInstance(context).setInstallationAsPrimary(pushRegId, true, o
 <p>
 
 ```java
-String pushRegId = < Push Registration ID of another installation >;
+String pushRegId = "< Push Registration ID of another installation >";
 MobileMessaging.getInstance(context).setInstallationAsPrimary(pushRegId, true, new ResultListener<List<Installation>>() {
     @Override
     public void onResult(Result<List<Installation>, MobileMessagingError> result) {
@@ -163,7 +163,7 @@ MobileMessaging.getInstance(context).setInstallationAsPrimary(pushRegId, true, n
 ### Custom attributes
 An `Installation` can have custom attributes in the same way as `User` does, so that you would be able to reach only a specific installation of a user.
 ```kotlin
-val installation = Installation()
+val installation = MobileMessaging.getInstance(context).installation
 installation.setCustomAttribute("OneTimePasswords", CustomAttributeValue(true))
 MobileMessaging.getInstance(context).saveInstallation(installation, object: ResultListener<Installation>() {
     override fun onResult(result: Result<Installation, MobileMessagingError>) {
@@ -175,7 +175,7 @@ MobileMessaging.getInstance(context).saveInstallation(installation, object: Resu
 <p>
 
 ```java
-Installation installation = new Installation();
+Installation installation = MobileMessaging.getInstance(context).getInstallation();
 installation.setCustomAttribute("OneTimePasswords", new CustomAttributeValue(true));
 MobileMessaging.getInstance(context).saveInstallation(installation, new ResultListener<Installation>() {
     @Override
@@ -192,13 +192,13 @@ These custom attributes can be seen under push destination card on a portal:
 <center><img src="images/InstallationCustomAttributes.png" alt="Custom attributes of an installation"/></center>
 
 ## User
-You can provide additional user's data to the server, so that you will be able to send personalised targeted messages to exact user and have other nice features. Library supports a set of predefined attributes as well as custom ones.
+You can provide additional user's data to the server, so that you will be able to send personalized targeted messages to exact user and have other nice features. Library supports a set of predefined attributes as well as custom ones.
 
 You can always get current user data from server via the SDK API. The request produce an HTTP call, so make sure to handle failures if any.
 ```kotlin
 MobileMessaging.getInstance(context).fetchUser(object: ResultListener<User>() {
     override fun onResult(result: Result<User, MobileMessagingError>) {
-    
+        
     }
 })
 ```
@@ -324,7 +324,7 @@ MobileMessaging.getInstance(context).depersonalize(new ResultListener<SuccessPen
 
 You also can depersonalize any installation that is personalized with the current user (perform remote logout):
 ```kotlin
-val pushRegId: String = < push reg id of another installation of user >
+val pushRegId: String = "< push reg id of another installation of user >"
 MobileMessaging.getInstance(context).depersonalizeInstallation(pushRegId, object: ResultListener<List<Installation>>() {
     override fun onResult(result: Result<List<Installation>, MobileMessagingError>) {
     
@@ -335,7 +335,7 @@ MobileMessaging.getInstance(context).depersonalizeInstallation(pushRegId, object
 <p>
 
 ```java
-String pushRegId = < push reg id of another installation of user >;
+String pushRegId = "< push reg id of another installation of user >";
 MobileMessaging.getInstance(context).depersonalizeInstallation(pushRegId, new ResultListener<List<Installation>>() {
     @Override
     public void onResult(Result<List<Installation>, MobileMessagingError> result) {
@@ -400,34 +400,39 @@ MobileMessaging.getInstance(context).personalize(userIdentity, null, false, true
 </details>
 
 ### Standard attributes
-You can set different standard attributes of a user, such as `First name`, `Last name`, `Birthday` etc.:
+You can set different standard attributes of a user, such as `First name`, `Last name`, `Birthday` etc. For editing any attributes of the existing user, perform `fetchUser` first to get server data. Setting values to null (and saving user afterwards) will remove them from the server.
 ```kotlin
-val user = User()
-user.firstName = "John"
-user.lastName = "Doe"
-user.gender = UserAttributes.Gender.Male
-user.birthday = SimpleDateFormat("yyyy-MM-dd").parse("1968-02-10")
+var user: User? = MobileMessaging.getInstance(context).user
 
-MobileMessaging.getInstance(context).saveUser(user, object: ResultListener<User>() {
-    override fun onResult(result: Result<User, MobileMessagingError>) {
-    
-    }
-})
+if (user != null) {
+    user.firstName = "John"
+    user.lastName = "Doe"
+    user.gender = UserAttributes.Gender.Male
+    user.birthday = SimpleDateFormat("yyyy-MM-dd").parse("1968-02-10")
+
+    MobileMessaging.getInstance(context).saveUser(user, object: MobileMessaging.ResultListener<User>() {
+        override fun onResult(result: Result<User, MobileMessagingError>) {
+            // handle result
+        }
+    })
+}
 ```
 <details><summary>expand to see Java code</summary>
 <p>
 
 ```java
-User user = new User();
-user.setFirstName("John");
-user.setLastName("Doe");
-user.setGender(User.Gender.Male);
-user.setBirthday(new SimpleDateFormat("yyyy-MM-dd").parse("1968-02-10"));
+User user = MobileMessaging.getInstance(context).getUser();
 
-MobileMessaging.getInstance(context).saveUser(user, new MobileMessaging.ResultListener<User>() {
+if (user != null) {
+    user.setFirstName("John");
+    user.setLastName("Doe");
+    user.setGender(User.Gender.Male);
+    user.setBirthday(new SimpleDateFormat("yyyy-MM-dd").parse("1968-02-10"));
+
+    MobileMessaging.getInstance(context).saveUser(user, new MobileMessaging.ResultListener<User>() {
     @Override
     public void onResult(Result<User, MobileMessagingError> result) {
-        
+
     }
 });
 ```
@@ -437,8 +442,6 @@ MobileMessaging.getInstance(context).saveUser(user, new MobileMessaging.ResultLi
 
 Please note that `saveUser()` may return a `USER_MERGE_INTERRUPTED` error if you have provided an already existing Phone number, Email, or External User Id that are already taken by another existing user profile. In other words, that particular phone/email/externalUserId is a unique identifier of an already existing user, different from the one that this installation is currently personalized with. You can find more details about this, and other possible errors at [Server errors](Server-errors). If you wish to personalize the app installation with another existing user, that is, merge current user with another one, please use our [Personalize API](https://www.infobip.com/docs/api/customer-engagement/people/personalize-push-instance) or [SDK method](#personalization-external-user-id-emails-and-phone-numbers).
 
-For editing any attributes of the existing user, perform `fetchUser` first to get server data. Setting values to null (and saving user afterwards) will remove them from the user.
-
 ### Custom attributes
 Apart from a list of standard attributes, each `User` can have a set of custom ones. These are commonly used to cover any use-cases about targeting and segmentation, which are not covered by the platform out of the box. Custom attributes are key-value pairs. Keys are of `string` type, values can be of `string`, `number`, `boolean`, `date`, `datetime` or `list of objects` data type. 
 
@@ -446,7 +449,7 @@ Difference between `date` and `datetime` types is that usage of `date` doesn't s
 
 You can easily update custom attributes of a user with the same api:
 ```kotlin
-val user = User()
+val user = MobileMessaging.getInstance(context).user
 user.setCustomAttribute("favouriteMeal", CustomAttributeValue("pizza"))
 user.setCustomAttribute("bootSize", CustomAttributeValue(9))
 user.setCustomAttribute("isSubscribed", CustomAttributeValue(true))
@@ -481,7 +484,7 @@ MobileMessaging.getInstance(context).saveUser(user, object : ResultListener<User
 <p>
 
 ```java
-User user = new User();
+User user = MobileMessaging.getInstance(context).getUser();
 user.setCustomAttribute("favouriteMeal", new CustomAttributeValue("pizza"));
 user.setCustomAttribute("bootSize", new CustomAttributeValue(9));
 user.setCustomAttribute("isSubscribed", new CustomAttributeValue(true));
@@ -557,7 +560,7 @@ Mobile implementation specifics:
 ### Tags
 You can add or remove `Tags` from users based on their preferences or interests. Using `Tags` you can easily segment users which are interested in any specific topic and send messages only to such users.
 ```kotlin
-val user = User()
+val user = MobileMessaging.getInstance(context).user
 user.tags = HashSet(listOf("Promotions", "Transactions"))
 
 MobileMessaging.getInstance(context).saveUser(user, object: MobileMessaging.ResultListener<User>() {
@@ -570,7 +573,7 @@ MobileMessaging.getInstance(context).saveUser(user, object: MobileMessaging.Resu
 <p>
 
 ```java
-User user = new User();
+User user = MobileMessaging.getInstance(context).getUser();
 user.setTags(new HashSet<>(Arrays.asList("Promotions", "Transactions"));
 
 MobileMessaging.getInstance(context).saveUser(user, new MobileMessaging.ResultListener<User>() {

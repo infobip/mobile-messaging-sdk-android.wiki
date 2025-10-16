@@ -61,7 +61,7 @@ public class JwtComposer {
 }
 ```
 
-#### Node JS Example
+#### Node.js Example
 The Node.js example uses `jsonwebtoken` and `uuid` libraries. The `uuid` library is used solely to generate a unique JWT ID.
 
 ```javascript
