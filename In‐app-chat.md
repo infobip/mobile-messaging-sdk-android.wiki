@@ -317,21 +317,7 @@ class MainActivity: AppCompatActivity() {
 
         //3. Set errors handler
         fragment.errorsHandler = object : InAppChatFragment.ErrorsHandler {
-            override fun handlerError(error: String) {
-                //DEPRECATED
-                //Use handleError(exception) instead. InAppChatException will be thrown as replacement. This function will be removed soon.
-            }
-
-            override fun handlerWidgetError(error: String) {
-                //DEPRECATED
-                //Use handleError(exception) instead. LivechatWidgetException will be thrown as replacement. This function will be removed soon.
-            }
-
-            override fun handlerNoInternetConnectionError(hasConnection: Boolean) {
-                //DEPRECATED
-                //Use handleError(exception) instead. InAppChatException.NO_INTERNET_CONNECTION will be thrown as replacement. This function will be removed soon.
-            }
-
+            
             override fun handleError(exception: InAppChatException): Boolean {
                 //Return true if you handled the exception, otherwise fragment's default handler will be used
                 return fragment.defaultErrorsHandler.handleError(exception)
@@ -469,29 +455,13 @@ class MainActivity extends AppCompatActivity {
 
         //3. Set errors handler
         fragment.setErrorsHandler(new InAppChatFragment.ErrorsHandler() {
-            @Override
-            public void handlerError(@NonNull String error) {
-                //DEPRECATED
-                //Use handleError(exception) instead. InAppChatException will be thrown as replacement. This function will be removed soon.
-            }
-
-            @Override
-            public void handlerWidgetError(@NonNull String error) {
-                //DEPRECATED
-                //Use handleError(exception) instead. LivechatWidgetException will be thrown as replacement. This function will be removed soon.
-            }
-
-            @Override
-            public void handlerNoInternetConnectionError(boolean hasConnection) {
-                //DEPRECATED
-                //Use handleError(exception) instead. InAppChatException.NO_INTERNET_CONNECTION will be thrown as replacement. This function will be removed soon.
-            }
-
+            
             @Override
             public boolean handleError(@NonNull InAppChatException exception) {
                 //Return true if you handled the exception, otherwise fragment's default handler will be used
                 return fragment.getDefaultErrorsHandler().handleError(exception);
             }
+            
         });
 
         //4. Add fragment to your activity
@@ -572,6 +542,20 @@ class InAppChatFragment {
      * Default value is true.
      */
     var handleBackPress: Boolean = true
+
+    /**
+     * Timeout duration for loading chat in milliseconds.
+     *
+     * It has no effect if set to null or fragment is not attached yet.
+     *
+     * - **Minimum allowed:** 5,000 ms (5 seconds)
+     * - **Maximum allowed:** 300,000 ms (5 minutes)
+     * - **Default value:** 10,000 ms (10 seconds)
+     *
+     * @throws InAppChatException if the value is set outside the allowed range.
+     */
+    @set:Throws(InAppChatException.LivechatWidgetInvalidLoadingTimeoutValue::class)
+    var loadingTimeoutMillis: Long?
 
     /**
      * Set InAppChat language
@@ -712,6 +696,8 @@ public class InAppChatFragment {
     @NotNull public Boolean getDisconnectChatWhenHidden();
     public void setHandleBackPress(@NotNull Boolean handleBackPress);
     @NotNull public Boolean getHandleBackPress();
+    public void setLoadingTimeoutMillis(@NotNull Long loadingTimeoutMillis);
+    @Nullable public Long getLoadingTimeoutMillis();
     public void setLanguage(@NotNull LivechatWidgetLanguage language);
     @NotNull public LivechatWidgetLanguage getLanguage();
     public void sendContextualData(@NotNull String data, @NotNull MultithreadStrategy flag);
@@ -870,20 +856,6 @@ class MainActivity: AppCompatActivity() {
 
     //3. Sets InAppChatView.ErrorsHandler to handle InAppChatView errors on your own
     inAppChatView.errorsHandler = object : InAppChatView.ErrorsHandler {
-      override fun handlerError(error: String) {
-          //DEPRECATED
-          //Use handleError(exception) instead. InAppChatException will be thrown as replacement. This function will be removed soon.
-      }
-
-      override fun handlerWidgetError(error: String) {
-          //DEPRECATED
-          //Use handleError(exception) instead. LivechatWidgetException will be thrown as replacement. This function will be removed soon.
-      }
-
-      override fun handlerNoInternetConnectionError(hasConnection: Boolean) {
-          //DEPRECATED
-          //Use handleError(exception) instead. InAppChatException.NO_INTERNET_CONNECTION will be thrown as replacement. This function will be removed soon.
-      }
 
       override fun handleError(exception: InAppChatException): Boolean {
           //Return true if you handled the exception, otherwise view's default handler will be used
@@ -1028,29 +1000,13 @@ public class MainActivity extends AppCompatActivity {
 
       //3. Sets your own InAppChatView.ErrorsHandler to handle InAppChatView errors
       inAppChatView.setErrorsHandler(new InAppChatView.ErrorsHandler() {
-        @Override
-        public void handlerError(@NonNull String error) {
-            //DEPRECATED
-            //Use handleError(exception) instead. InAppChatException will be thrown as replacement. This function will be removed soon.
-        }
-
-        @Override
-        public void handlerWidgetError(@NonNull String error) {
-            //DEPRECATED
-            //Use handleError(exception) instead. LivechatWidgetException will be thrown as replacement. This function will be removed soon.
-        }
-
-        @Override
-        public void handlerNoInternetConnectionError(boolean hasConnection) {
-            //DEPRECATED
-            //Use handleError(exception) instead. InAppChatException.NO_INTERNET_CONNECTION will be thrown as replacement. This function will be removed soon.
-        }
-
+          
         @Override
         public boolean handleError(@NonNull InAppChatException exception) {
             //Return true if you handled the exception, otherwise view's default handler will be used
             return inAppChatView.getDefaultErrorsHandler().handleError(exception);
         }
+        
       });
     }
 
@@ -1082,6 +1038,20 @@ class InAppChatView {
      */
     var errorsHandler: ErrorsHandler
     val defaultErrorsHandler: ErrorsHandler
+
+    /**
+     * Timeout duration for loading chat in milliseconds.
+     *
+     * This value must be set **before** calling [init].
+     *
+     * - **Minimum allowed:** 5,000 ms (5 seconds)
+     * - **Maximum allowed:** 300,000 ms (5 minutes)
+     * - **Default value:** 10,000 ms (10 seconds)
+     *
+     * @throws InAppChatException if the value is set outside the allowed range.
+     */
+    @set:Throws(InAppChatException.LivechatWidgetInvalidLoadingTimeoutValue::class)
+    var loadingTimeoutMillis: Long
 
     /**
      * Initialize [InAppChatView] with enclosing android component [Lifecycle].
@@ -1239,6 +1209,8 @@ public class InAppChatView {
     public void setErrorsHandler(@NotNull InAppChatView.ErrorsHandler errorsHandler);
     @NotNull public InAppChatView.ErrorsHandler getErrorsHandler();
     @NotNull public InAppChatView.ErrorsHandler getDefaultErrorsHandler();
+    public void setLoadingTimeoutMillis(@NotNull Long loadingTimeoutMillis);
+    @NotNull public Long getLoadingTimeoutMillis();
     public void setWidgetTheme(@NotNull String widgetThemeName);
     public @Nullable String getWidgetTheme();
     public void createThread(@NotNull MessagePayload payload);
@@ -2095,7 +2067,7 @@ interface LivechatWidgetApi {
     var domain: String?
 
     /**
-     * Timeout duration for loading the Livechat widget, in milliseconds.
+     * Timeout duration for loading the LiveChat widget, in milliseconds.
      *
      * This value must be set **before** calling [loadWidget].
      *
@@ -2103,9 +2075,9 @@ interface LivechatWidgetApi {
      * - **Maximum allowed:** 300,000 ms (5 minutes)
      * - **Default value:** 10,000 ms (10 seconds)
      *
-     * @throws IllegalStateException if the value is set outside the allowed range.
+     * @throws InAppChatException if the value is set outside the allowed range.
      */
-    @set:Throws(IllegalStateException::class)
+    @set:Throws(InAppChatException.LivechatWidgetInvalidLoadingTimeoutValue::class)
     var loadingTimeoutMillis: Long
 
     /**
@@ -2285,7 +2257,7 @@ public interface LivechatWidgetApi {
     @Nullable JwtProvider getJwtProvider();
     void setDomain(@Nullable String domain);
     @Nullable String getDomain();
-    @Throws(IllegalArgumentException) void setLoadingTimeoutMillis(@NotNull Long timeout);
+    @Throws(InAppChatException) void setLoadingTimeoutMillis(@NotNull Long timeout);
     @NotNull Long getLoadingTimeoutMillis();
     void loadWidget(@Nullable String widgetId, @Nullable String jwt, @Nullable String domain, @Nullable String theme, @Nullable LivechatWidgetLanguage language);
     void loadWidget(@Nullable String widgetId);
@@ -2447,11 +2419,11 @@ sealed class MessagePayload(
      * @property message The text content of the draft. Must be non-blank and no longer than
      * [LivechatWidgetApi.MESSAGE_MAX_LENGTH] characters.
      *
-     * @throws IllegalArgumentException If [message] is blank or exceeds the maximum allowed length.
+     * @throws InAppChatException If [message] is blank or exceeds the maximum allowed length.
      */
-    data class Draft @Throws(IllegalArgumentException::class) constructor(
+    data class Draft @Throws(InAppChatException::class) constructor(
         val message: String
-    ) : MessagePayload(LivechatWidgetMessageType.DRAFT) 
+    ) : MessagePayload(LivechatWidgetMessageType.DRAFT)
 
     /**
      * Represents a basic text message, optionally containing an attachment.
@@ -2462,10 +2434,10 @@ sealed class MessagePayload(
      * [LivechatWidgetApi.MESSAGE_MAX_LENGTH] characters, if present.
      * @property attachment An optional attachment associated with the message. Must be valid if provided.
      *
-     * @throws IllegalArgumentException If both [message] and [attachment] are null,
+     * @throws InAppChatException If both [message] and [attachment] are null,
      * if [message] is blank or too long, or if [attachment] is invalid.
      */
-    data class Basic @Throws(IllegalArgumentException::class) @JvmOverloads constructor(
+    data class Basic @Throws(InAppChatException::class) @JvmOverloads constructor(
         val message: String?,
         override val attachment: InAppChatAttachment? = null,
     ) : MessagePayload(LivechatWidgetMessageType.BASIC)
