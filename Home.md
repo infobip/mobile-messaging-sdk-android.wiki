@@ -53,6 +53,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 * [How to apply Firebase configuration in MobileMessaging SDK](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Applying-Firebase-configuration-in-MobileMessaging-SDK)
 * [Android 13 Notification permission handling](Android-13-Notification-Permission-Handling)
 * [Android 14 Full-screen intent notifications](Android-14-Full-screen-Intent-Notifications)
+* [Which dependencies does Android SDK use?](Which-dependencies-does-Android-SDK-use)
 
 ## Troubleshooting and possible errors
 * [Troubleshooting](Troubleshooting)
