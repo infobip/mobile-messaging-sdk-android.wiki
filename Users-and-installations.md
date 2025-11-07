@@ -252,6 +252,8 @@ Following restrictions apply:
 
 It is also possible to set User attributes on personalization using UserAttributes. It will override any existing values, so use carefully.
 
+When doing personalization, there will be user field validation applied, and you can read more about it here: [User data field validation](https://github.com/infobip/mobile-messaging-sdk-android/wiki/User-data-field-validation.md)
+
 ```kotlin
 val userIdentity = UserIdentity()
 userIdentity.externalUserId = "ExternalId"
