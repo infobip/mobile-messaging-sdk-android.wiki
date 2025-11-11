@@ -12,6 +12,7 @@
     + [Depersonalization](#depersonalization)
     + [Personalize with force depersonalization](#personalize-with-force-depersonalization)
     + [Personalize but keep profile as Lead](#personalize-but-keep-profile-as-lead)
+  + [User data field validation](https://github.com/infobip/mobile-messaging-sdk-android/wiki/User-data-field-validation)
   * [Standard attributes](#standard-attributes)
   * [Custom attributes](#custom-attributes-1)
   * [Tags](#tags)
@@ -252,7 +253,7 @@ Following restrictions apply:
 
 It is also possible to set User attributes on personalization using UserAttributes. It will override any existing values, so use carefully.
 
-When doing personalization, there will be user field validation applied, and you can read more about it here: [User data field validation](https://github.com/infobip/mobile-messaging-sdk-android/wiki/User-data-field-validation.md)
+When doing personalization, there will be user field validation applied, and you can read more about it here: [User data field validation](https://github.com/infobip/mobile-messaging-sdk-android/wiki/User-data-field-validation)
 
 ```kotlin
 val userIdentity = UserIdentity()

@@ -191,7 +191,7 @@ Field validation is applied to the following SDK methods:
 
 If you're upgrading from a previous version:
 
-### Before (< 14.7.0)
+### Before (< 14.7.2)
 ```java
 // Invalid data would be sent to the server
 // Server would reject it and return an error
@@ -201,7 +201,7 @@ mobileMessaging.saveUser(user, listener);
 // Error would come back from the server after network round-trip
 ```
 
-### After (>= 14.7.0)
+### After (>= 14.7.2)
 ```java
 // Invalid data is caught immediately before sending to server
 User user = new User();
