@@ -1350,6 +1350,9 @@ Theme attribute `ibChatInputStyle` supports the following chat input style attri
     <item name="ibChatInputSeparatorLineColor">@android:color/darker_gray</item>
     <item name="ibChatInputSeparatorLineVisible">true</item>
     <item name="ibChatInputCursorColor">@android:color/black</item>
+    <item name="ibChatInputCharCounterTextAppearance">@null</item>
+    <item name="ibChatInputCharCounterDefaultColor">#808080</item>
+    <item name="ibChatInputCharCounterAlertColor">#F44336</item>
 </style>
 ```
 
