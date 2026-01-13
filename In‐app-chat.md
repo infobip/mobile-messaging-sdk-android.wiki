@@ -1318,15 +1318,36 @@ Theme attribute `ibChatStyle` supports the following chat style attributes. See 
 <style name="InAppChat.Demo.Chat" parent="Demo">
     <item name="ibChatBackgroundColor">@android:color/white</item>
     <item name="ibChatProgressBarColor">@android:color/black</item>
-    <item name="ibChatNetworkConnectionErrorText">Your custom network connection error message</item>
-    <item name="ibChatNetworkConnectionErrorTextColor">@android:color/black</item>
+
+    <!-- Network Connection Error Banner -->
+    <item name="ibChatNetworkConnectionErrorText">No internet connection.</item>
+    <item name="ibChatNetworkConnectionErrorTextColor">@android:color/white</item>
     <item name="ibChatNetworkConnectionErrorTextAppearance">@style/TextAppearance.MaterialComponents.Subtitle1</item>
-    <item name="ibChatNetworkConnectionErrorLabelBackgroundColor">@android:color/gray</item>
+    <item name="ibChatNetworkConnectionErrorBackgroundColor">@android:color/black</item>
+    <item name="ibChatNetworkConnectionErrorIcon">@drawable/ib_chat_network_error_icon</item>
+    <item name="ibChatNetworkConnectionErrorIconTint">@android:color/white</item>
+    <item name="ibChatNetworkConnectionErrorIconVisible">true</item>
+
+    <!-- Error Screen (displayed when chat fails to load) -->
+    <item name="ibChatErrorTitleText">Something went wrong</item>
+    <item name="ibChatErrorTitleTextColor">@android:color/black</item>
+    <item name="ibChatErrorTitleTextAppearance">@style/TextAppearance.MaterialComponents.Headline6</item>
+    <item name="ibChatErrorDescriptionText">Try again, later or contact customer support.</item>
+    <item name="ibChatErrorDescriptionTextColor">@android:color/black</item>
+    <item name="ibChatErrorDescriptionTextAppearance">@style/TextAppearance.MaterialComponents.Body1</item>
+    <item name="ibChatErrorBackgroundColor">@android:color/white</item>
+    <item name="ibChatErrorIcon">@drawable/ib_chat_error</item>
+    <item name="ibChatErrorIconTint">@null</item>
+    <item name="ibChatErrorRefreshButtonText">Refresh</item>
+    <item name="ibChatErrorRefreshButtonTextColor">@android:color/black</item>
+    <item name="ibChatErrorRefreshButtonVisible">true</item>
 </style>
 ```
 
 > ### Note:
-> `ibChatNetworkConnectionErrorTextColor` value takes precedence over `ibChatNetworkConnectionErrorTextAppearance`'s `textColor` attribute value.
+> `ibChatNetworkConnectionErrorTextColor`, `ibChatErrorTitleTextColor`, `ibChatErrorDescriptionTextColor` and `ibChatErrorRefreshButtonTextColor` values take precedence over their respective `*TextAppearance` attributes `textColor` values.
+>
+> **Error UI Behavior:** The network connection error banner appears when the device loses internet connectivity while chat is active. The full-screen error view appears when the chat fails to load (e.g., configuration error, authentication failure). The error description automatically includes the error reason code if available and not overridden by custom defined value.
 
 ### Chat input style
 

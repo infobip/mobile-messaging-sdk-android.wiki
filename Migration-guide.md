@@ -1,4 +1,5 @@
 * [Changes in documentation](#changes-in-documentation)
+* [Migration from `14.9.x` to `14.10.x`](#migration-from-149x-to-1410x)
 * [Migration from `14.3.x` to `14.4.x`](#migration-from-143x-to-144x)
 * [Migration from `13.22.x` to `14.x.x`](#migration-from-1322x-to-14xx)
 * [Migration from `13.21.x` to `13.22.x`](#migration-from-1321x-to-1322x)
@@ -23,6 +24,102 @@
 ## Changes in documentation
 
 `Basic In-App notifications` renamed to [Mirror Push notifications](Mirror-push-notifications), `Full featured in-app notifications` renamed to [In-App messages](In-App-messages).
+
+## Migration from '14.9.x' to '14.10.x'
+
+### Changes for the in-app chat
+
+Version [14.10.0](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/14.10.0) onwards introduces following changes:
+
+#### Deprecated:
+
+The following attributes are deprecated and will be removed in a future major version. They remain functional but are replaced by more consistently named alternatives:
+
+| Deprecated Attribute                               | Replacement                                           | Migration                      |
+|----------------------------------------------------|-------------------------------------------------------|--------------------------------|
+| `ibChatNetworkConnectionErrorLabelBackgroundColor` | `ibChatNetworkConnectionErrorBackgroundColor`         | Simple rename in XML theme     |
+| `InAppChatStyle.networkConnectionText`             | `InAppChatStyle.networkConnectionErrorText`           | Simple property rename in code |
+| `InAppChatStyle.networkConnectionTextRes`          | `InAppChatStyle.networkConnectionErrorTextRes`        | Simple property rename in code |
+| `InAppChatStyle.networkConnectionTextAppearance`   | `InAppChatStyle.networkConnectionErrorTextAppearance` | Simple property rename in code |
+| `InAppChatStyle.networkConnectionTextColor`        | `InAppChatStyle.networkConnectionErrorTextColor`      | Simple property rename in code |
+
+#### Migration Examples:
+
+**XML Theme Migration:**
+
+Before:
+```xml
+<style name="MyChat" parent="IB.Chat">
+    <item name="ibChatNetworkConnectionErrorLabelBackgroundColor">@color/error_red</item>
+</style>
+```
+
+After:
+```xml
+<style name="MyChat" parent="IB.Chat">
+    <item name="ibChatNetworkConnectionErrorBackgroundColor">@color/error_red</item>
+</style>
+```
+
+**Kotlin Programmatic Migration:**
+
+Before:
+```kotlin
+val style = InAppChatStyle(
+    networkConnectionText = "No internet connection.",
+    networkConnectionTextColor = Color.WHITE,
+    // ... other properties
+)
+InAppChat.getInstance(context).setTheme(
+    InAppChatTheme(chatStyle = style, /* ... */)
+)
+```
+
+After:
+```kotlin
+val style = InAppChatStyle(
+    networkConnectionErrorText = "No internet connection.",
+    networkConnectionErrorTextColor = Color.WHITE,
+    networkConnectionErrorBackgroundColor = Color.parseColor("#CF182E"),
+    networkConnectionErrorIcon = R.drawable.ic_network_error,
+    networkConnectionErrorIconVisible = true,
+    // ... other properties
+)
+InAppChat.getInstance(context).setTheme(
+    InAppChatTheme(chatStyle = style, /* ... */)
+)
+```
+
+<details>
+<summary>Java</summary>
+
+Before:
+```java
+InAppChatStyle style = new InAppChatStyle();
+style.setNetworkConnectionText("No internet connection.");
+style.setNetworkConnectionTextColor(Color.WHITE);
+// ... other setters
+
+InAppChat.getInstance(context).setTheme(
+    new InAppChatTheme(/* ... */, style, /* ... */)
+);
+```
+
+After:
+```java
+InAppChatStyle style = new InAppChatStyle();
+style.setNetworkConnectionErrorText("No internet connection.");
+style.setNetworkConnectionErrorTextColor(Color.WHITE);
+style.setNetworkConnectionErrorBackgroundColor(Color.parseColor("#CF182E"));
+style.setNetworkConnectionErrorIcon(R.drawable.ic_network_error);
+style.setNetworkConnectionErrorIconVisible(true);
+// ... other setters
+
+InAppChat.getInstance(context).setTheme(
+    new InAppChatTheme(/* ... */, style, /* ... */)
+);
+```
+</details>
 
 ## Migration from '14.3.x' to '14.4.x'
 
