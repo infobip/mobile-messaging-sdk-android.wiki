@@ -177,9 +177,9 @@ The In-app chat SDK displays three types of errors to users:
         - Use the default error handler and customize the snackbar appearance using [chat customization options](#customize-an-in-app-chat)
 
 <p align="center">
-  <img src="/images/ChatFullScreenError.jpeg" alt="Full Screen Error" width="250"/>
-  <img src="/images/ChatNetworkError.jpeg" alt="Network Connection Error" width="250"/>
-  <img src="/images/ChatSnackbarError.jpeg" alt="Chat Error Snackbar" width="250"/>
+  <img src="images/ChatFullScreenError.jpeg" alt="Full Screen Error" width="250"/>
+  <img src="images/ChatNetworkError.jpeg" alt="Network Connection Error" width="250"/>
+  <img src="images/ChatSnackbarError.jpeg" alt="Chat Error Snackbar" width="250"/>
 </p>
 
 **Setting a custom error handler:**

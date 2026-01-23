@@ -28,7 +28,7 @@
 
 ## Migration from '14.10.x' to '14.11.x'
 
-See [migrations/migration-14.10.x-to-14.11.x.md](migrations/migration-14.10.x-to-14.11.x.md)
+See [migration-14.10.x-to-14.11.x](migration-14.10.x-to-14.11.x)
 
 ## Migration from '14.9.x' to '14.10.x'
 
