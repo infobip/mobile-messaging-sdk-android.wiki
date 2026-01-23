@@ -71,7 +71,7 @@ dependencies {
     ...
     implementation "com.infobip:infobip-mobile-messaging-android-chat-sdk:+@aar"
     implementation 'androidx.exifinterface:exifinterface:1.1.0'  // can be any 1.+ version, 1.1.0 is an example
-   
+
     //since version 8.0.0 you need to add following depencies (if you do not have them already)
     implementation 'org.jetbrains.kotlin:kotlin-stdlib:+'
     implementation 'androidx.databinding:viewbinding:+'
@@ -156,6 +156,34 @@ You can handle chat-related errors by setting an `errorHandler` before showing t
 - **Error Logging:** Report errors to remote logging services for monitoring.
 - **Fallback Actions:** Redirect users to alternative support channels if chat is unavailable.
 
+**Error types:**
+
+The In-app chat SDK displays three types of errors to users:
+
+1. **Full Screen Error** - Displayed as a full-screen view when the chat fails to load completely. Users can tap a "Refresh" button to retry loading the chat.
+    - **Behavior:** This error is fully handled by the In-app chat SDK and will always be displayed when a critical loading failure occurs.
+    - **Customization:** You can only customize its appearance using [chat customization options](#customize-an-in-app-chat). You cannot prevent it from being shown.
+
+2. **Network Connection Error** - Displayed as a warning snackbar when the device loses internet connectivity.
+    - **Behavior:** This error is shown by the default error handler.
+    - **Customization:** You can either:
+        - Use a custom `errorHandler` to handle network errors yourself (the snackbar will not be shown)
+        - Use the default error handler and customize the snackbar appearance using [chat customization options](#customize-an-in-app-chat)
+
+3. **Chat Error Snackbar** - Displayed as a snackbar for chat operation errors such as message send failures, API errors, or other non-critical issues.
+    - **Behavior:** This error is shown by the default error handler.
+    - **Customization:** You can either:
+        - Use a custom `errorHandler` to handle chat errors yourself (the snackbar will not be shown)
+        - Use the default error handler and customize the snackbar appearance using [chat customization options](#customize-an-in-app-chat)
+
+<p align="center">
+  <img src="/images/ChatFullScreenError.jpeg" alt="Full Screen Error" width="250"/>
+  <img src="/images/ChatNetworkError.jpeg" alt="Network Connection Error" width="250"/>
+  <img src="/images/ChatSnackbarError.jpeg" alt="Chat Error Snackbar" width="250"/>
+</p>
+
+**Setting a custom error handler:**
+
 ```kotlin
 val chatScreen = InAppChat.getInstance(context).inAppChatScreen()
 chatScreen.errorHandler = object : InAppChatErrorsHandler {
@@ -207,7 +235,7 @@ You create and show instance of `InAppChatFragment`. Fragment offers many public
 Full code of example integration of `InAppChatFragment` can be checked in the [ChatExample application](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-demo/src/chatCommon/java/org/infobip/mobile/messaging/demo/InAppChatFragmentDemoFragment.java).
 
 Version [12.8.0](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/12.8.0) onwards introduces many new public properties and functions in `InAppChatFragment` class.
-You can control visibility of navigation toolbar and message input. You can decide to hide it if you want to implement custom replacement. Although you have a full control over the chat screen 
+You can control visibility of navigation toolbar and message input. You can decide to hide it if you want to implement custom replacement. Although you have a full control over the chat screen
 content, there are steps we recommend you to follow:
 
 1. Create instance `InAppChatFragment` instance and set UI components visibility.
@@ -226,7 +254,7 @@ class MainActivity: AppCompatActivity() {
         fragment = InAppChatFragment()
         fragment.withInput = false
         fragment.withToolbar = true
-        
+
         //2. Set events listener
         fragment.eventsListener = object : InAppChatFragment.EventsListener {
 
@@ -317,14 +345,14 @@ class MainActivity: AppCompatActivity() {
 
         //3. Set errors handler
         fragment.errorsHandler = object : InAppChatFragment.ErrorsHandler {
-            
+
             override fun handleError(exception: InAppChatException): Boolean {
                 //Return true if you handled the exception, otherwise fragment's default handler will be used
                 return fragment.defaultErrorsHandler.handleError(exception)
             }
 
         }
-        
+
         //4. Add fragment to your activity
         supportFragmentManager
             .beginTransaction()
@@ -357,7 +385,7 @@ class MainActivity extends AppCompatActivity {
 
             @Override
             public void onChatLoadingFinished(@NonNull LivechatWidgetResult<Unit> result) {
-               //Called once chat has been loaded and connection established. 
+               //Called once chat has been loaded and connection established.
             }
 
             @Override
@@ -409,7 +437,7 @@ class MainActivity extends AppCompatActivity {
             @Override public void onChatLanguageChanged(@NonNull LivechatWidgetResult<String> result) {
                 //Called when chat language has been changed.
             }
-            
+
             @Override
             public void onChatWidgetThemeChanged(@NonNull LivechatWidgetResult<String> result) {
                 //Called when chat theme has been changed.
@@ -455,13 +483,13 @@ class MainActivity extends AppCompatActivity {
 
         //3. Set errors handler
         fragment.setErrorsHandler(new InAppChatFragment.ErrorsHandler() {
-            
+
             @Override
             public boolean handleError(@NonNull InAppChatException exception) {
                 //Return true if you handled the exception, otherwise fragment's default handler will be used
                 return fragment.getDefaultErrorsHandler().handleError(exception);
             }
-            
+
         });
 
         //4. Add fragment to your activity
@@ -586,7 +614,7 @@ class InAppChatFragment {
      * @see [InAppChatFragment.EventsListener.onChatLoaded] to detect if chat is loaded
      */
     fun sendContextualData(data: String, strategy: MultithreadStrategy)
-    
+
     /**
      * Sends a message defined by [payload] data with optional [threadId].
      *
@@ -743,7 +771,7 @@ Version [8.0.0](https://github.com/infobip/mobile-messaging-sdk-android/releases
 
 ```kotlin
 class MainActivity: AppCompatActivity() {
-  
+
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
     //1. Injects activity's lifecycle
@@ -851,7 +879,7 @@ class MainActivity: AppCompatActivity() {
       ) {
           //Called when attachment from chat has been interacted.
       }
-      
+
     }
 
     //3. Sets InAppChatView.ErrorsHandler to handle InAppChatView errors on your own
@@ -863,7 +891,7 @@ class MainActivity: AppCompatActivity() {
       }
 
     }
-    
+
   }
 
 }
@@ -881,13 +909,13 @@ public class MainActivity extends AppCompatActivity {
       //1. Injects activity's lifecycle
       InAppChatView inAppChatView = findViewById(R.id.inAppChatView);
       inAppChatView.init(getLifecycle());
-      
+
       //2. Set InAppChatView.EventsListener to handle multithread internal navigation
       inAppChatView.setEventsListener(new InAppChatView.EventsListener() {
 
         @Override
         public void onChatLoadingFinished(@NonNull LivechatWidgetResult<Unit> result) {
-            //Called once chat has been loaded and connection established. 
+            //Called once chat has been loaded and connection established.
         }
 
         @Override
@@ -995,18 +1023,18 @@ public class MainActivity extends AppCompatActivity {
         public void onChatAttachmentPreviewOpened(@Nullable String url, @Nullable String type, @Nullable String caption) {
             //Called when attachment from chat has been interacted.
         }
-        
+
       });
 
       //3. Sets your own InAppChatView.ErrorsHandler to handle InAppChatView errors
       inAppChatView.setErrorsHandler(new InAppChatView.ErrorsHandler() {
-          
+
         @Override
         public boolean handleError(@NonNull InAppChatException exception) {
             //Return true if you handled the exception, otherwise view's default handler will be used
             return inAppChatView.getDefaultErrorsHandler().handleError(exception);
         }
-        
+
       });
     }
 
@@ -1027,7 +1055,7 @@ class InAppChatView {
      * Returns true if a chat is synchronized and multithread feature is enabled; otherwise returns false
      */
     val isMultiThread: Boolean
-    
+
     /**
      * [InAppChatView] event listener to listen to Livechat widget events.
      */
@@ -1194,7 +1222,7 @@ class InAppChatView {
 
 ```java
 public class InAppChatView {
-    
+
     public void init(@NotNull Lifecycle lifecycle);
     public void resumeChatConnection();
     public void pauseChatConnection();
@@ -1238,7 +1266,7 @@ Version [8.0.0](https://github.com/infobip/mobile-messaging-sdk-android/releases
 Sources by priority:
 1. [`InAppChatTheme`](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-chat-sdk/src/main/java/org/infobip/mobile/messaging/chat/view/styles/InAppChatTheme.kt) provided in runtime
 2. `IB_AppTheme.Chat` Android theme defined in xml
-4. [Livechat widget theme](https://www.infobip.com/docs/live-chat/widget-customization#theme-settings) 
+4. [Livechat widget theme](https://www.infobip.com/docs/live-chat/widget-customization#theme-settings)
 5. [In-app chat default theme](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-chat-sdk/src/main/res/values/styles.xml)
 
 To customize the In-app chat you have to define your own custom theme. There are two ways to do that:
@@ -1284,7 +1312,7 @@ InAppChat.getInstance(context).setTheme(
 
 ### Toolbar style
 
-Both theme attributes `ibChatToolbarStyle` and `ibChatAttachmentToolbarStyle` support same toolbar style attributes. See also a [list of supported attributes](#textappearance-attributes) for 
+Both theme attributes `ibChatToolbarStyle` and `ibChatAttachmentToolbarStyle` support same toolbar style attributes. See also a [list of supported attributes](#textappearance-attributes) for
 `TextAppearance`.
 
 ```xml
@@ -1319,35 +1347,40 @@ Theme attribute `ibChatStyle` supports the following chat style attributes. See 
     <item name="ibChatBackgroundColor">@android:color/white</item>
     <item name="ibChatProgressBarColor">@android:color/black</item>
 
-    <!-- Network Connection Error Banner -->
+    <!-- Network Connection Error (displayed as snackbar when internet connection is lost) -->
     <item name="ibChatNetworkConnectionErrorText">No internet connection.</item>
     <item name="ibChatNetworkConnectionErrorTextColor">@android:color/white</item>
     <item name="ibChatNetworkConnectionErrorTextAppearance">@style/TextAppearance.MaterialComponents.Subtitle1</item>
     <item name="ibChatNetworkConnectionErrorBackgroundColor">@android:color/black</item>
     <item name="ibChatNetworkConnectionErrorIcon">@drawable/ib_chat_network_error_icon</item>
     <item name="ibChatNetworkConnectionErrorIconTint">@android:color/white</item>
-    <item name="ibChatNetworkConnectionErrorIconVisible">true</item>
 
-    <!-- Error Screen (displayed when chat fails to load) -->
-    <item name="ibChatErrorTitleText">Something went wrong</item>
-    <item name="ibChatErrorTitleTextColor">@android:color/black</item>
-    <item name="ibChatErrorTitleTextAppearance">@style/TextAppearance.MaterialComponents.Headline6</item>
-    <item name="ibChatErrorDescriptionText">Try again, later or contact customer support.</item>
-    <item name="ibChatErrorDescriptionTextColor">@android:color/black</item>
-    <item name="ibChatErrorDescriptionTextAppearance">@style/TextAppearance.MaterialComponents.Body1</item>
-    <item name="ibChatErrorBackgroundColor">@android:color/white</item>
-    <item name="ibChatErrorIcon">@drawable/ib_chat_error</item>
-    <item name="ibChatErrorIconTint">@null</item>
-    <item name="ibChatErrorRefreshButtonText">Refresh</item>
-    <item name="ibChatErrorRefreshButtonTextColor">@android:color/black</item>
-    <item name="ibChatErrorRefreshButtonVisible">true</item>
+    <!-- Chat Error Snackbar (displayed for chat operation errors) -->
+    <item name="ibChatSnackbarErrorTextColor">@android:color/white</item>
+    <item name="ibChatSnackbarErrorTextAppearance">@style/TextAppearance.MaterialComponents.Subtitle1</item>
+    <item name="ibChatSnackbarErrorBackgroundColor">@android:color/black</item>
+    <item name="ibChatSnackbarErrorIcon">@drawable/ib_chat_error_icon</item>
+    <item name="ibChatSnackbarErrorIconTint">@android:color/white</item>
+
+    <!-- Full Screen Error (displayed when chat fails to load) -->
+    <item name="ibChatFullScreenErrorTitleText">Something went wrong</item>
+    <item name="ibChatFullScreenErrorTitleTextColor">@android:color/black</item>
+    <item name="ibChatFullScreenErrorTitleTextAppearance">@style/TextAppearance.MaterialComponents.Headline6</item>
+    <item name="ibChatFullScreenErrorDescriptionText">Try again, later or contact customer support.</item>
+    <item name="ibChatFullScreenErrorDescriptionTextColor">@android:color/black</item>
+    <item name="ibChatFullScreenErrorDescriptionTextAppearance">@style/TextAppearance.MaterialComponents.Body1</item>
+    <item name="ibChatFullScreenErrorBackgroundColor">@android:color/white</item>
+    <item name="ibChatFullScreenErrorIcon">@drawable/ib_chat_error</item>
+    <item name="ibChatFullScreenErrorIconTint">@null</item>
+    <item name="ibChatFullScreenErrorRefreshButtonText">Refresh</item>
+    <item name="ibChatFullScreenErrorRefreshButtonTextColor">@android:color/black</item>
+    <item name="ibChatFullScreenErrorRefreshButtonVisible">true</item>
 </style>
 ```
 
 > ### Note:
-> `ibChatNetworkConnectionErrorTextColor`, `ibChatErrorTitleTextColor`, `ibChatErrorDescriptionTextColor` and `ibChatErrorRefreshButtonTextColor` values take precedence over their respective `*TextAppearance` attributes `textColor` values.
->
-> **Error UI Behavior:** The network connection error banner appears when the device loses internet connectivity while chat is active. The full-screen error view appears when the chat fails to load (e.g., configuration error, authentication failure). The error description automatically includes the error reason code if available and not overridden by custom defined value.
+> `ibChatNetworkConnectionErrorTextColor`, `ibChatSnackbarErrorTextColor`, `ibChatFullScreenErrorTitleTextColor`, `ibChatFullScreenErrorDescriptionTextColor` and `ibChatFullScreenErrorRefreshButtonTextColor` values take precedence over their respective `*TextAppearance` and `textColor` attributes values.
+
 
 ### Chat input style
 
@@ -1572,10 +1605,10 @@ LocalBroadcastManager.getInstance(context).registerReceiver(tapReceiver, new Int
 ## Handle notification interaction
 
 In-app chat SDK implements default behaviour:
- - in-app chat message push notification tap opens application's default launcher activity (can be changed in [Notification settings](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Notification-settings#callback-activity)) 
+ - in-app chat message push notification tap opens application's default launcher activity (can be changed in [Notification settings](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Notification-settings#callback-activity))
  - notification action _Open chatbot in LiveChat_ interaction opens the [in-app chat screen](#display-an-in-app-chat-screen)
 
-You can define custom notification interaction handling by implementing `InAppChatNotificationInteractionHandler` interface and passing the instance into the In-app chat SDK. 
+You can define custom notification interaction handling by implementing `InAppChatNotificationInteractionHandler` interface and passing the instance into the In-app chat SDK.
 `InAppChatNotificationInteractionHandler.onNotificationInteracted(message: Message)` is triggered every time in-app chat-related notification has been interacted with.
 
 ```kotlin
@@ -1611,7 +1644,7 @@ InAppChat.getInstance(context).setNotificationInteractionHandler(notificationInt
 </p>
 </details>
 
-Additionally, you can get a default handler. So whenever it is needed, you can inject a custom handler, pass the `null` value to notification interactions that are not handled, or use a default handler again. 
+Additionally, you can get a default handler. So whenever it is needed, you can inject a custom handler, pass the `null` value to notification interactions that are not handled, or use a default handler again.
 
 ```kotlin
 val currentHandler = InAppChat.getInstance(context).getNotificationInteractionHandler()
@@ -1706,11 +1739,11 @@ public void onReceive(Context context, Intent intent) {
 
 ## Chat runtime events
 
-In-app chat SDK provides you multiple useful chat related events. Based on the approach you use to display a chat, there are different ways to subscribe for chat events. 
+In-app chat SDK provides you multiple useful chat related events. Based on the approach you use to display a chat, there are different ways to subscribe for chat events.
 If you display chat:
 - as [`InAppChatScreen`](#display-an-in-app-chat-screen), you can observe the events using [`InAppChatEventsListener`](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-chat-sdk/src/main/java/org/infobip/mobile/messaging/chat/view/InAppChatEventsListener.kt) interface:
   ```kotlin
-  InAppChat.getInstance(context).inAppChatScreen().eventsListener = object: InAppChatEventsListener { 
+  InAppChat.getInstance(context).inAppChatScreen().eventsListener = object: InAppChatEventsListener {
     //TODO override interface callbacks
   }
   ```
@@ -1728,10 +1761,10 @@ If you display chat:
   }
   inAppChatView.eventsListener = eventsListener
   ```
-  
+
 ## Broadcast events
 
-The In-app chat library supports all [core SDK library events](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Library-events) plus the following chat-specific events, which you can 
+The In-app chat library supports all [core SDK library events](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Library-events) plus the following chat-specific events, which you can
 receive with intents in broadcast receivers:
 
 | Event | Parameters | Description |
@@ -1877,7 +1910,7 @@ public void onReceive(Context context, Intent intent) {
 Version [3.1.0](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/3.1.0) onwards adds a feature to send and preview attachments. In order to capture a photo and a video In-app chat SDK declares [`CAMERA`](https://developer.android.com/reference/android/Manifest.permission#CAMERA) permission in `Manifest.xml`.
 
 > ### Note:
-> Media files captured from the camera are saved to the `/DCIM/Infobip` folder. Image files are scaled down to decrease the file size to match the attachment size limit, by default, if there is not 
+> Media files captured from the camera are saved to the `/DCIM/Infobip` folder. Image files are scaled down to decrease the file size to match the attachment size limit, by default, if there is not
 > custom [setup in Livechat Widget](https://www.infobip.com/docs/live-chat/message-types#user-input) it is 10MB .
 
 ## Supported types
@@ -1913,7 +1946,7 @@ InAppChat.getInstance(context).setLanguage(LivechatWidgetLanguage.SPANISH);
 </details>
 
 #  Sending Contextual Data / Metadata
-It is possible to send contextual data / metadata to Infobip’s Conversations via the In-App chat SDK. Data can be sent several times but only last sent data are stored in conversation. Every sent 
+It is possible to send contextual data / metadata to Infobip’s Conversations via the In-App chat SDK. Data can be sent several times but only last sent data are stored in conversation. Every sent
 data will overwrite the previously sent contextual data.
 
 There are two possible scenarios:
@@ -1974,7 +2007,7 @@ It is possible to authenticate a user before accesing InAppChat. To do so, you'l
 
 The authentication is accomplished by combining the Mobile Messaging SDK [personalization](https://github.com/infobip/mobile-messaging-sdk-android/wiki/users-and-installations) method with a JWT (JSON Web Token). The token needs to be generated at your end. For more details, see the [instructions](https://www.infobip.com/docs/live-chat/user-types#personalization-token-generator-code-examples-enable-authenticated-customers).
 
-Authentication will use a unique identifier for your user, such as an email address, a phone number, or an external identifier. It is crucial that the identifier is valid and matches the identity 
+Authentication will use a unique identifier for your user, such as an email address, a phone number, or an external identifier. It is crucial that the identifier is valid and matches the identity
 defined in the `UserIdentity` you've passed in the Mobile Messaging SDK [personalization](https://github.com/infobip/mobile-messaging-sdk-android/wiki/users-and-installations) call. Otherwise, you'll end up with an authentication error.
 
 > ### Note:
@@ -2034,8 +2067,8 @@ testing the authentication use case. For it to work, you need to set your `WIDGE
 
 # Livechat Widget API
 The In-app chat SDK provides `LivechatWidgetApi` interface with comprehensive set of methods to interact with the Livechat widget. This API allows developers to perform various actions such as
-managing the widget's state, sending messages, drafts or [contextual data](#sending-contextual-data--metadata). It enables seamless interaction with the Livechat Widget without the need to display 
-the InAppChat in UI, making it ideal for applications that require only background operations. 
+managing the widget's state, sending messages, drafts or [contextual data](#sending-contextual-data--metadata). It enables seamless interaction with the Livechat Widget without the need to display
+the InAppChat in UI, making it ideal for applications that require only background operations.
 
 To get Livechat Widget API follow:
 
@@ -2067,7 +2100,7 @@ LivechatWidgetApi api = InAppChat.getInstance(context).getLivechatWidgetApi();
  *
  */
 interface LivechatWidgetApi {
-    
+
     /**
      * Indicates if livechat widget is loaded.
      */
@@ -2180,7 +2213,7 @@ interface LivechatWidgetApi {
      * @param threadId The ID of the existing thread to send the message to. If `null`, the active thread will be used.
      */
     fun send(payload: MessagePayload, threadId: String? = null)
-  
+
     /**
      * Sends a message defined by the given [payload] to the currently active thread.
      *
@@ -2273,7 +2306,7 @@ interface LivechatWidgetApi {
 
 ```java
 public interface LivechatWidgetApi {
-    
+
     boolean isWidgetLoaded();
     void setEventsListener(@Nullable LivechatWidgetEventsListener eventsListener);
     @Nullable LivechatWidgetEventsListener getEventsListener();

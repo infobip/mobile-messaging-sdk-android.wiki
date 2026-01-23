@@ -1,4 +1,5 @@
 * [Changes in documentation](#changes-in-documentation)
+* [Migration from `14.10.x` to `14.11.x`](#migration-from-1410x-to-1411x)
 * [Migration from `14.9.x` to `14.10.x`](#migration-from-149x-to-1410x)
 * [Migration from `14.3.x` to `14.4.x`](#migration-from-143x-to-144x)
 * [Migration from `13.22.x` to `14.x.x`](#migration-from-1322x-to-14xx)
@@ -24,6 +25,10 @@
 ## Changes in documentation
 
 `Basic In-App notifications` renamed to [Mirror Push notifications](Mirror-push-notifications), `Full featured in-app notifications` renamed to [In-App messages](In-App-messages).
+
+## Migration from '14.10.x' to '14.11.x'
+
+See [migrations/migration-14.10.x-to-14.11.x.md](migrations/migration-14.10.x-to-14.11.x.md)
 
 ## Migration from '14.9.x' to '14.10.x'
 
@@ -267,7 +272,7 @@ Version [12.4.0](https://github.com/infobip/mobile-messaging-sdk-android/release
 
 ## Migration from '11.x' to '12.x'
 
-Since this version, minimum supported API Level is 21 (Android 5.0 - Lollipop) 
+Since this version, minimum supported API Level is 21 (Android 5.0 - Lollipop)
 
 To comply with security recommendations the following changes have been made to the backup policy:
 
@@ -434,7 +439,7 @@ Starting from 6.0.0 version we've migrated library to [AndroidX](https://develop
  * minSdkVersion was changed from 14 to 16
  * compileSdkVersion was changed from 29 to 31
  * targetSdkVersion was changed from 29 to 31
- 
+
 ### Changes in registering for push notifications in Firebase:
 
 If previously Google Services Gradle Plugin was used, you don't need to change this part. For other ways check [Registration for push notifications in Firebase Documentation](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Applying-Firebase-configuration-in-MobileMessaging-SDK)
@@ -451,7 +456,7 @@ If previously Google Services Gradle Plugin was used, you don't need to change t
 Due to [jCenter deprecation](https://jfrog.com/blog/into-the-sunset-bintray-jcenter-gocenter-and-chartcenter/) we moved our library to [Maven Central Repository](https://mvnrepository.com/artifact/com.infobip).
 For using MobileMessaging libraries you will need make change in your `build.gradle` files:
 
-Before it was looking similar to this: 
+Before it was looking similar to this:
 ```
 repositories {
     jcenter()
@@ -484,7 +489,7 @@ dependencies {
     }
 ```
 
-> **Notice:** For the case if the updating of the Mobile Messaging SDK version doesn't suits you, we've released the most popular old versions of Mobile Messaging SDK to [Maven Central Repository](https://mvnrepository.com/artifact/com.infobip). If you are using some other version and doesn't want to update - contact our support. 
+> **Notice:** For the case if the updating of the Mobile Messaging SDK version doesn't suits you, we've released the most popular old versions of Mobile Messaging SDK to [Maven Central Repository](https://mvnrepository.com/artifact/com.infobip). If you are using some other version and doesn't want to update - contact our support.
 Anyway, after February 1st 2022, versions from jCenter will not be available, so you need to use Maven Central Repository.
 
 
