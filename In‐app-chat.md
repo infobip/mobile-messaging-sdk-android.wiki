@@ -1945,6 +1945,15 @@ InAppChat.getInstance(context).setLanguage(LivechatWidgetLanguage.SPANISH);
 </p>
 </details>
 
+```xml
+Layout direction is automatically switched for Right-to-left languages. To turn it off override this manifest parameter:
+
+<application
+...
+        android:supportsRtl="false"
+        tools:replace="android:supportsRtl" />
+```
+
 #  Sending Contextual Data / Metadata
 It is possible to send contextual data / metadata to Infobip’s Conversations via the In-App chat SDK. Data can be sent several times but only last sent data are stored in conversation. Every sent
 data will overwrite the previously sent contextual data.
