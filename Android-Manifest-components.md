@@ -36,12 +36,6 @@ All required components are included into library manifest and manifest merger s
         </service>
 
         <service
-            android:name="org.infobip.mobile.messaging.cloud.MobileMessagingCloudService"
-            android:permission="android.permission.BIND_JOB_SERVICE"
-            android:exported="false" >
-        </service>
-
-        <service
             android:name="org.infobip.mobile.messaging.platform.MobileMessagingJobService"
             android:enabled="false"
             android:exported="false"

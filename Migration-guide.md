@@ -5,6 +5,7 @@
 * [Migration from `13.22.x` to `14.x.x`](#migration-from-1322x-to-14xx)
 * [Migration from `13.21.x` to `13.22.x`](#migration-from-1321x-to-1322x)
 * [Migration from `13.18.x` to `13.19.x`](#migration-from-1318x-to-1319x)
+* [Migration from `13.9.x` to `13.10.x`](#migration-from-139x-to-1310x)
 * [Migration from `13.8.x` to `13.9.x`](#migration-from-138x-to-139x)
 * [Migration from `12.x.x` to `13.x.x`](#migration-from-12xx-to-13xx)
 * [Migration from `12.3.x` to `12.4.x`](#migration-from-123x-to-124x)
@@ -194,6 +195,33 @@ From this version, the JWT error codes are remapped from `20013` and `20014` to 
 ### Changes for the privacy settings
 
 Since this version we provided possibility to remove and not to store sensitive installation information by calling `withoutStoringInstallationData()` on Mobile Messaging Builder. See more in [Privacy-settings](Privacy-settings).
+
+## Migration from '13.9.x' to '13.10.x'
+
+### MobileMessagingCloudService changed from Service to Worker
+
+Starting from version [13.10.0](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/13.10.0), `MobileMessagingCloudService` was refactored from a `JobIntentService` (which extends `android.app.Service`) to an `androidx.work.Worker`.
+
+**If your app's `AndroidManifest.xml` contains a manual `<service>` declaration for `MobileMessagingCloudService`, you must remove it.** Keeping the old declaration will cause a crash on startup:
+
+```
+Fatal Exception: java.lang.RuntimeException: Unable to instantiate service
+org.infobip.mobile.messaging.cloud.MobileMessagingCloudService:
+java.lang.InstantiationException: has no zero argument constructor
+```
+
+Remove the following from your `AndroidManifest.xml` if present:
+
+```xml
+<!-- REMOVE THIS — MobileMessagingCloudService is no longer an Android Service -->
+<service
+    android:name="org.infobip.mobile.messaging.cloud.MobileMessagingCloudService"
+    android:permission="android.permission.BIND_JOB_SERVICE"
+    android:exported="false" >
+</service>
+```
+
+If you use manifest merger (the default for Android projects), no manual manifest entries for SDK components should be needed. If manifest merger is disabled, update your manifest entries to match the SDK's current [Android-Manifest-components](Android-Manifest-components).
 
 ## Migration from '13.8.x' to '13.9.x'
 
