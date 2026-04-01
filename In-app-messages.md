@@ -42,7 +42,7 @@ new MobileMessaging.Builder(application)
 </details>
 
 ## Send notification
-After Mobile Messaging SDK is integrated into your app, you just need to create a Flow in [Infobip Customer Portal](https://portal.infobip.com/communications/flow/create?createdFrom=0), choose "Send In-app message" element and select "New Message", In-App message Editor will be opened, where you can create In-App message according to your preferences.
+After Mobile Messaging SDK is integrated into your app, you just need to create a Journey (formerly Flow) in [Infobip Customer Portal](https://portal.infobip.com/journeys), choose "Send In-app message" element and select "New Message", In-App message Editor will be opened, where you can create In-App message according to your preferences.
 
 <table class="image">
 <caption align="top"><b>In-App message types</b></caption>

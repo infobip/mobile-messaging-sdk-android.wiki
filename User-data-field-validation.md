@@ -2,11 +2,11 @@
 
 ## Overview
 
-Starting from version 14.7.2, the Mobile Messaging SDK enforces validation of all user data fields against the People API limits before sending data to the server. This ensures data integrity and provides immediate feedback when field constraints are violated.
+Starting from version 14.7.2, the Mobile Messaging SDK enforces validation of all user data fields against the Customer Profiles API (formerly People API) limits before sending data to the server. This ensures data integrity and provides immediate feedback when field constraints are violated.
 
 ## Field Limits
 
-The following limits are enforced based on the [People API specification](https://www.infobip.com/docs/api/customer-engagement/people/update-a-person):
+The following limits are enforced based on the [Customer Profiles API (formerly People API) specification](https://www.infobip.com/docs/api/customer-engagement/people/update-a-person):
 
 | Field | Limit | Description |
 |-------|-------|-------------|
@@ -293,5 +293,5 @@ try {
 
 ## Additional Resources
 
-- [People API Documentation](https://www.infobip.com/docs/api/customer-engagement/people/update-a-person)
+- [Customer Profiles API (formerly People API) Documentation](https://www.infobip.com/docs/api/customer-engagement/people/update-a-person)
 - [Users and Installations Guide](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Users-and-installations)

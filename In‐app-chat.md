@@ -1955,7 +1955,7 @@ Layout direction is automatically switched for Right-to-left languages. To turn 
 ```
 
 #  Sending Contextual Data / Metadata
-It is possible to send contextual data / metadata to Infobip’s Conversations via the In-App chat SDK. Data can be sent several times but only last sent data are stored in conversation. Every sent
+It is possible to send contextual data / metadata to Infobip’s Inbox (formerly Conversations) via the In-App chat SDK. Data can be sent several times but only last sent data are stored in conversation. Every sent
 data will overwrite the previously sent contextual data.
 
 There are two possible scenarios:
@@ -2461,7 +2461,7 @@ interface LivechatWidgetEventsListener {
 ### Message payload types
 
 There are three types of messages you can send:
-* Drafts, which are seen only by the agents in Conversations.
+* Drafts, which are seen only by the agents in Inbox (formerly Conversations).
 * Basic, for sending either a text or an attachment.
 * Custom Data, which allows you to send a structured custom data related to the conversation, and optionally messages only visible for the agents, or visible by both, the agent and your Livechat user.
 
