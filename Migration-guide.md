@@ -1,4 +1,8 @@
 * [Changes in documentation](#changes-in-documentation)
+* [Migration from `14.14.x` to `14.15.x`](#migration-from-1414x-to-1415x)
+* [Migration from `14.13.x` to `14.14.x`](#migration-from-1413x-to-1414x)
+* [Migration from `14.12.x` to `14.13.x`](#migration-from-1412x-to-1413x)
+* [Migration from `14.11.x` to `14.12.x`](#migration-from-1411x-to-1412x)
 * [Migration from `14.10.x` to `14.11.x`](#migration-from-1410x-to-1411x)
 * [Migration from `14.9.x` to `14.10.x`](#migration-from-149x-to-1410x)
 * [Migration from `14.3.x` to `14.4.x`](#migration-from-143x-to-144x)
@@ -26,6 +30,31 @@
 ## Changes in documentation
 
 `Basic In-App notifications` renamed to [Mirror Push notifications](Mirror-push-notifications), `Full featured in-app notifications` renamed to [In-App messages](In-App-messages).
+
+## Migration from '14.14.x' to '14.15.x'
+
+The SDK previously had `android:allowBackup="false"` set in its manifest, which disabled Android's backup mechanism entirely. This has been removed so that backup and restore now works as expected — the SDK handles any data inconsistencies after a restore automatically through its new reconciliation logic.
+
+What changed
+
+- Removed explicit backup rule XML files (`backup_rules.xml`, `data_backup_rules.xml`) from the SDK.
+- Replaced the old backup/restore detection (based on device-specific encryption keys) with a simpler registration-state check.
+- If you define your own backup rules in your app's manifest, the SDK no longer ships its own — your rules take full effect.
+- If your app defines its own backup rules (via `android:fullBackupContent` or `android:dataExtractionRules` in your manifest), be aware that the SDK no longer ships its own rules or sets `android:allowBackup="false"`. This means the
+  SDK's data will now follow whatever backup rules your app defines. Make sure your rules account for the SDK's SharedPreferences file (`MobileMessagingSDK.xml`) and database (`mm_infobip_database.db`) — include them if you want user data to survive a backup/restore cycle, or exclude them if you prefer a clean slate after restore (the SDK will re-register automatically either way).
+- if `mm_infobip_database.db` is included in backup, old messages will be there and fully readable after the update. If excluded, the user starts with an empty message store — onCreate() creates a fresh table.
+
+## Migration from '14.13.x' to '14.14.x'
+
+Improved handling user profiling requests to ignore identical invocations within 1 second window.
+
+## Migration from '14.12.x' to '14.13.x'
+
+Layout direction is now by default switched for Right-to-left languages. Read [here](https://github.com/infobip/mobile-messaging-sdk-android/wiki/In%E2%80%90app-chat#changing-localization) how to disable.
+
+## Migration from '14.11.x' to '14.12.x'
+
+Provided mirroring UI for RTL languages
 
 ## Migration from '14.10.x' to '14.11.x'
 
