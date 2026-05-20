@@ -323,6 +323,12 @@ class MainActivity: AppCompatActivity() {
                 //Chat message has been received.
             }
 
+            override fun onChatUrlInteracted(url: String): Boolean {
+                // Return true if you handled the URL (e.g. opened a deeplink)
+                // Return false to let the SDK open http/https URLs via Intent.ACTION_VIEW
+                return false
+            }
+
             override fun onChatAttachmentPreviewOpened(
                 url: String?,
                 type: String?,
@@ -461,6 +467,13 @@ class MainActivity extends AppCompatActivity {
             @Override
             public void onChatRawMessageReceived(@NonNull String rawMessage) {
                 //Chat message has been received.
+            }
+
+            @Override
+            public boolean onChatUrlInteracted(@NonNull String url) {
+                // Return true if you handled the URL (e.g. opened a deeplink)
+                // Return false to let the SDK open http/https URLs via Intent.ACTION_VIEW
+                return false;
             }
 
             @Override
@@ -872,6 +885,12 @@ class MainActivity: AppCompatActivity() {
           //Chat message has been received.
       }
 
+      override fun onChatUrlInteracted(url: String): Boolean {
+          // Return true if you handled the URL (e.g. opened a deeplink)
+          // Return false to let the SDK open http/https URLs via Intent.ACTION_VIEW
+          return false
+      }
+
       override fun onChatAttachmentPreviewOpened(
           url: String?,
           type: String?,
@@ -1017,6 +1036,13 @@ public class MainActivity extends AppCompatActivity {
         @Override
         public void onChatRawMessageReceived(@NonNull String rawMessage) {
             //Chat message has been received.
+        }
+
+        @Override
+        public boolean onChatUrlInteracted(@NonNull String url) {
+            // Return true if you handled the URL (e.g. opened a deeplink)
+            // Return false to let the SDK open http/https URLs via Intent.ACTION_VIEW
+            return false;
         }
 
         @Override
@@ -1762,6 +1788,65 @@ If you display chat:
   inAppChatView.eventsListener = eventsListener
   ```
 
+### Examples
+
+#### Handling URL and Deeplink Interactions
+
+The SDK lets your app intercept URL clicks that occur inside the chat widget — for example, when an agent sends a link or the widget contains interactive content.
+
+**Typical use cases:**
+- **Deep linking:** Navigate users to a specific screen in your app when a link is tapped.
+- **Custom browser:** Open URLs in a WebView or Chrome Custom Tab instead of the default browser.
+- **Analytics:** Track which URLs users interact with.
+- **Blocking:** Prevent certain URLs from being opened.
+
+Implement `onChatUrlInteracted` in your events listener and return `true` if you handle the URL yourself, or `false` to let the SDK handle it. The SDK default behaviour opens `http`/`https` URLs via `Intent.ACTION_VIEW`; other URL schemes are discarded. The callback is only called for non-blank URLs.
+
+**`InAppChatScreen` / `InAppChatEventsListener`:**
+
+```kotlin
+val chatScreen = InAppChat.getInstance(context).inAppChatScreen()
+chatScreen.eventsListener = object : InAppChatEventsListener {
+
+    override fun onChatUrlInteracted(url: String): Boolean {
+        if (url.startsWith("myapp://")) {
+            // Handle deep link — navigate to the appropriate screen
+            return true
+        }
+        // Return false to let the SDK open http/https URLs via Intent.ACTION_VIEW
+        return false
+    }
+
+}
+chatScreen.show()
+```
+
+<details><summary>expand to see Java code</summary>
+<p>
+
+```java
+InAppChatScreen chatScreen = InAppChat.getInstance(context).inAppChatScreen();
+chatScreen.setEventsListener(new InAppChatEventsListener() {
+
+    @Override
+    public boolean onChatUrlInteracted(@NonNull String url) {
+        if (url.startsWith("myapp://")) {
+            // Handle deep link — navigate to the appropriate screen
+            return true;
+        }
+        // Return false to let the SDK open http/https URLs via Intent.ACTION_VIEW
+        return false;
+    }
+
+});
+chatScreen.show();
+```
+
+</p>
+</details>
+
+> **Note:** If you use `LivechatWidgetApi` directly, the equivalent lower-level callback is `LivechatWidgetEventsListener.onWidgetUrlInteracted(url: String?): Boolean`.
+
 ## Broadcast events
 
 The In-app chat library supports all [core SDK library events](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Library-events) plus the following chat-specific events, which you can
@@ -2455,6 +2540,12 @@ interface LivechatWidgetEventsListener {
      * Called when raw message is received from livechat widget.
      */
     fun onRawMessageReceived(message: String?)
+
+    /**
+     * Called when a URL inside the livechat widget was interacted.
+     * Return `true` to handle it yourself, `false` to let the SDK open http/https URLs via Intent.ACTION_VIEW.
+     */
+    fun onWidgetUrlInteracted(url: String?): Boolean
 }
 ```
 
