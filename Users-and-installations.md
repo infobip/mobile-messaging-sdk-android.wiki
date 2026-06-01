@@ -12,6 +12,7 @@
     + [Depersonalization](#depersonalization)
     + [Personalize with force depersonalization](#personalize-with-force-depersonalization)
     + [Personalize but keep profile as Lead](#personalize-but-keep-profile-as-lead)
+    + [Personalize and set installation as primary](#personalize-and-set-installation-as-primary)
   + [User data field validation](https://github.com/infobip/mobile-messaging-sdk-android/wiki/User-data-field-validation)
   * [Standard attributes](#standard-attributes)
   * [Custom attributes](#custom-attributes-1)
@@ -398,6 +399,43 @@ If you want to do a personalization without promoting profile to `Customer` you 
 
 ```java
 MobileMessaging.getInstance(context).personalize(userIdentity, null, false, true);
+```
+</p>
+</details>
+
+#### Personalize and set installation as primary
+
+You can mark this installation as primary at the same time as personalizing it by setting the `setAsPrimary` parameter to `true`. This is equivalent to calling `saveInstallation` with `isPrimaryDevice = true` after personalization, but does it in a single request.
+
+```kotlin
+val userIdentity = UserIdentity()
+userIdentity.externalUserId = "ExternalId"
+MobileMessaging.getInstance(context).personalize(
+    userIdentity = userIdentity,
+    userAttributes = null,
+    forceDepersonalize = false,
+    keepAsLead = false,
+    setAsPrimary = true,
+    listener = object : ResultListener<User>() {
+        override fun onResult(result: Result<User, MobileMessagingError>) {
+
+        }
+    }
+)
+```
+
+<details><summary>expand to see Java code</summary>
+<p>
+
+```java
+UserIdentity userIdentity = new UserIdentity();
+userIdentity.setExternalUserId("ExternalId");
+MobileMessaging.getInstance(context).personalize(userIdentity, null, false, false, true, new ResultListener<User>() {
+    @Override
+    public void onResult(Result<User, MobileMessagingError> result) {
+
+    }
+});
 ```
 </p>
 </details>
