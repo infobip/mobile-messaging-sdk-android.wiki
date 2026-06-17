@@ -29,6 +29,7 @@
 - [Multiple chat threads](#multiple-chat-threads)
 - [Authenticated chat](#authenticated-chat)
 - [Livechat Widget API](#livechat-widget-api)
+- [Voice and video calls](#voice-and-video-calls)
 - [Troubleshooting](#troubleshooting)
 
 # Intro
@@ -2616,6 +2617,10 @@ sealed class MessagePayload(
 
 }
 ```
+
+# Voice and video calls
+
+A chat user can receive voice and video calls, triggered by [Infobip Inbox](https://www.infobip.com/docs/inbox) agents, if your account and mobile app are properly configured for WebRTC. To apply the needed setup, follow the guide and instructions of [InfobipRtcUi](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Infobip-RTC-calls-and-UI).
 
 # Troubleshooting
 

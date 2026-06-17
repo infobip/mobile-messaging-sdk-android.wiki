@@ -5,7 +5,6 @@
 - [Intro](#intro)
 - [Requirements](#requirements)
 - [Permissions](#permissions)
-- [Migration guide](#migration-guide)
 - [Quick start guide](#quick-start-guide)
 - [Customizing the calls UI](#customizing-the-calls-ui)
 - [Changing localization](#changing-localization)
@@ -58,16 +57,6 @@ Below, is the list of `normal` permissions declared in the library:
 - [`MANAGE_OWN_CALLS`](https://developer.android.com/reference/android/Manifest.permission#MANAGE_OWN_CALLS)
 - [`FOREGROUND_SERVICE_MEDIA_PROJECTION`](https://developer.android.com/reference/android/Manifest.permission#FOREGROUND_SERVICE_MEDIA_PROJECTION)
 
-# Migration guide
-
-Following the major release of [Infobip WebRTC SDK 2.0](https://github.com/infobip/infobip-rtc-android), content and setup exclusive of [Infobip WebRTC SDK 1.x will be deprecated](https://www.infobip.com/docs/voice-and-video/webrtc#set-up-web-and-in-app-calls) on 31/10/2023. If you were using InfobipRtcUi previously (version 9.X or older), please update to the latest version and read carefully the [Quick Start Guide](#quick-start-guide) below. You will need a new setup and change function to enable calls. Things to consider:
-* Portal UI for handling WebRTC has been replaced with REST API calls.
-* The previous WebRTC application you used must be replaced with two new separate models: [CPaaS X Application](https://www.infobip.com/docs/cpaas-x/application-and-entity-management) and WebRTC Push Configuration.
-* The WebRTC `applicationId` you used before to enable calls in mobile needs to be replaced with a new WebRTC Push `configrationId`.
-* If you want to use InfobipRtcUi and [InAppChat](https://github.com/infobip/mobile-messaging-sdk-android/wiki/In%E2%80%90app-chat) together (meaning, you want to receive calls from Infobip Conversation's agents), you need to use the new `withInAppChatCalls()` builder function, instead of the previous `enableInAppCalls()`.
-
-You can find complete list of changes in [migration guide](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Migration-guide#migration-from-8x-to-9x).
-
 # Quick-start guide
 
 1. Include the `InfobipRtcUi` dependency
@@ -84,7 +73,13 @@ You can find complete list of changes in [migration guide](https://github.com/in
    > Obtain a Firebase configuration file (`google-services.json`) as described in [documentation](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Firebase-Cloud-Messaging-(FCM-HTTP-v1-API)) and move 
    > your config file into the module (app-level) root directory of your app.
    
-3. Create your CPaaS X Application and WebRTC Push Configuration resource as described in a [guide](https://www.infobip.com/docs/voice-and-video/webrtc#declare-a-webrtc-application-getstartedwith-rtc-sdk). You can create CPaaS X Application in our [REST API](https://www.infobip.com/docs/api/platform/application-entity/create-application). Then create WebRTC Push Configuration with the [REST API](https://www.infobip.com/docs/api/channels/webrtc-calls/webrtc/save-push-configuration) with `applicationId` of CPaaS X Application from previous request and your [Google Private Key JSON file](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Firebase-Cloud-Messaging-(FCM-HTTP-v1-API)#obtaining-the-private-key-json-file-for-infobip-mobile-application-profile).
+3. Create your WebRTC Push Configuration inside the [Voice and WebRTC section](https://portal.infobip.com/channels-and-numbers/channels/voice-and-webrtc/webrtc/push-configurations). If you automate the setup, use the API methods directly:
+   - [Create WebRTC Push Configuration](https://www.infobip.com/docs/api/channels/webrtc-calls/webrtc/save-push-configuration)
+   - [Update WebRTC Push Configuration](https://www.infobip.com/docs/api/channels/webrtc-calls/webrtc/webrtc-push-configuration/patch-push-configuration)
+
+   > ### Note:
+   > For current mobile SDK versions, CPaaS X Application creation and resource association are no longer required for the standard WebRTC mobile setup.
+   > Use `PATCH` for updates. `PUT` cannot reuse existing ids and should be avoided.
 
 4. Provide WebRTC Push Configuration id obtained in the step 3 to InfobipRtcUi. There are 2 options how to do it:
     - Introduce new string variable in resources file `values/strings.xml`.
@@ -207,7 +202,7 @@ You can find complete list of changes in [migration guide](https://github.com/in
 
       > ### Note:
       > There is builder function `withCalls(successListener, errorListener)` which also registers you for incoming calls, where you don't need to use `InfobipRtcUi` instance.
-
+      
 # Customizing the calls UI
 
 The UI for interacting with calls is important. For this reason, we offer several options of customization:
