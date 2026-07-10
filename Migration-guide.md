@@ -1,4 +1,7 @@
 * [Changes in documentation](#changes-in-documentation)
+* [Migration from `15.x.x` to `16.x.x`](#migration-from-15xx-to-16xx)
+* [Migration from `14.16.x` to `15.x.x`](#migration-from-1416x-to-15xx)
+* [Migration from `14.15.x` to `14.16.x`](#migration-from-1415x-to-1416x)
 * [Migration from `14.14.x` to `14.15.x`](#migration-from-1414x-to-1415x)
 * [Migration from `14.13.x` to `14.14.x`](#migration-from-1413x-to-1414x)
 * [Migration from `14.12.x` to `14.13.x`](#migration-from-1412x-to-1413x)
@@ -30,6 +33,23 @@
 ## Changes in documentation
 
 `Basic In-App notifications` renamed to [Mirror Push notifications](Mirror-push-notifications), `Full featured in-app notifications` renamed to [In-App messages](In-App-messages).
+
+## Migration from '15.x.x' to '16.x.x'
+
+### Introduction of Android 17
+Since this version, we provide support for Android 17:
+* compileSdkVersion was changed from 36 to 37
+* targetSdkVersion was changed from 36 to 37
+
+- If your app uses Mobile Messaging notification flows, in-app chat, or Infobip RTC calls, validate the upgrade on Android 17 devices and review any permission or lifecycle assumptions in your app code.
+
+## Migration from '14.16.x' to '15.x.x'
+
+You can mark installation as primary at the same time as personalizing it by setting the setDeviceAsPrimary parameter to true. This is equivalent to calling saveInstallation with isPrimaryDevice = true after personalization, but does it in a single request.
+
+## Migration from '14.15.x' to '14.16.x'
+
+In-app chat lets you intercept URL clicks that occur inside the chat widget.
 
 ## Migration from '14.14.x' to '14.15.x'
 
