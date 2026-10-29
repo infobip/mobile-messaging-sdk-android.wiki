@@ -6,6 +6,7 @@
   - [Personalization implementation for mobile apps with authorization](Personalization-implementation-for-mobile-apps-with-authorization)
   - [User data authorization](User-data-authorization)
   - [Application code change behavior](Application-code-change-behavior)
+  - [FCM token handling on depersonalization](FCM-token-handling-on-depersonalization)
 * Messages and notifications management
   - [Message seen status](Message-seen-status)
   - [Message store](Message-Store)

@@ -145,6 +145,7 @@ More information about the Infobip RTC and the Firebase Messaging Service delega
 > There are cases — such as depersonalization and repersonalization — where Infobip's SDK triggers a token update from FCM. 
 > If the custom FirebaseMessagingService does not propagate this new token properly to the other push notification providers, 
 > they might not be able to send notifications or display them correctly on the device.
+> If you don't want the SDK to replace the FCM token on depersonalization and repersonalization, see [FCM token handling on depersonalization](FCM-token-handling-on-depersonalization).
 
 ### How to resolve possible version conflicts of `firebase-messaging` and `kotlin-stdlib-jdk8` libraries?
 If you encounter version conflicts of `firebase-messaging` library, you can resolve it by adding the 

@@ -351,6 +351,9 @@ MobileMessaging.getInstance(context).depersonalizeInstallation(pushRegId, new Re
 </p>
 </details>
 
+> #### Notice
+> By default, after successful depersonalization the SDK deletes the FCM token and requests a new one. If your application manages the FCM token by itself, see [FCM token handling on depersonalization](FCM-token-handling-on-depersonalization).
+
 **Q: When should I log out my users?**
 **A: Application users can (and probably should) be logged out if the app meets all the following conditions:**
 * you leverage user attributes functionality

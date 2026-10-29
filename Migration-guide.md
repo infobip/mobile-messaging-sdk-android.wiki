@@ -1,4 +1,5 @@
 * [Changes in documentation](#changes-in-documentation)
+* [Migration from `16.2.x` to `16.3.x`](#migration-from-162x-to-163x)
 * [Migration from `16.1.x` to `16.2.x`](#migration-from-161x-to-162x)
 * [Migration from `15.x.x` to `16.x.x`](#migration-from-15xx-to-16xx)
 * [Migration from `14.16.x` to `15.x.x`](#migration-from-1416x-to-15xx)
@@ -34,6 +35,9 @@
 ## Changes in documentation
 
 `Basic In-App notifications` renamed to [Mirror Push notifications](Mirror-push-notifications), `Full featured in-app notifications` renamed to [In-App messages](In-App-messages).
+
+## Migration from '16.2.x' to '16.3.x'
+Since this version, it is possible to disable FCM token handling in case your application is doing it by itself. Read more about it in [FCM token handling on depersonalization](FCM-token-handling-on-depersonalization)
 
 ## Migration from '16.1.x' to '16.2.x'
 Since this version, it is possible to override default notification channel names through strings resources. To learn more, read about it on [Notification Channel Names](Notification-channel-names) 
