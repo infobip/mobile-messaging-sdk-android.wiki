@@ -5,14 +5,24 @@ Inbox allows you to communicate with all active mobile users without dependency 
 
 ## Installing Inbox components
 
-In order to add Inbox module into your application, declare an additional dependency in your application's build.gradle file:
+Use the same SDK version for the core and Inbox modules. If your application already defines a core SDK version variable, reuse it for the Inbox dependency rather than declaring a separate version.
+
+> **Minimum supported version:** Cursor pagination and Inbox deletion require SDK **16.5.1** or later. Use matching versions of the core and Inbox modules.
+
 ```groovy
+// Shared core/Inbox version.
+def mm_sdk_version = '16.5.1'
+
 dependencies {
-    ...
-    implementation 'com.infobip:infobip-mobile-messaging-android-inbox-sdk:6.+@aar'
+    implementation("com.infobip:infobip-mobile-messaging-android-sdk:$mm_sdk_version@aar") {
+        transitive = true
+    }
+    implementation("com.infobip:infobip-mobile-messaging-android-inbox-sdk:$mm_sdk_version@aar") {
+        transitive = true
+    }
 }
 ```
-Check latest version [here](https://github.com/infobip/mobile-messaging-sdk-android/releases).
+Check published versions [here](https://github.com/infobip/mobile-messaging-sdk-android/releases).
 
 ## Fetching Inbox messages
 
@@ -81,6 +91,8 @@ MobileInbox.getInstance(this).fetchInbox(
 </details>
 
 This API has no additional requirements authorization and simple to use, but can be used only for testing and demo purposes. In order to enable this API for your App Profile choose the "Application code" radio button in "Inbox authorization type" section on your [App Profile's configuration page](https://portal.infobip.com/apps/mam/profiles).
+
+The returned `Inbox` contains messages and message counters. Since SDK **16.5.1**, it also exposes `nextCursor`, an opaque cursor for fetching the next page of messages (see [Pagination with cursor](#pagination-with-cursor)).
 
 ### Possible error responses
 
@@ -209,7 +221,7 @@ MobileInbox.getInstance(this).fetchInbox(
 </p>
 </details>
 
-- filtering by a specific topic can be handy if you have a specific UI/UX approach to separate messages by different topics. By default, or in case of `null`, filter by topic is not applied.
+- filtering by a specific topic can be handy if you have a specific UI/UX approach to separate messages by different topics. The singular `topic` option filters on the backend and supports cursor pagination starting with **16.5.1**. By default, or in case of `null`, filter by topic is not applied.
 
 ```kotlin
 val promoMessagesFilter = MobileInboxFilterOptions(null, null, "myPromoTopic", null)
@@ -223,7 +235,7 @@ MobileInbox.getInstance(this).fetchInbox(
         }})
 ```
 
-- filtering by multiple topics can be handy if you have a specific UI/UX approach to show messages from multiple topics on the same place. By default, or in case of `null`, filter by topics is not applied.
+- filtering by a `topics` list can be handy if you want to show messages from several topics together. **Any nonempty `topics` list, including a single item such as `["Offers"]`, retains legacy client-side filtering:** the SDK fetches up to 1,000 messages, filters them locally, and applies a positive `limit` to the matching results. A `null`, zero, or negative limit does not truncate those local matches. This mode does **not** support cursor pagination and does not automatically fetch beyond that batch. Use singular `topic` for backend filtering and pagination. A missing, `null`, or empty `topics` list applies no topic filter; in **16.5.1**, an empty list also honors the requested backend page limit.
 
 ```kotlin
 val promoMessagesFilter = MobileInboxFilterOptions(null, null, Arrays.asList("myPromoTopic", "myOfferTopic"), null)
@@ -240,7 +252,8 @@ MobileInbox.getInstance(this).fetchInbox(
 <p>
 
 ```java
-MobileInboxFilterOptions promoMessagesFilter = new MobileInboxFilterOptions(null, null, "myPromoTopic", null);
+MobileInboxFilterOptions promoMessagesFilter = new MobileInboxFilterOptions(
+        null, null, Arrays.asList("myPromoTopic", "myOfferTopic"), null);
 MobileInbox.getInstance(this).fetchInbox(
     "<# token - your JWT in Base64 #>",
     "<# externalUserId - some user Id #>",
@@ -257,55 +270,134 @@ MobileInbox.getInstance(this).fetchInbox(
 </p>
 </details>
 
-- limiting the maximum number of messages that will be returned by Infobip server. By default or in case of `null`, server returns 20 messages as maximum. This one together with filtering by `toDateTime` is useful when you need to implement pagination that might help reducing mobile data usage and fetch messages by chunks. For example, the following listing shows how to fetch whole inbox by chunks of 10 messages, one by one, from the most recent to the oldest:
-    
+- limiting the number of returned messages. With no topic filter, an empty `topics` list, or singular `topic`, the SDK sends `limit` to the backend as the requested page size. By default, or when `limit` is `null`, the server returns at most 20 messages. With a nonempty `topics` list, the SDK instead applies a positive `limit` **after** client-side filtering of the fetched batch, as described above. A positive limit is a maximum, not a guarantee that enough matching messages exist.
+
+### Pagination with cursor
+
+> **Available since:** 16.5.1.
+
+Pagination is supported with no topic filter or singular `topic`. A nonblank cursor combined with any nonempty `topics` list, including a single-element list, is rejected locally with SDK validation error code `20013`. A missing, `null`, empty, or whitespace-only cursor requests the first page; nonblank cursors are passed through unchanged.
+
+Each fetched `Inbox` contains `nextCursor`. To fetch the next page, pass it as `cursor` in `MobileInboxFilterOptions` together with the **same** `topic`, `fromDateTime` and `toDateTime` used for the previous page. `limit` may change between pages. When `nextCursor` is `null`, there is no further page to fetch.
+
+For a complete implementation that resets pagination when filters change, ignores stale responses and loads additional pages while scrolling, see [`InboxActivity` in the Android example application](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-demo/src/inbox/java/org/infobip/mobile/messaging/demo/InboxActivity.java).
+
+First page:
+
 ```kotlin
-val myMessages: List<InboxMessage> = listOf()
-val oldestMessageDate: Long = oldestInboxMessage.getSentTimestamp()
-val toDateTime = Date(oldestMessageDate)
-val chunkMessagesFilter = MobileInboxFilterOptions(null, toDateTime, null, 10)
+val messages = mutableListOf<InboxMessage>()
+var nextCursor: String? = null
+
+val firstPageFilter = MobileInboxFilterOptions(null, null, "myPromoTopic", 10)
 MobileInbox.getInstance(this).fetchInbox(
     "<# token - your JWT in Base64 #>",
     "<# externalUserId - some user Id #>",
-    chunkMessagesFilter,
+    firstPageFilter,
     object : MobileMessaging.ResultListener<Inbox>() {
         override fun onResult(result: Result<Inbox, MobileMessagingError>) {
             if (result.isSuccess) {
-                val inboxMessages: MutableList<InboxMessage> = ArrayList()
-                for (message in myMessages) {
-                    inboxMessages.add(message)
+                result.data?.let { inbox ->
+                    messages.clear()
+                    messages.addAll(inbox.messages)
+                    nextCursor = inbox.nextCursor
                 }
-            }}})
+            }
+        }
+    })
+```
+
+Next page:
+
+```kotlin
+val cursor = nextCursor ?: return // no more messages
+// Keep topic and date filters exactly the same as for the first page.
+val nextPageFilter = MobileInboxFilterOptions(null, null, "myPromoTopic", 10, cursor)
+MobileInbox.getInstance(this).fetchInbox(
+    "<# token - your JWT in Base64 #>",
+    "<# externalUserId - some user Id #>",
+    nextPageFilter,
+    object : MobileMessaging.ResultListener<Inbox>() {
+        override fun onResult(result: Result<Inbox, MobileMessagingError>) {
+            if (result.isSuccess) {
+                result.data?.let { inbox ->
+                    messages.addAll(inbox.messages)
+                    nextCursor = inbox.nextCursor
+                }
+            } else if (result.error?.code == "INVALID_CURSOR") {
+                nextCursor = null
+                // The cursor is malformed or does not belong to these filters.
+                // Reset pagination and fetch the first page again.
+            }
+        }
+    })
 ```
 
 <details><summary>expand to see Java code</summary>
 <p>
 
 ```java
-List<InboxMessage> myMessages = new ArrayList<>();
-long oldestMessageDate = oldestInboxMessage.getSentTimestamp();
-Date toDateTime = new Date(oldestMessageDate);
-MobileInboxFilterOptions chunkMessagesFilter = new MobileInboxFilterOptions(null, toDateTime, null, 10);
-MobileInbox.getInstance(this).fetchInbox(
-    "<# token - your JWT in Base64 #>",
-    "<# externalUserId - some user Id #>",
-    chunkMessagesFilter,
-    new MobileMessaging.ResultListener<Inbox>() {
-        @Override
-        public void onResult(Result<Inbox, MobileMessagingError> result) {
-            if (result.isSuccess()) {
-                List<InboxMessage> inboxMessages = new ArrayList<>();
-                for (InboxMessage message : myMessages) {
-                    inboxMessages.add(message);
+private final List<InboxMessage> messages = new ArrayList<>();
+private String nextCursor;
+
+private void fetchFirstPage() {
+    MobileInboxFilterOptions options =
+            new MobileInboxFilterOptions(null, null, "myPromoTopic", 10);
+    MobileInbox.getInstance(this).fetchInbox(
+            "<# token - your JWT in Base64 #>",
+            "<# externalUserId - some user Id #>",
+            options,
+            new MobileMessaging.ResultListener<Inbox>() {
+                @Override
+                public void onResult(Result<Inbox, MobileMessagingError> result) {
+                    if (result.isSuccess()) {
+                        Inbox inbox = result.getData();
+                        messages.clear();
+                        messages.addAll(inbox.getMessages());
+                        nextCursor = inbox.getNextCursor();
+                    }
                 }
-            }
-        }
+            });
+}
+
+// Call this later, for example when the user scrolls to the end of the list.
+private void fetchNextPage() {
+    if (nextCursor == null) {
+        return;
     }
-);
+    MobileInboxFilterOptions options =
+            new MobileInboxFilterOptions(null, null, "myPromoTopic", 10, nextCursor);
+    MobileInbox.getInstance(this).fetchInbox(
+            "<# token - your JWT in Base64 #>",
+            "<# externalUserId - some user Id #>",
+            options,
+            new MobileMessaging.ResultListener<Inbox>() {
+                @Override
+                public void onResult(Result<Inbox, MobileMessagingError> result) {
+                    if (result.isSuccess()) {
+                        Inbox inbox = result.getData();
+                        messages.addAll(inbox.getMessages());
+                        nextCursor = inbox.getNextCursor();
+                    } else if (result.getError() != null &&
+                            "INVALID_CURSOR".equals(result.getError().getCode())) {
+                        nextCursor = null;
+                        // The cursor is malformed or does not belong to these filters.
+                        // Reset pagination and fetch the first page again.
+                    }
+                }
+            });
+}
 ```
 
 </p>
 </details>
+
+Things to keep in mind:
+
+- Treat the cursor as an opaque string. Do not parse it or construct it yourself.
+- A cursor belongs to the filters that produced it. A malformed cursor or one reused with a different `topic`, `fromDateTime` or `toDateTime` fails with `MobileMessagingError.code == "INVALID_CURSOR"`. Reset pagination and fetch the first page without a cursor when this error is received.
+- The cursor marks a position in the current Inbox; it is not a frozen snapshot. Messages may expire and counters may change between pages.
+- `countTotal`, `countUnread`, `countTotalFiltered` and `countUnreadFiltered` describe the complete Inbox or filtered result, not only the current page. They do not depend on the cursor or page limit.
+- `nextCursor` is `null` on the last page. It is also `null` for **any nonempty `topics` list, including one item**, because this mode uses client-side filtering without pagination. Use a positive backend page limit when paginating; `limit: 0` does not provide a continuation cursor.
 
 ## Marking Inbox messages as seen/read
 
@@ -343,3 +435,94 @@ MobileInbox.getInstance(this).setSeen(
 
 </p>
 </details>
+
+## Deleting Inbox messages
+
+> **Available since:** 16.5.1.
+
+You can delete one or more Inbox messages for a user. Deletion uses the same authorization as fetching. For production applications, pass the same JWT used by `fetchInbox`; it must be valid for the same External User Id. Obtain a new JWT when it expires.
+
+For a complete UI example with swipe-to-delete, long-press selection and batch deletion, see [`InboxActivity` in the Android example application](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-demo/src/inbox/java/org/infobip/mobile/messaging/demo/InboxActivity.java) and its [`CustomAdapter`](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-demo/src/inbox/java/org/infobip/mobile/messaging/demo/CustomAdapter.java).
+
+```kotlin
+val messageIds = arrayOf("<# first message Id #>", "<# second message Id #>")
+MobileInbox.getInstance(this).deleteMessages(
+    "<# token - your JWT in Base64 #>",
+    "<# externalUserId - some user Id #>",
+    messageIds,
+    object : MobileMessaging.ResultListener<Void>() {
+        override fun onResult(result: Result<Void, MobileMessagingError>) {
+            if (result.isSuccess) {
+                // Remove the messages from your UI.
+            } else {
+                // Handle validation, authentication or request failure.
+            }
+        }
+    })
+```
+
+Delete a single message with the convenience API:
+
+```kotlin
+MobileInbox.getInstance(this).deleteMessage(
+    "<# token - your JWT in Base64 #>",
+    "<# externalUserId - some user Id #>",
+    message.messageId,
+    object : MobileMessaging.ResultListener<Void>() {
+        override fun onResult(result: Result<Void, MobileMessagingError>) {
+            // result.isSuccess means the deletion was accepted.
+        }
+    })
+```
+
+<details><summary>expand to see Java code</summary>
+<p>
+
+```java
+String[] messageIds = {"<# first message Id #>", "<# second message Id #>"};
+MobileInbox.getInstance(this).deleteMessages(
+        "<# token - your JWT in Base64 #>",
+        "<# externalUserId - some user Id #>",
+        messageIds,
+        new MobileMessaging.ResultListener<Void>() {
+            @Override
+            public void onResult(Result<Void, MobileMessagingError> result) {
+                if (result.isSuccess()) {
+                    // Remove the messages from your UI.
+                } else {
+                    // Handle validation, authentication or request failure.
+                }
+            }
+        });
+
+MobileInbox.getInstance(this).deleteMessage(
+        "<# token - your JWT in Base64 #>",
+        "<# externalUserId - some user Id #>",
+        message.getMessageId(),
+        new MobileMessaging.ResultListener<Void>() {
+            @Override
+            public void onResult(Result<Void, MobileMessagingError> result) {
+                // result.isSuccess() means the deletion was accepted.
+            }
+        });
+```
+
+</p>
+</details>
+
+For Sandbox App Profiles configured with Application Code Inbox authorization, use the overloads without the token:
+
+```kotlin
+MobileInbox.getInstance(this).deleteMessages(externalUserId, messageIds, listener)
+MobileInbox.getInstance(this).deleteMessage(externalUserId, messageId, listener)
+```
+
+### Delete behavior
+
+- **Success**: deletion was accepted. Missing, already deleted and out-of-scope message Ids are also reported as success. Deletion is idempotent, so retrying the same message Ids is safe.
+- **Local validation failure**: a blank token or External User Id, an empty message Id array, or any blank message Id is rejected without sending a request. The listener receives SDK validation error code `20013`.
+- **Authentication and authorization failure**: an invalid or expired JWT, a JWT belonging to a different user/application, or an Application Code used for a profile that requires JWT is returned through `MobileMessagingError`.
+- **Request or server failure**: inspect `result.getError()` and retry with appropriate backoff. Repeating the same delete request is safe.
+
+> ### Notice
+> Deletion is eventually consistent. Shortly after a successful deletion, `fetchInbox` may still return the deleted messages and previous counters. Remove successfully deleted messages from your UI immediately and temporarily filter them out of subsequently fetched pages. Refresh counters from the server rather than permanently decrementing them locally.
