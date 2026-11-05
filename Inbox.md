@@ -461,13 +461,13 @@ MobileInbox.getInstance(this).deleteMessages(
     })
 ```
 
-Delete a single message with the convenience API:
+To delete a single message, pass a one-element array to the same `deleteMessages` API:
 
 ```kotlin
-MobileInbox.getInstance(this).deleteMessage(
+MobileInbox.getInstance(this).deleteMessages(
     "<# token - your JWT in Base64 #>",
     "<# externalUserId - some user Id #>",
-    message.messageId,
+    arrayOf(message.messageId),
     object : MobileMessaging.ResultListener<Void>() {
         override fun onResult(result: Result<Void, MobileMessagingError>) {
             // result.isSuccess means the deletion was accepted.
@@ -495,10 +495,10 @@ MobileInbox.getInstance(this).deleteMessages(
             }
         });
 
-MobileInbox.getInstance(this).deleteMessage(
+MobileInbox.getInstance(this).deleteMessages(
         "<# token - your JWT in Base64 #>",
         "<# externalUserId - some user Id #>",
-        message.getMessageId(),
+        new String[]{message.getMessageId()},
         new MobileMessaging.ResultListener<Void>() {
             @Override
             public void onResult(Result<Void, MobileMessagingError> result) {
@@ -514,7 +514,7 @@ For Sandbox App Profiles configured with Application Code Inbox authorization, u
 
 ```kotlin
 MobileInbox.getInstance(this).deleteMessages(externalUserId, messageIds, listener)
-MobileInbox.getInstance(this).deleteMessage(externalUserId, messageId, listener)
+MobileInbox.getInstance(this).deleteMessages(externalUserId, arrayOf(messageId), listener)
 ```
 
 ### Delete behavior
