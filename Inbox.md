@@ -7,11 +7,11 @@ Inbox allows you to communicate with all active mobile users without dependency 
 
 Use the same SDK version for the core and Inbox modules. If your application already defines a core SDK version variable, reuse it for the Inbox dependency rather than declaring a separate version.
 
-> **Minimum supported version:** Cursor pagination and Inbox deletion require SDK **16.5.1** or later. Use matching versions of the core and Inbox modules.
+> **Minimum supported version:** Cursor pagination and Inbox deletion require SDK **16.6.0** or later. Use matching versions of the core and Inbox modules.
 
 ```groovy
 // Shared core/Inbox version.
-def mm_sdk_version = '16.5.1'
+def mm_sdk_version = '16.6.0'
 
 dependencies {
     implementation("com.infobip:infobip-mobile-messaging-android-sdk:$mm_sdk_version@aar") {
@@ -92,7 +92,7 @@ MobileInbox.getInstance(this).fetchInbox(
 
 This API has no additional requirements authorization and simple to use, but can be used only for testing and demo purposes. In order to enable this API for your App Profile choose the "Application code" radio button in "Inbox authorization type" section on your [App Profile's configuration page](https://portal.infobip.com/apps/mam/profiles).
 
-The returned `Inbox` contains messages and message counters. Since SDK **16.5.1**, it also exposes `nextCursor`, an opaque cursor for fetching the next page of messages (see [Pagination with cursor](#pagination-with-cursor)).
+The returned `Inbox` contains messages and message counters. Since SDK **16.6.0**, it also exposes `nextCursor`, an opaque cursor for fetching the next page of messages (see [Pagination with cursor](#pagination-with-cursor)).
 
 ### Possible error responses
 
@@ -221,7 +221,7 @@ MobileInbox.getInstance(this).fetchInbox(
 </p>
 </details>
 
-- filtering by a specific topic can be handy if you have a specific UI/UX approach to separate messages by different topics. The singular `topic` option filters on the backend and supports cursor pagination starting with **16.5.1**. By default, or in case of `null`, filter by topic is not applied.
+- filtering by a specific topic can be handy if you have a specific UI/UX approach to separate messages by different topics. The singular `topic` option filters on the backend and supports cursor pagination starting with **16.6.0**. By default, or in case of `null`, filter by topic is not applied.
 
 ```kotlin
 val promoMessagesFilter = MobileInboxFilterOptions(null, null, "myPromoTopic", null)
@@ -235,7 +235,7 @@ MobileInbox.getInstance(this).fetchInbox(
         }})
 ```
 
-- filtering by a `topics` list can be handy if you want to show messages from several topics together. **Any nonempty `topics` list, including a single item such as `["Offers"]`, retains legacy client-side filtering:** the SDK fetches up to 1,000 messages, filters them locally, and applies a positive `limit` to the matching results. A `null`, zero, or negative limit does not truncate those local matches. This mode does **not** support cursor pagination and does not automatically fetch beyond that batch. Use singular `topic` for backend filtering and pagination. A missing, `null`, or empty `topics` list applies no topic filter; in **16.5.1**, an empty list also honors the requested backend page limit.
+- filtering by a `topics` list can be handy if you want to show messages from several topics together. **Any nonempty `topics` list, including a single item such as `["Offers"]`, retains legacy client-side filtering:** the SDK fetches up to 1,000 messages, filters them locally, and applies a positive `limit` to the matching results. A `null`, zero, or negative limit does not truncate those local matches. This mode does **not** support cursor pagination and does not automatically fetch beyond that batch. Use singular `topic` for backend filtering and pagination. A missing, `null`, or empty `topics` list applies no topic filter; in **16.6.0**, an empty list also honors the requested backend page limit.
 
 ```kotlin
 val promoMessagesFilter = MobileInboxFilterOptions(null, null, Arrays.asList("myPromoTopic", "myOfferTopic"), null)
@@ -274,7 +274,7 @@ MobileInbox.getInstance(this).fetchInbox(
 
 ### Pagination with cursor
 
-> **Available since:** 16.5.1.
+> **Available since:** 16.6.0.
 
 Pagination is supported with no topic filter or singular `topic`. A nonblank cursor combined with any nonempty `topics` list, including a single-element list, is rejected locally with SDK validation error code `20013`. A missing, `null`, empty, or whitespace-only cursor requests the first page; nonblank cursors are passed through unchanged.
 
@@ -438,7 +438,7 @@ MobileInbox.getInstance(this).setSeen(
 
 ## Deleting Inbox messages
 
-> **Available since:** 16.5.1.
+> **Available since:** 16.6.0.
 
 You can delete one or more Inbox messages for a user. Deletion uses the same authorization as fetching. For production applications, pass the same JWT used by `fetchInbox`; it must be valid for the same External User Id. Obtain a new JWT when it expires.
 
