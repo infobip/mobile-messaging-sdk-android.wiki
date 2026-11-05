@@ -90,9 +90,20 @@ MobileInbox.getInstance(this).fetchInbox(
 </p>
 </details>
 
-This API has no additional requirements authorization and simple to use, but can be used only for testing and demo purposes. In order to enable this API for your App Profile choose the "Application code" radio button in "Inbox authorization type" section on your [App Profile's configuration page](https://portal.infobip.com/apps/mam/profiles).
+This tokenless API removes the JWT requirement, not SDK initialization or registration requirements, and is intended for testing and demo purposes with Sandbox App Profiles. To enable it, choose "Application code" in "Inbox authorization type" on your [App Profile's configuration page](https://portal.infobip.com/apps/mam/profiles).
 
 The returned `Inbox` contains messages and message counters. Since SDK **16.6.0**, it also exposes `nextCursor`, an opaque cursor for fetching the next page of messages (see [Pagination with cursor](#pagination-with-cursor)).
+
+### Local SDK validation and readiness errors
+
+`MobileMessagingError.getCode()` returns a string, not an enum name or an HTTP status. For Inbox requests:
+
+- [`"20006"` (`InternalSdkError.NO_VALID_REGISTRATION`)](Server-errors#local-sdk-errors-used-by-inbox) means that no valid local push registration is available. Wait for registration before retrying. It is different from the backend's `"NO_REGISTRATION"` error.
+- [`"20013"` (`InternalSdkError.INBOX_INVALID_PARAMETERS`)](Server-errors#local-sdk-errors-used-by-inbox) means invalid Inbox parameters. Inspect `getMessage()` and correct the input. The returned string is `"20013"`, **not** `"INBOX_INVALID_PARAMETERS"`.
+
+These local failures have type `SDK_ERROR`, no HTTP status, and may invoke the listener synchronously. A null, empty or blank supplied JWT or external user ID is rejected locally; a blank JWT never falls back to Application Code authorization.
+
+Historically, `"20013"` was a JWT structure error before Android 13.22.x. Current local JWT checks use `"JWT_TOKEN_STRUCTURE_INVALID"` / `"JWT_TOKEN_EXPIRED"`; Inbox validation reuses `"20013"` for a different purpose. See [error-code history](Server-errors#historical-jwt-codes) and the [migration guide](Migration-guide#changes-for-the-jwt-error-codes).
 
 ### Possible error responses
 
@@ -276,7 +287,7 @@ MobileInbox.getInstance(this).fetchInbox(
 
 > **Available since:** 16.6.0.
 
-Pagination is supported with no topic filter or singular `topic`. A nonblank cursor combined with any nonempty `topics` list, including a single-element list, is rejected locally with SDK validation error code `20013`. A missing, `null`, empty, or whitespace-only cursor requests the first page; nonblank cursors are passed through unchanged.
+Pagination is supported with no topic filter or singular `topic`. A nonblank cursor combined with any nonempty `topics` list, including a single-element list, is rejected locally with `getCode()` returning `"20013"` ([`InternalSdkError.INBOX_INVALID_PARAMETERS`](Server-errors#local-sdk-errors-used-by-inbox)). A missing, `null`, empty, or whitespace-only cursor requests the first page; nonblank cursors are passed through unchanged.
 
 Each fetched `Inbox` contains `nextCursor`. To fetch the next page, pass it as `cursor` in `MobileInboxFilterOptions` together with the **same** `topic`, `fromDateTime` and `toDateTime` used for the previous page. `limit` may change between pages. When `nextCursor` is `null`, there is no further page to fetch.
 
@@ -520,7 +531,7 @@ MobileInbox.getInstance(this).deleteMessages(externalUserId, arrayOf(messageId),
 ### Delete behavior
 
 - **Success**: deletion was accepted. Missing, already deleted and out-of-scope message Ids are also reported as success. Deletion is idempotent, so retrying the same message Ids is safe.
-- **Local validation failure**: a blank token or External User Id, an empty message Id array, or any blank message Id is rejected without sending a request. The listener receives SDK validation error code `20013`.
+- **Local validation failure**: a blank token or External User Id, an empty message Id array, or any blank message Id is rejected without sending a request. The listener receives an error whose `getCode()` returns `"20013"` ([`InternalSdkError.INBOX_INVALID_PARAMETERS`](Server-errors#local-sdk-errors-used-by-inbox)); inspect `getMessage()` for the invalid parameter.
 - **Authentication and authorization failure**: an invalid or expired JWT, a JWT belonging to a different user/application, or an Application Code used for a profile that requires JWT is returned through `MobileMessagingError`.
 - **Request or server failure**: inspect `result.getError()` and retry with appropriate backoff. Repeating the same delete request is safe.
 
