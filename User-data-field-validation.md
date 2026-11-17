@@ -6,7 +6,7 @@ Starting from version 14.7.2, the Mobile Messaging SDK enforces validation of al
 
 ## Field Limits
 
-The following limits are enforced based on the [Customer Profiles API (formerly People API) specification](https://www.infobip.com/docs/api/customer-engagement/people/update-a-person):
+The following limits are enforced based on the [Customer Profiles API (formerly People API) specification](https://www.infobip.com/docs/api/customer-engagement/people/person-profile/update-a-person):
 
 | Field | Limit | Description |
 |-------|-------|-------------|
@@ -15,6 +15,7 @@ The following limits are enforced based on the [Customer Profiles API (formerly 
 | `middleName` | 50 characters | Person's middle name |
 | `externalUserId` | 256 characters | Unique ID for a person from your external system |
 | `emails` | 100 emails | Maximum number of email addresses per person |
+| `emails` (per address) | 255 characters | Maximum length of a single email address |
 | `phones` | 100 phone numbers | Maximum number of phone numbers per person |
 | `customAttributes` (per value) | 4096 characters | Maximum length per custom attribute value |
 
@@ -293,5 +294,5 @@ try {
 
 ## Additional Resources
 
-- [Customer Profiles API (formerly People API) Documentation](https://www.infobip.com/docs/api/customer-engagement/people/update-a-person)
+- [Customer Profiles API (formerly People API) Documentation](https://www.infobip.com/docs/api/customer-engagement/people/person-profile/update-a-person)
 - [Users and Installations Guide](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Users-and-installations)

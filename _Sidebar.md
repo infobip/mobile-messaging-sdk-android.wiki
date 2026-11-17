@@ -5,6 +5,7 @@
   - [Events](Events)
   - [Personalization implementation for mobile apps with authorization](Personalization-implementation-for-mobile-apps-with-authorization)
   - [User data authorization](User-data-authorization)
+  - [User data field validation](User-data-field-validation)
   - [Application code change behavior](Application-code-change-behavior)
   - [FCM token handling on depersonalization](FCM-token-handling-on-depersonalization)
 * Messages and notifications management
