@@ -40,5 +40,6 @@ MM SDK builds notification in notification centre by using default device sound.
 Sound will not be played if:
 - sound file is not found by the provided name (valid name: `my_sound.wav`)
 - sound file is not valid - file is of wrong extension
+- on Android 8.0 and later, the notification is posted to a channel other than your custom sound channel. This happens when the SDK's default channels are disabled, because `withCustomNotificationChannel()` is then ignored, or when the custom-payload key or a mapping of a [notification channel configuration](Notification-channels#custom-sound-channels) selects another channel. The notification then plays that channel's sound.
 
 > NOTE: Prerequisite for playing any sound is that sound is enabled for device and for your application.

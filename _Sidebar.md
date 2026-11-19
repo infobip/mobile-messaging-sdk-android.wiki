@@ -14,6 +14,8 @@
   - [Custom message payload](Custom-message-payload)
   - [Sending messages](Sending-messages)
   - [Notification settings](Notification-settings)
+  - [Notification channels](Notification-channels)
+  - [Notification channel names](Notification-channel-names)
   - [Rich notifications](Rich-notifications)
   - [Interactive notifications](Interactive-notifications)
   - [In-App messages](In-app-messages)

@@ -39,7 +39,7 @@ new NotificationSettings.Builder(this)
 </details>
 
 > ### Note:
-> To force custom title and message body for In-App chat notifications please read [Customize notifications](In-app-chat#customize-notifications)
+> To force custom title and message body for In-App chat notifications please read [Customize in-app chat message push notifications](In‐app-chat#customize-in-app-chat-message-push-notifications)
 
 
 ### Notification Icon
@@ -188,7 +188,7 @@ new NotificationSettings.Builder(this)
 </details>
 
 ### Heads-up notifications
-By default SDK will show [Heads-up notifications](https://developer.android.com/guide/topics/ui/notifiers/notifications.html#Heads-up) on devices running Android 5.0+. Such notifications will only be shown when the app is in background or killed. You can disable heads-up notifications using method described below.
+By default SDK will show [Heads-up notifications](https://developer.android.com/guide/topics/ui/notifiers/notifications.html#Heads-up) on devices running Android 5.0+. Such notifications are shown when the app is in background or killed, and in the foreground for messages with the `BANNER` in-app style or when `withBannerForegroundNotifications()` is used. You can disable heads-up notifications using method described below.
 ```kotlin
 NotificationSettings.Builder(this)
 .withoutHeadsUpNotifications()
