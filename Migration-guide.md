@@ -1,4 +1,5 @@
 * [Changes in documentation](#changes-in-documentation)
+* [Migration from `16.7.x` to `16.8.x`](#migration-from-167x-to-168x)
 * [Migration from `16.2.x` to `16.3.x`](#migration-from-162x-to-163x)
 * [Migration from `16.1.x` to `16.2.x`](#migration-from-161x-to-162x)
 * [Migration from `15.x.x` to `16.x.x`](#migration-from-15xx-to-16xx)
@@ -35,6 +36,13 @@
 ## Changes in documentation
 
 `Basic In-App notifications` renamed to [Mirror Push notifications](Mirror-push-notifications), `Full featured in-app notifications` renamed to [In-App messages](In-App-messages).
+
+## Migration from '16.7.x' to '16.8.x'
+Since this version, you can pause the display of [In-App messages](In-App-messages) and allow it again while the app is running, for example to show them only after the user has logged in. Use `.withFullFeaturedInAppDisplayEnabled(boolean)` on the builder for the initial value, and `MobileMessaging.getInstance(context).setFullFeaturedInAppDisplayEnabled(boolean)` / `isFullFeaturedInAppDisplayEnabled()` at runtime. While paused, only the most recent In-App message (by send time) is kept, in memory, and it is shown once the display is allowed again. No changes are needed if you don't use it: the display is allowed by default.
+
+Other changes to In-App messages:
+- An In-App message that arrives while the app is in the background is kept in memory only, so it is no longer shown after the app process was killed.
+- A pop-up or fullscreen In-App message closed by tapping outside it no longer blocks In-App messages and Mirror push notifications that are waiting to be shown.
 
 ## Migration from '16.2.x' to '16.3.x'
 Since this version, it is possible to disable FCM token handling in case your application is doing it by itself. Read more about it in [FCM token handling on depersonalization](FCM-token-handling-on-depersonalization)
