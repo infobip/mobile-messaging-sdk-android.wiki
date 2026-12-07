@@ -10,9 +10,9 @@
 - [Advanced](#advanced)
    - [Display an in-app chat as fragment](#display-an-in-app-chat-as-fragment)
    - [Display an in-app chat as view](#display-an-in-app-chat-as-view)
-- [Customize an In-app chat](#customize-an-in-app-chat)
-   - [Android theme](#android-theme)
-   - [Livechat widget theme](#livechat-widget-theme)
+- [In-app chat design](#in-app-chat-design)
+   - [New design](#new-design)
+   - [Legacy design](#legacy-design)
 - [Push notifications](#push-notifications)
    - [Handle notification interaction](#handle-notification-interaction)
    - [Customize in-app chat message push notifications](#customize-in-app-chat-message-push-notifications)
@@ -61,9 +61,7 @@ In-app chat requires from you a careful setup, both in your mobile app and in yo
 
 1. Include and set up the [Mobile Messaging SDK](https://github.com/infobip/mobile-messaging-sdk-android) in your application. If you haven't already, follow its [Quick start guide](https://github.com/infobip/mobile-messaging-sdk-android#quick-start-guide) carefully. Only by being able to receive a [`pushRegistrationId`](https://github.com/infobip/mobile-messaging-sdk-android/wiki/How-do-I-get-Infobip's-unique-(push-registration)-ID%3F) in your device, you'll be able to successfully connect to the In-app chat, which we explain in the next steps.
 
-
 2. Create a [Livechat Widget](https://www.infobip.com/docs/live-chat/getting-started#web-widget) and [connect](https://www.infobip.com/docs/live-chat/getting-started#installation-mobile-in-app-chat) it with the [Mobile Messaging application profile](https://www.infobip.com/docs/mobile-app-messaging/getting-started#create-and-enable-a-mobile-application-profile) you've created in step 1 to the widget configuration.
-
 
 3. Add dependencies to your app's `build.gradle` file:
 
@@ -73,7 +71,7 @@ dependencies {
     implementation "com.infobip:infobip-mobile-messaging-android-chat-sdk:+@aar"
     implementation 'androidx.exifinterface:exifinterface:1.1.0'  // can be any 1.+ version, 1.1.0 is an example
 
-    //since version 8.0.0 you need to add following depencies (if you do not have them already)
+    //since version 8.0.0 you need to add following dependencies (if you do not have them already)
     implementation 'org.jetbrains.kotlin:kotlin-stdlib:+'
     implementation 'androidx.databinding:viewbinding:+'
     implementation 'androidx.lifecycle:lifecycle-runtime-ktx:+'
@@ -159,29 +157,23 @@ You can handle chat-related errors by setting an `errorHandler` before showing t
 
 **Error types:**
 
-The In-app chat SDK displays three types of errors to users:
+The In-app chat SDK displays three types of errors to users. How they look depends on the [In-app chat design](#in-app-chat-design) enabled for your Livechat widget, see the error screenshots in the [New design](#new-design) and [Legacy design](#legacy-design) sections. Error handling behavior is the same in both designs.
 
 1. **Full Screen Error** - Displayed as a full-screen view when the chat fails to load completely. Users can tap a "Refresh" button to retry loading the chat.
     - **Behavior:** This error is fully handled by the In-app chat SDK and will always be displayed when a critical loading failure occurs.
-    - **Customization:** You can only customize its appearance using [chat customization options](#customize-an-in-app-chat). You cannot prevent it from being shown.
+    - **Customization:** You cannot prevent it from being shown. In the [legacy design](#legacy-design) you can customize its appearance using [chat style](#chat-style). In the [new design](#new-design) its appearance follows your Livechat widget configuration and [UI mode](#new-design-ui-modes).
 
 2. **Network Connection Error** - Displayed as a warning snackbar when the device loses internet connectivity.
     - **Behavior:** This error is shown by the default error handler.
     - **Customization:** You can either:
         - Use a custom `errorHandler` to handle network errors yourself (the snackbar will not be shown)
-        - Use the default error handler and customize the snackbar appearance using [chat customization options](#customize-an-in-app-chat)
+        - Use the default error handler. In the [legacy design](#legacy-design) you can customize the snackbar appearance using [chat style](#chat-style). In the [new design](#new-design) its appearance follows your Livechat widget configuration and [UI mode](#new-design-ui-modes).
 
 3. **Chat Error Snackbar** - Displayed as a snackbar for chat operation errors such as message send failures, API errors, or other non-critical issues.
     - **Behavior:** This error is shown by the default error handler.
     - **Customization:** You can either:
         - Use a custom `errorHandler` to handle chat errors yourself (the snackbar will not be shown)
-        - Use the default error handler and customize the snackbar appearance using [chat customization options](#customize-an-in-app-chat)
-
-<p align="center">
-  <img src="images/ChatFullScreenError.jpeg" alt="Full Screen Error" width="250"/>
-  <img src="images/ChatNetworkError.jpeg" alt="Network Connection Error" width="250"/>
-  <img src="images/ChatSnackbarError.jpeg" alt="Chat Error Snackbar" width="250"/>
-</p>
+        - Use the default error handler. In the [legacy design](#legacy-design) you can customize the snackbar appearance using [chat style](#chat-style). In the [new design](#new-design) its appearance follows your Livechat widget configuration and [UI mode](#new-design-ui-modes).
 
 **Setting a custom error handler:**
 
@@ -209,13 +201,13 @@ chatScreen.show();
 
 You can use the provided `DefaultInAppChatViewEventsListener` and `DefaultInAppChatErrorHandler` classes to override only the methods you need.
 
-In-app chat SDK provides also another more flexible and customizable ways to show chat. To prepare tailor-made chat read [Advanced](#advanced) section. Together with chat [customization options](#customize-an-in-app-chat) you can integrate In-app chat to perfectly fit all your design needs.
+In-app chat SDK provides also another more flexible and customizable ways to show chat. To prepare tailor-made chat read [Advanced](#advanced) section. Together with chat [customization options](#in-app-chat-design) you can integrate In-app chat to perfectly fit all your design needs.
 
 # Customer's Chat History
 
 Once your app is installed, it is assigned a set of IDs for receiving push notifications and connecting to Livechat. Additionally, a mostly empty "person" entity is automatically created on the Infobip side as part of the installation. For more details, see another page explaining [users and installations terminology](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Users-and-installations).
 
-While having an anonymous customer/person fits some use cases, most likely you'll have an authenticated customer you can/want to identify (for example, by their email, phone number, or some other unique ID). To do so, use the [Personalize feature](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Users-and-installations#personalization-external-user-id-emails-and-phone-numbers) of the Mobile messaging SDK. You can link your customer to your app installation and also you'll be able to recover a chat history with that customer.
+While having an anonymous customer/person fits some use cases, most likely you'll have an authenticated customer you can/want to identify (for example, by their email, phone number, or some other unique ID). To do so, use the [Personalize feature](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Users-and-installations#personalization-external-user-id-emails-and-phone-numbers) of the Mobile messaging SDK. You can link your customer to your app installation, and also you'll be able to recover a chat history with that customer.
 
 Once your app has received the push registration, [personalize your customer](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Users-and-installations#personalization-external-user-id-emails-and-phone-numbers). Next time the chat shows up, previously sent messages will be present, recovering the open conversation.
 
@@ -289,7 +281,7 @@ class MainActivity: AppCompatActivity() {
 
             override fun onChatActiveThreadReceived(result: LivechatWidgetResult<LivechatWidgetThread?>) {
                 //Called when chat active thread was requested.
-                //Success result can contains null if there is no existing thread for current user session or current widget destination is not [LivechatWidgetView.THREAD].
+                //Success result can contain null if there is no existing thread for current user session or current widget destination is not [LivechatWidgetView.THREAD].
             }
 
             override fun onChatThreadShown(result: LivechatWidgetResult<LivechatWidgetThread>) {
@@ -305,7 +297,11 @@ class MainActivity: AppCompatActivity() {
             }
 
             override fun onChatWidgetThemeChanged(result: LivechatWidgetResult<String?>) {
-                //Called when chat theme has been changed.
+                //Deprecated legacy-design callback.
+            }
+
+            override fun onChatUiModeChanged(result: LivechatWidgetResult<String?>) {
+                //Called after a requested UI mode change succeeds or fails.
             }
 
             override fun onChatControlsVisibilityChanged(isVisible: Boolean) {
@@ -428,7 +424,7 @@ class MainActivity extends AppCompatActivity {
             @Override
             public void onChatActiveThreadReceived(@NonNull LivechatWidgetResult<LivechatWidgetThread> result) {
                 //Called when chat active thread was requested.
-                //Success result can contains null if there is no existing thread for current user session or current widget destination is not [LivechatWidgetView.THREAD].
+                //Success result can contain null if there is no existing thread for current user session or current widget destination is not [LivechatWidgetView.THREAD].
             }
 
             @Override
@@ -447,7 +443,12 @@ class MainActivity extends AppCompatActivity {
 
             @Override
             public void onChatWidgetThemeChanged(@NonNull LivechatWidgetResult<String> result) {
-                //Called when chat theme has been changed.
+                //Deprecated legacy-design callback.
+            }
+
+            @Override
+            public void onChatUiModeChanged(@NonNull LivechatWidgetResult<String> result) {
+                //Called after a requested UI mode change succeeds or fails.
             }
 
             @Override
@@ -558,8 +559,7 @@ class InAppChatFragment {
      * When you use own message input it is up to you to handle message and attachment sending logic
      * including request Android permissions for attachment picker.
      * You can reuse provided [InAppChatInputView] or create custom UI.
-     * Use [InAppChatFragment.sendChatMessage] to send message.
-     * Use [InAppChatFragment.sendChatMessageDraft] to send draft message.
+     * Use [InAppChatFragment.send] to send message.
      */
     var withInput: Boolean = true
 
@@ -594,29 +594,29 @@ class InAppChatFragment {
      * - **Maximum allowed:** 300,000 ms (5 minutes)
      * - **Default value:** 10,000 ms (10 seconds)
      *
-     * @throws InAppChatException if the value is set outside the allowed range.
+     * @throws InAppChatException.LivechatWidgetInvalidLoadingTimeoutValue if the value is set outside the allowed range.
      */
     @set:Throws(InAppChatException.LivechatWidgetInvalidLoadingTimeoutValue::class)
     var loadingTimeoutMillis: Long?
 
     /**
-     * Set InAppChat language
+     * Set an in-app chat's language
      *
      * Does nothing if [InAppChatFragment] not attached.
      *
-     * @param language language is used by Livechat Widget and InAppChat native parts
+     * @param language language is used by livechat widget and InAppChat native parts
      */
     fun setLanguage(language: LivechatWidgetLanguage)
 
     /**
      * Returns current in-app chat language
      *
-     * @return current in-app chat language or default LivechatWidgetLanguage.ENGLISH
+     * @return current in-app chat language or default [LivechatWidgetLanguage.ENGLISH]
      */
     fun getLanguage(): LivechatWidgetLanguage
 
     /**
-     * Set contextual data of the Livechat Widget.
+     * Set contextual data of the livechat widget.
      *
      * If the function is called when [InAppChatFragment] is attached and the chat is loaded,
      * data will be sent immediately, otherwise they will be sent to the chat once it is loaded.
@@ -625,7 +625,7 @@ class InAppChatFragment {
      *
      * @param data contextual data in the form of JSON string
      * @param flag multithread strategy [MultithreadStrategy]
-     * @see [InAppChatFragment.EventsListener.onChatLoaded] to detect if chat is loaded
+     * @see [InAppChatFragment.EventsListener.onChatLoadingFinished] to detect if chat is loaded
      */
     fun sendContextualData(data: String, strategy: MultithreadStrategy)
 
@@ -640,17 +640,31 @@ class InAppChatFragment {
     fun send(payload: MessagePayload, threadId: String? = null)
 
     /**
-     * Set the theme of the Livechat Widget.
-     * You can define widget themes in <a href="https://portal.infobip.com/apps/livechat/widgets">Live Chat widget setup page</a> in Infobip Portal, section `Advanced customization`.
-     * Please check widget <a href="https://www.infobip.com/docs/live-chat/widget-customization">documentation</a> for more details.
+     * Sets the in app chat's UI mode.
      *
-     * Function allows to change widget theme while chat is shown - in runtime.
-     * If you set widget theme before [InAppChatFragment] is shown the theme will be used once chat is loaded.
+     * Does nothing if [InAppChatFragment] not attached.
+     *
+     * @param mode UI mode to apply to the in app chat
+     */
+    fun setUiMode(mode: InAppChatUiMode)
+
+    /**
+     * Gets the current in app chat UI mode.
+     *
+     * @return applied livechat widget UI mode
+     */
+    fun getUiMode(): InAppChatUiMode
+
+    /**
+     * Sets a livechat widget's theme.
+     * You can define widget themes in <a href="https://portal.infobip.com/apps/livechat/widgets">Live chat widget setup page</a> in Infobip Portal, section `Advanced customization`.
+     * Please check widget <a href="https://www.infobip.com/docs/live-chat/widget-customization">documentation</a> for more details.
      *
      * Does nothing if [InAppChatFragment] not attached.
      *
      * @param widgetThemeName unique theme name, empty or blank value is ignored
      */
+    @Deprecated("Legacy design API is deprecated. Migrate to the new design.")
     fun setWidgetTheme(widgetThemeName: String)
 
     /**
@@ -658,13 +672,13 @@ class InAppChatFragment {
      *
      * @return applied theme name of livechat widget
      */
+    @Deprecated("Legacy design API is deprecated. Migrate to the new design.")
     fun getWidgetTheme(): String?
 
     /**
      * Executes back navigation. In multithread widget it handles internal navigation
      * from [LivechatWidgetView.THREAD] back to [LivechatWidgetView.THREAD_LIST] using
-     * [InAppChatFragment.showThreadList], otherwise it triggers [InAppChatFragment.EventsListener.onExitChatPressed] event
-     * and [InAppChatFragment.InAppChatActionBarProvider.onInAppChatBackPressed].
+     * [InAppChatFragment.showThreadList], otherwise it triggers [InAppChatFragment.EventsListener.onExitChatPressed] event.
      *
      * It is default InAppChatFragment back navigation logic.
      */
@@ -709,7 +723,7 @@ class InAppChatFragment {
     fun showThread(threadId: String)
 
     /**
-     * Navigates Livechat widget from [LivechatWidgetView.THREAD] back to [LivechatWidgetView.THREAD_LIST]
+     * Navigates livechat widget from [LivechatWidgetView.THREAD] back to [LivechatWidgetView.THREAD_LIST]
      * destination in multithread widget. Does nothing if livechat widget not multithread.
      *
      * Does nothing if [InAppChatFragment] not attached.
@@ -745,8 +759,10 @@ public class InAppChatFragment {
     public void sendContextualData(@NotNull String data, @NotNull MultithreadStrategy flag);
     public void send(@NotNull MessagePayload payload, @Nullable String threadId);
     public void send(@NotNull MessagePayload payload);
-    public void setWidgetTheme(@NotNull String widgetThemeName);
-    @Nullable public String getWidgetTheme();
+    public void setUiMode(@NotNull InAppChatUiMode mode);
+    @NotNull public InAppChatUiMode getUiMode();
+    @Deprecated public void setWidgetTheme(@NotNull String widgetThemeName);
+    @Deprecated @Nullable public String getWidgetTheme();
     public void createThread(@NotNull MessagePayload payload);
     public void getThreads();
     public void getActiveThread();
@@ -759,11 +775,14 @@ public class InAppChatFragment {
 </p>
 </details>
 
+> ### Note:
+> When the [new design](#new-design) is enabled, the built-in message input of `InAppChatFragment` is the new message composer, and the built-in toolbar uses the new design appearance. If you hide them (`withInput = false`, `withToolbar = false`) and use your own replacements, styling them is fully up to you. The provided `InAppChatInputView` is a [legacy design](#legacy-design) component.
+
 ## Display an in-app chat as view
 
 Full code of example integration of `InAppChatView` can be checked in the [ChatExample application](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-demo/src/chatCommon/java/org/infobip/mobile/messaging/demo/InAppChatViewDemoFragment.java).
 
-Version [8.0.0](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/8.0.0) onwards introduces an `InAppChatView` which you can embed into your Activity or Fragment. It allows you to use the InAppChat with your custom-made toolbar, message input, and whatever you wish to have in the chat screen. To customize the `InAppChatView` see the [chat style](#chat-style) section. Although you have a full control over the chat screen content, there are mandatory set-up steps you have to follow:
+Version [8.0.0](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/8.0.0) onwards introduces an `InAppChatView` which you can embed into your Activity or Fragment. It allows you to use the InAppChat with your custom-made toolbar, message input, and whatever you wish to have in the chat screen. To customize the `InAppChatView` see the [chat style](#chat-style) section. When the [new design](#new-design) is enabled, `InAppChatView` applies the new design appearance to its chat background, progress bar, snackbars and full-screen error. Although you have a full control over the chat screen content, there are mandatory set-up steps you have to follow:
 
 1. Add the `InAppChatView` into your layout.
 ```xml
@@ -825,7 +844,7 @@ class MainActivity: AppCompatActivity() {
 
       override fun onChatActiveThreadReceived(result: LivechatWidgetResult<LivechatWidgetThread?>) {
           //Called when chat active thread was requested.
-          //Success result can contains null if there is no existing thread for current user session or current widget destination is not [LivechatWidgetView.THREAD].
+          //Success result can contain null if there is no existing thread for current user session or current widget destination is not [LivechatWidgetView.THREAD].
       }
 
       override fun onChatThreadShown(result: LivechatWidgetResult<LivechatWidgetThread>) {
@@ -841,7 +860,11 @@ class MainActivity: AppCompatActivity() {
       }
 
       override fun onChatWidgetThemeChanged(result: LivechatWidgetResult<String?>) {
-          //Called when chat theme has been changed.
+          //Deprecated legacy-design callback.
+      }
+
+      override fun onChatUiModeChanged(result: LivechatWidgetResult<String?>) {
+          //Called after a requested UI mode change succeeds or fails.
       }
 
       override fun onChatControlsVisibilityChanged(isVisible: Boolean) {
@@ -971,7 +994,7 @@ public class MainActivity extends AppCompatActivity {
         @Override
         public void onChatActiveThreadReceived(@NonNull LivechatWidgetResult<LivechatWidgetThread> result) {
             //Called when chat active thread was requested.
-            //Success result can contains null if there is no existing thread for current user session or current widget destination is not [LivechatWidgetView.THREAD].
+            //Success result can contain null if there is no existing thread for current user session or current widget destination is not [LivechatWidgetView.THREAD].
         }
 
         @Override
@@ -990,7 +1013,12 @@ public class MainActivity extends AppCompatActivity {
 
         @Override
         public void onChatWidgetThemeChanged(@NonNull LivechatWidgetResult<String> result) {
-            //Called when chat theme has been changed.
+            //Deprecated legacy-design callback.
+        }
+
+        @Override
+        public void onChatUiModeChanged(@NonNull LivechatWidgetResult<String> result) {
+            //Called after a requested UI mode change succeeds or fails.
         }
 
         @Override
@@ -1079,17 +1107,18 @@ The `InAppChatView` provides you with options to set a language, create a messag
 class InAppChatView {
 
     /**
-     * Returns true if a chat is synchronized and multithread feature is enabled; otherwise returns false
+     * Returns true if chat is synchronized and multithread feature is enabled, otherwise returns false.
      */
     val isMultiThread: Boolean
 
     /**
-     * [InAppChatView] event listener to listen to Livechat widget events.
+     * [InAppChatView] event listener allows you to listen to livechat widget events.
+     * You can use [DefaultInAppChatViewEventsListener] to override only necessary methods.
      */
     var eventsListener: EventsListener?
 
     /**
-     * Sets a custom [InAppChatView.ErrorsHandler] handler to process [InAppChatView] errors on your own.
+     * Allows you to set custom [InAppChatView.ErrorsHandler] handler to process chat errors on your own.
      */
     var errorsHandler: ErrorsHandler
     val defaultErrorsHandler: ErrorsHandler
@@ -1103,7 +1132,7 @@ class InAppChatView {
      * - **Maximum allowed:** 300,000 ms (5 minutes)
      * - **Default value:** 10,000 ms (10 seconds)
      *
-     * @throws InAppChatException if the value is set outside the allowed range.
+     * @throws InAppChatException.LivechatWidgetInvalidLoadingTimeoutValue if the value is set outside the allowed range.
      */
     @set:Throws(InAppChatException.LivechatWidgetInvalidLoadingTimeoutValue::class)
     var loadingTimeoutMillis: Long
@@ -1149,20 +1178,20 @@ class InAppChatView {
     fun resumeChatConnection()
 
     /**
-     * Set InAppChat language
-     * @param language language is used by Livechat Widget and InAppChat native parts
+     * Set an in-app chat's language
+     * @param language language is used by livechat widget and in-app chat native parts
      */
     fun setLanguage(language: LivechatWidgetLanguage)
 
     /**
      * Returns current in-app chat language
      *
-     * @return current in-app chat language or default LivechatWidgetLanguage.ENGLISH
+     * @return current in-app chat language or default [LivechatWidgetLanguage.ENGLISH]
      */
     fun getLanguage(): LivechatWidgetLanguage
 
     /**
-     * Set contextual data of the Livechat Widget.
+     * Set contextual data of the livechat widget.
      *
      * If the function is called when the chat is loaded,
      * data will be sent immediately, otherwise they will be sent to the chat once it is loaded.
@@ -1171,7 +1200,7 @@ class InAppChatView {
      *
      * @param data contextual data in the form of JSON string
      * @param flag multithread strategy [MultithreadStrategy]
-     * @see [InAppChatView.EventsListener.onChatLoaded] to detect if chat is loaded
+     * @see [InAppChatView.EventsListener.onChatLoadingFinished] to detect if chat is loaded
      */
     fun sendContextualData(data: String, strategy: MultithreadStrategy)
 
@@ -1187,8 +1216,26 @@ class InAppChatView {
     fun send(payload: MessagePayload, threadId: String? = null)
 
     /**
-     * Set the theme of the Livechat Widget.
-     * You can define widget themes in <a href="https://portal.infobip.com/apps/livechat/widgets">Live Chat widget setup page</a> in Infobip Portal, section `Advanced customization`.
+     * Sets the in app chat's UI mode.
+     *
+     * Function allows to change widget UI mode while chat is shown - in runtime.
+     * If you set widget UI mode before chat is initialized by [InAppChatView.init] the UI mode will be used once chat is loaded.
+     *
+     * @param mode UI mode to be applied to the livechat widget
+     */
+    fun setUiMode(mode: InAppChatUiMode)
+
+    /**
+     * Gets the current in app chat UI mode.
+     *
+     * @return applied livechat widget UI mode
+     */
+    fun getUiMode(): InAppChatUiMode
+
+    /**
+     * Sets a livechat widget's theme.
+     *
+     * You can define widget themes in <a href="https://portal.infobip.com/apps/livechat/widgets">Live chat widget setup page</a> in Infobip Portal, section `Advanced customization`.
      * Please check widget <a href="https://www.infobip.com/docs/live-chat/widget-customization">documentation</a> for more details.
      *
      * Function allows to change widget theme while chat is shown - in runtime.
@@ -1196,6 +1243,7 @@ class InAppChatView {
      *
      * @param widgetThemeName unique theme name, empty or blank value is ignored
      */
+    @Deprecated("Legacy design API is deprecated. Migrate to the new design.")
     fun setWidgetTheme(widgetThemeName: String)
 
     /**
@@ -1203,6 +1251,7 @@ class InAppChatView {
      *
      * @return applied theme name of livechat widget
      */
+    @Deprecated("Legacy design API is deprecated. Migrate to the new design.")
     fun getWidgetTheme(): String?
 
     /**
@@ -1266,8 +1315,10 @@ public class InAppChatView {
     @NotNull public InAppChatView.ErrorsHandler getDefaultErrorsHandler();
     public void setLoadingTimeoutMillis(@NotNull Long loadingTimeoutMillis);
     @NotNull public Long getLoadingTimeoutMillis();
-    public void setWidgetTheme(@NotNull String widgetThemeName);
-    public @Nullable String getWidgetTheme();
+    public void setUiMode(@NotNull InAppChatUiMode mode);
+    @NotNull public InAppChatUiMode getUiMode();
+    @Deprecated public void setWidgetTheme(@NotNull String widgetThemeName);
+    @Deprecated public @Nullable String getWidgetTheme();
     public void createThread(@NotNull MessagePayload payload);
     public void getThreads();
     public void getActiveThread();
@@ -1279,22 +1330,118 @@ public class InAppChatView {
 </p>
 </details>
 
-# Customize an In-app chat
+# In-app chat design
+
+In-app chat screen can be displayed in one of two designs. Which design is displayed is decided by your Livechat widget configuration on the [Infobip Portal](https://portal.infobip.com/apps/livechat/widgets), not by the In-app chat SDK. The new design is enabled by the **Use new widget design** switch under **Appearance**, see [Enabling the new design](#enabling-the-new-design). Each design has its own customization options:
+
+1. [**New design**](#new-design) - modern, clean design aligned with the Livechat widget. Its appearance is driven by your Livechat widget configuration and [UI mode](#new-design-ui-modes).
+2. [**Legacy design**](#legacy-design) - **deprecated** original design with extensive customization options.
+
+> ### Warning:
+> The legacy design is **deprecated** and remains temporarily available. We recommend enabling the new design for your Livechat widget and verifying your In-app chat integration with it.
+
+<p align="center">
+  <img src="images/InAppChatNewDesignDark.png" alt="In-app chat new design dark" width="250"/>
+  <img src="images/InAppChatNewDesignLight.png" alt="In-app chat new design light" width="250"/>
+  <img src="images/InAppChatLegacyDesign.png" alt="In-app chat legacy design" width="250"/>
+</p>
+<p align="center"><i>New design dark, light and legacy design</i></p>
+
+## New design
+
+Version 16.8.0 onwards introduces a new In-app chat design. The new design brings a clean, modern look of native In-app chat parts aligned with the Livechat widget.
+
+Follow [Enabling the new design](#enabling-the-new-design) to activate it. The primary (brand) colors are customizable for light and dark appearances; see [New design UI modes](#new-design-ui-modes).
+
+### Enabling the new design
+
+To enable the new design:
+1. Open your Livechat widget on the [Live Chat widget setup page](https://portal.infobip.com/apps/livechat/widgets) on the Infobip Portal.
+2. Open **Appearance**.
+3. Turn on the **Use new widget design** switch.
+4. Save the widget configuration.
+
+There is no In-app chat SDK API to enable or disable the new design. The SDK automatically applies the setting when it synchronizes the Livechat widget configuration. To switch back to the [legacy design](#legacy-design), turn off the **Use new widget design** switch.
+
+> ### Note:
+> The legacy design remains temporarily available, so the **Use new widget design** switch lets you choose between both designs. Configuration changes are applied after the SDK synchronizes the widget configuration, indicated by the [`CHAT_CONFIGURATION_SYNCED`](#chat_configuration_synced) event.
+
+### New design UI modes
+
+Configure the primary (brand) colors for light and dark mode and choose the default UI mode under **Appearance** on the [Live Chat widget setup page](https://portal.infobip.com/apps/livechat/widgets). The SDK applies the selected palette to the Livechat widget and the native In-app chat UI.
+
+The new design supports:
+
+- `LIGHT` - always use light colors.
+- `DARK` - always use dark colors.
+- `AUTO` - follow the device's current system theme.
+
+<p align="center">
+  <img src="images/InAppChatNewDesignThreadsList.png" alt="In-app chat new design threads list in light mode" width="200"/>
+  <img src="images/InAppChatNewDesign.png" alt="In-app chat new design thread in light mode" width="200"/>
+  <img src="images/InAppChatNewDesignFullScreenError.png" alt="In-app chat new design full-screen error in light mode" width="200"/>
+  <img src="images/InAppChatNewDesignNetworkError.png" alt="In-app chat new design network connection error in light mode" width="200"/>
+  <img src="images/InAppChatNewDesignSnackbarError.png" alt="In-app chat new design chat error snackbar in light mode" width="200"/>
+</p>
+<p align="center"><i>New design light mode</i></p>
+
+<p align="center">
+  <img src="images/InAppChatNewDesignThreadsListDark.png" alt="In-app chat new design threads list in dark mode" width="200"/>
+  <img src="images/InAppChatNewDesignDark.png" alt="In-app chat new design thread in dark mode" width="200"/>
+  <img src="images/InAppChatNewDesignFullScreenErrorDark.png" alt="In-app chat new design full-screen error in dark mode" width="200"/>
+  <img src="images/InAppChatNewDesignNetworkErrorDark.png" alt="In-app chat new design network connection error in dark mode" width="200"/>
+  <img src="images/InAppChatNewDesignSnackbarErrorDark.png" alt="In-app chat new design chat error snackbar in dark mode" width="200"/>
+</p>
+<p align="center"><i>New design dark mode</i></p>
+
+Set the UI mode using the API for your integration:
+
+| Integration                                 | Set the UI mode                                                                                                                      | Result event                                           |
+|---------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------|
+| `InAppChatActivity` through `InAppChatScreen` | Call `InAppChat.getInstance(context).setUiMode(InAppChatUiMode.DARK)` before `show()`                                                     | `InAppChatEventsListener.onChatUiModeChanged()`          |
+| `InAppChatFragment`                          | Call `InAppChat.getInstance(context).setUiMode(InAppChatUiMode.DARK)` before adding it, or `fragment.setUiMode(InAppChatUiMode.DARK)` after its view is created | `InAppChatFragment.EventsListener.onChatUiModeChanged()` |
+| `InAppChatView`                              | Call `view.setUiMode(InAppChatUiMode.DARK)`                                                                                             | `InAppChatView.EventsListener.onChatUiModeChanged()`     |
+
+`onChatUiModeChanged()` reports UI mode changes requested after chat is loaded.
+
+The SDK does not expose arbitrary color overrides for the new design, and deprecated [Android theme](#android-theme) customizations do not define its palette. On Android 10 (API 29) and newer, the SDK disables [force dark](https://developer.android.com/develop/ui/views/theming/darktheme#force-dark) for the new design; use `DARK` or `AUTO` instead.
+
+## Legacy design
+
+> ### Warning:
+> The legacy design is **deprecated** and remains temporarily available. We recommend migrating to the [new design](#new-design).
+
+Legacy design is the original In-app chat design. It is displayed when the **Use new widget design** switch is turned off in your Livechat widget configuration.
+
+Version 16.8.0 onwards deprecates all legacy design customization APIs, including Android theme customization, Livechat widget theme customization, and related callbacks. These APIs remain temporarily available only to support migration.
+
+<p align="center">
+  <img src="images/InAppChatLegacyDesignThreadsList.png" alt="In-app chat legacy design threads list" width="200"/>
+  <img src="images/InAppChatLegacyDesign.png" alt="In-app chat legacy design thread" width="200"/>
+  <img src="images/InAppChatLegacyDesignFullScreenError.png" alt="In-app chat legacy design full-screen error" width="200"/>
+  <img src="images/InAppChatLegacyDesignNetworkError.png" alt="In-app chat legacy design network connection error" width="200"/>
+  <img src="images/InAppChatLegacyDesignSnackbarError.png" alt="In-app chat legacy design chat error snackbar" width="200"/>
+</p>
+
+### Legacy design customization
 
 In-app chat consists of native Android views and Livechat widget presented in `WebView`. Navigation toolbar and chat input are done using native Android views. Livechat widget shows messages list. You can customize native Android views and Livechat widget separately. To customize native parts of In-app chat you must provide [Android theme](#android-theme). Read more about Livechat widget customization options in [Livechat widget theme](#livechat-widget-theme) section. Using combination of both, Android theme and Livechat widget theme, you can fully customize In-app chat.
 
 > ### Note:
-> For higher integration flexibility over In-app chat, you can display [In-app chat as view](#display-an-in-app-chat-as-view) and avoid all not necessary native Android views and use only Livechat widget.
+> Customization options described in this section apply only to the legacy design. They are ignored while the new design is enabled for your Livechat widget.
 
-## Android theme
+#### Android theme
+
+> ### Deprecated:
+> Android theme customization is part of the legacy design API. Keep it only while migrating an existing integration; use the [new design](#new-design) and its portal-managed design system for new work.
 
 Version [8.0.0](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/8.0.0) onwards introduces a new approach to customizing the In-app chat with new attributes. The final value for every customizable attribute is resolved from multiple source-by-source priorities. The source with the highest priority defines the final attribute value. If a source does not define an attribute value, there is a fallback to the source with a lower priority.
 
-Sources by priority:
+Legacy sources by priority:
 1. [`InAppChatTheme`](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-chat-sdk/src/main/java/org/infobip/mobile/messaging/chat/view/styles/InAppChatTheme.kt) provided in runtime
 2. `IB_AppTheme.Chat` Android theme defined in xml
-4. [Livechat widget theme](https://www.infobip.com/docs/live-chat/widget-customization#theme-settings)
-5. [In-app chat default theme](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-chat-sdk/src/main/res/values/styles.xml)
+3. [Livechat widget theme](https://www.infobip.com/docs/live-chat/widget-customization#theme-settings)
+4. [In-app chat default theme](https://github.com/infobip/mobile-messaging-sdk-android/blob/master/infobip-mobile-messaging-android-chat-sdk/src/main/res/values/styles.xml)
 
 To customize the In-app chat you have to define your own custom theme. There are two ways to do that:
 1. In application's `styles.xml` with name `IB_AppTheme.Chat`. The In-app chat offers 4 theme attributes, each to customize separate part/view of the In-app chat screen.
@@ -1337,7 +1484,7 @@ InAppChat.getInstance(context).setTheme(
 </p>
 </details>
 
-### Toolbar style
+##### Toolbar style
 
 Both theme attributes `ibChatToolbarStyle` and `ibChatAttachmentToolbarStyle` support same toolbar style attributes. See also a [list of supported attributes](#textappearance-attributes) for
 `TextAppearance`.
@@ -1365,7 +1512,7 @@ Both theme attributes `ibChatToolbarStyle` and `ibChatAttachmentToolbarStyle` su
 > ### Note:
 > `ibChatTitleTextColor` value takes precedence over `ibChatTitleTextAppearance`'s `textColor` attribute value. Same applies to `ibChatSubtitleTextColor` and `ibChatSubtitleTextAppearance`.
 
-### Chat style
+##### Chat style
 
 Theme attribute `ibChatStyle` supports the following chat style attributes. See also a [list of supported attributes](#textappearance-attributes) for `TextAppearance`.
 
@@ -1408,8 +1555,7 @@ Theme attribute `ibChatStyle` supports the following chat style attributes. See 
 > ### Note:
 > `ibChatNetworkConnectionErrorTextColor`, `ibChatSnackbarErrorTextColor`, `ibChatFullScreenErrorTitleTextColor`, `ibChatFullScreenErrorDescriptionTextColor` and `ibChatFullScreenErrorRefreshButtonTextColor` values take precedence over their respective `*TextAppearance` and `textColor` attributes values.
 
-
-### Chat input style
+##### Chat input style
 
 Theme attribute `ibChatInputStyle` supports the following chat input style attributes. See also a [list of supported attributes](#textappearance-attributes) for `TextAppearance`.
 
@@ -1438,9 +1584,9 @@ Theme attribute `ibChatInputStyle` supports the following chat input style attri
 ```
 
 > ### Note:
-> `ibChatInputTextColor` value takes precedense over `ibChatInputTextAppearance`'s `textColor` attribute value. `ibChatInputAttachmentIconTint` and `ibChatInputSendIconTint` support [color state list](https://developer.android.com/guide/topics/resources/color-list-resource) resource type.
+> `ibChatInputTextColor` value takes precedence over `ibChatInputTextAppearance`'s `textColor` attribute value. `ibChatInputAttachmentIconTint` and `ibChatInputSendIconTint` support [color state list](https://developer.android.com/guide/topics/resources/color-list-resource) resource type.
 
-### TextAppearance attributes
+##### TextAppearance attributes
 
 List of supported attributes for `TextAppearance`:
 ```xml
@@ -1462,111 +1608,21 @@ List of supported attributes for `TextAppearance`:
 <attr name="fontFeatureSettings" format="string" />
 ```
 
-<details><summary><b>Quick migration to a new <a href="https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/8.0.0">8.0.0</a> customization approach</b></summary>
-<p>
+#### Livechat widget theme
 
-If you want to preserve the current color setup and migrate to a new customization approach, follow the section.
-
-Deprecated approach:
-```xml
-<resources>
-    <style name="IB_AppTheme.Chat">
-        <item name="colorPrimary">@color/colorPrimary</item> <!-- DEPRECATED | color of toolbar background and send chat button tint -->
-        <item name="colorPrimaryDark">@color/colorPrimaryDark</item> <!-- DEPRECATED | color of status / notification bar -->
-        <item name="colorControlNormal">@android:color/white</item> <!-- DEPRECATED | color of navigation icon in toolbar -->
-        <item name="titleTextColor">@android:color/white</item> <!-- DEPRECATED | color of toolbar title text -->
-    </style>
-</resources>
-```
-
-```xml
-<resources>
-    <style name="IB_AppTheme.ChatAttach">
-        <item name="colorPrimary">@color/colorPrimary</item> <!-- DEPRECATED | color of toolbar background -->
-        <item name="colorPrimaryDark">@color/colorPrimaryDark</item> <!-- DEPRECATED | color of status / notification bar -->
-        <item name="colorControlNormal">@android:color/white</item> <!-- DEPRECATED | color of navigation icon in toolbar -->
-        <item name="titleTextColor">@android:color/white</item> <!-- DEPRECATED | color of toolbar title text -->
-    </style>
-</resources>
-```
-
-is equals to a new approach
-
-```xml
-<resources>
-    <style name="IB_AppTheme.Chat">
-        <item name="ibChatToolbarStyle">@style/InAppChat.Demo.Toolbar</item> <!-- In-app chat toolbar style -->
-        <item name="ibChatAttachmentToolbarStyle">@style/InAppChat.Demo.Toolbar</item> <!-- In-app chat attachment preview toolbar style -->
-    </style>
-
-    <style name="Demo"/>
-
-    <style name="InAppChat.Demo.Toolbar" parent="Demo">
-        <item name="ibChatToolbarBackgroundColor">@color/colorPrimary</item> <!-- color of toolbar background and send chat button tint -->
-        <item name="ibChatStatusBarBackgroundColor">@color/colorPrimaryDark</item> <!-- color of status / notification bar -->
-        <item name="ibChatNavigationIconTint">@android:color/white</item> <!-- color of navigation icon in toolbar -->
-        <item name="ibChatTitleTextColor">@android:color/white</item> <!-- color of toolbar title text -->
-    </style>
-</resources>
-```
-
-</p>
-</details>
-
-<details><summary><b>Customization approach before version <a href="https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/8.0.0">8.0.0</a></b></summary>
-<p>
-
-Certain attributes of a built-in chat view are customizable through resources.
-
-### Title
-
-You can supply your custom title for chat activity via `ib_chat_view_title` string in `strings.xml`:
-
-```xml
-<resources>
-    <string name="ib_chat_view_title">My Chat</string>
-</resources>
-```
-
-### Theme
-
-You can define your own custom theme for the chat view in `styles.xml` and change action bar/toolbar and notification bar colors, `colorPrimary` and `colorPrimaryDark` respectively. Use `IB_AppTheme.Chat` name for a chat view theme and `IB_AppTheme.ChatAttach` name for a chat attachments preview theme.
-
-
-```xml
-<resources>
-    <style name="IB_AppTheme.Chat">
-        <item name="colorPrimary">@color/colorPrimary</item> <!-- color of toolbar background and send chat button tint -->
-        <item name="colorPrimaryDark">@color/colorPrimaryDark</item> <!-- color of status / notification bar -->
-        <item name="colorControlNormal">@android:color/white</item> <!-- color of navigation icon in toolbar -->
-        <item name="titleTextColor">@android:color/white</item> <!-- color of toolbar title text -->
-    </style>
-</resources>
-```
-
-```xml
-<resources>
-    <style name="IB_AppTheme.ChatAttach">
-        <item name="colorPrimary">@color/colorPrimary</item> <!-- color of toolbar background -->
-        <item name="colorPrimaryDark">@color/colorPrimaryDark</item> <!-- color of status / notification bar -->
-        <item name="colorControlNormal">@android:color/white</item> <!-- color of navigation icon in toolbar -->
-        <item name="titleTextColor">@android:color/white</item> <!-- color of toolbar title text -->
-    </style>
-</resources>
-```
-
-</p>
-</details>
-
-## Livechat widget theme
+> ### Deprecated:
+> Custom Livechat widget themes are a legacy design feature. `setWidgetTheme()`, `getWidgetTheme()`, `LivechatWidgetApi.setTheme()`, the `theme` parameter of `LivechatWidgetApi.loadWidget()`, and theme-change callbacks are deprecated. Use the new design's portal-configured light and dark primary colors and `InAppChatUiMode` instead.
 
 Version [12.4.0](https://github.com/infobip/mobile-messaging-sdk-android/releases/tag/12.4.0) onwards introduces a new option of setting a Livechat widget theme. Livechat widget themes are defined on the [Live Chat widget setup page](https://portal.infobip.com/apps/livechat/widgets) on Infobip Portal. You can define multiple custom themes and customize various widget attributes. Check out the [Livechat documentation](https://www.infobip.com/docs/live-chat/widget-customization) to learn about all possible widget customization options.
+
+Livechat widget themes customize the messages list in the [legacy design](#legacy-design). They do not affect native In-app chat parts such as the toolbar or message input and do not define the [new design](#new-design) color scheme.
 
 To set Livechat theme in In-app chat you must:
 1. Define the name and values of your theme(s) in a JSON format, under widget section _Theme_ -> _Advance Customisation_, in Infobip Portal.
 2. Once you know the names of your themes, you can use following function in runtime, and the customisation will automatically be applied:
 
 ```kotlin
+// Deprecated legacy-design API
 InAppChat.getInstance(context).setWidgetTheme("myThemeName")
 ```
 
@@ -1574,6 +1630,7 @@ InAppChat.getInstance(context).setWidgetTheme("myThemeName")
 <p>
 
 ```java
+// Deprecated legacy-design API
 InAppChat.getInstance(context).setWidgetTheme("myThemeName");
 ```
 
@@ -1830,13 +1887,13 @@ chatScreen.show();
 The In-app chat library supports all [core SDK library events](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Library-events) plus the following chat-specific events, which you can
 receive with intents in broadcast receivers:
 
-| Event | Parameters | Description |
-| --- | --- | --- |
-| [`CHAT_CONFIGURATION_SYNCED`](#chat_configuration_synced) | | Triggered when chat configuration is synchronized. |
-| [`UNREAD_MESSAGES_COUNTER_UPDATED`](#unread_messages_counter_updated) | Unread messages count | Triggered when the number of unread messages is changed. |
-| [`CHAT_VIEW_CHANGED`](#chat_view_changed) | InAppChat view name | Triggered when the view in the InAppChat is changed. |
-| [`LIVECHAT_REGISTRATION_ID_UPDATED`](#livechat_registration_id_updated) | Livechat registration id | Triggered when livechat registration id is updated. |
-| [`CHAT_AVAILABILITY_UPDATED`](#chat_availability_updated) | Boolean telling if chat is available | Triggered when chat availability is updated.|
+| Event                                                                   | Parameters                           | Description                                              |
+|-------------------------------------------------------------------------|--------------------------------------|----------------------------------------------------------|
+| [`CHAT_CONFIGURATION_SYNCED`](#chat_configuration_synced)               |                                      | Triggered when chat configuration is synchronized.       |
+| [`UNREAD_MESSAGES_COUNTER_UPDATED`](#unread_messages_counter_updated)   | Unread messages count                | Triggered when the number of unread messages is changed. |
+| [`CHAT_VIEW_CHANGED`](#chat_view_changed)                               | InAppChat view name                  | Triggered when the view in the InAppChat is changed.     |
+| [`LIVECHAT_REGISTRATION_ID_UPDATED`](#livechat_registration_id_updated) | Livechat registration id             | Triggered when livechat registration id is updated.      |
+| [`CHAT_AVAILABILITY_UPDATED`](#chat_availability_updated)               | Boolean telling if chat is available | Triggered when chat availability is updated.             |
 
 You will need to register a receiver for each event of interest. In your receiver, you will be able to process parameters according to the table above, for example:
 
@@ -2062,7 +2119,7 @@ When the [setting](https://www.infobip.com/docs/live-chat/getting-started#multit
 - A button to "Start new chat" thread.
 - Navigation to each conversation thread a user can open with a tap.
 
-<center><img src="images/InAppChatThreadsList.png" alt="Threads list" height="400"></center>
+<center><img src="images/InAppChatNewDesignThreadsList.png" alt="Threads list" height="400"></center>
 
 The functionality for multiple chat threads works out of the box. There is no need for extra implementation on the mobile integrator side. But there is something you may need to consider regarding navigation bar and the back button:
 
@@ -2074,7 +2131,7 @@ If you show InAppChat as an activity, ignore this setup.
 
 # Authenticated chat
 
-It is possible to authenticate a user before accesing InAppChat. To do so, you'll need to enable the following feature in a Livechat widget.
+It is possible to authenticate a user before accessing InAppChat. To do so, you'll need to enable the following feature in a Livechat widget.
 <center><img src="images/InAppChatJwt.png" alt="Livechat widget JWT authentication setup" width="400"></center>
 
 The authentication is accomplished by combining the Mobile Messaging SDK [personalization](https://github.com/infobip/mobile-messaging-sdk-android/wiki/users-and-installations) method with a JWT (JSON Web Token). The token needs to be generated at your end. For more details, see the [instructions](https://www.infobip.com/docs/live-chat/user-types#personalization-token-generator-code-examples-enable-authenticated-customers).
@@ -2089,7 +2146,7 @@ InAppChat contains a `JwtProvider` interface to give InAppChat ability to authen
 
 ```kotlin
 /*
-1 - A user authenticates in your system and you recognize their unique identifier.
+1 - A user authenticates in your system, and you recognize their unique identifier.
 2 - You call the `personalize()` function, pass in the unique identifier, and optionally, other attributes, such as first name, second name, etc.
 3 - You can now display a chat as authenticated by doing the following:
 */
@@ -2113,7 +2170,7 @@ InAppChat.getInstance(context).inAppChatScreen().show()
 
 ```java
 /*
-1 - A user authenticates in your system and you recognize their unique identifier.
+1 - A user authenticates in your system, and you recognize their unique identifier.
 2 - Your call is personalized with the unique identifier, and optionally, with other attributes, such as first name, second name, etc.
 3 - You can now display a chat as authenticated by doing the following:
 */
@@ -2204,7 +2261,7 @@ interface LivechatWidgetApi {
      * - **Maximum allowed:** 300,000 ms (5 minutes)
      * - **Default value:** 10,000 ms (10 seconds)
      *
-     * @throws InAppChatException if the value is set outside the allowed range.
+     * @throws InAppChatException.LivechatWidgetInvalidLoadingTimeoutValue if the value is set outside the allowed range.
      */
     @set:Throws(InAppChatException.LivechatWidgetInvalidLoadingTimeoutValue::class)
     var loadingTimeoutMillis: Long
@@ -2219,15 +2276,18 @@ interface LivechatWidgetApi {
      * @param widgetId livechat widget id to be loaded, if not provided, it will be taken from current configuration
      * @param jwt jwt token for authentication, if not provided, it will be taken from current `InAppChat` configuration
      * @param domain domain for livechat widget, if not provided, it will be taken from current `InAppChat` configuration
-     * @param theme theme for livechat widget, if not provided, it will be taken from current `InAppChat` configuration
+     * @param theme Legacy theme for the Livechat widget. Migrate to the
+     * [new design](https://github.com/infobip/mobile-messaging-sdk-android/wiki/In%E2%80%90app-chat#new-design).
      * @param language language for livechat widget, if not provided, it will be taken from current `InAppChat` configuration
+     * @param uiMode UI mode for livechat widget, if not provided, it will be taken from current `InAppChat` configuration
      */
     fun loadWidget(
         widgetId: String? = null,
         jwt: String? = null,
         domain: String? = null,
-        theme: String? = null,
+        theme: String? = null, //Deprecated
         language: LivechatWidgetLanguage? = null,
+        uiMode: InAppChatUiMode? = null,
     )
 
     /**
@@ -2240,7 +2300,7 @@ interface LivechatWidgetApi {
      */
     fun loadWidget(
         widgetId: String? = null,
-    ) = loadWidget(widgetId, jwt = null, domain = null, theme = null, language = null)
+    ) = loadWidget(widgetId, jwt = null, domain = null, theme = null, language = null, uiMode = null)
 
     /**
      * Triggers livechat widget loading with current `InAppChat` configuration. Does nothing, if widget is already loaded.
@@ -2248,7 +2308,7 @@ interface LivechatWidgetApi {
      * If you want to force load widget again, you need to call [reset] first.
      * You can control widget loading timeout by setting [loadingTimeoutMillis] property.
      */
-    fun loadWidget() = loadWidget(widgetId = null, jwt = null, domain = null, theme = null, language = null)
+    fun loadWidget() = loadWidget(widgetId = null, jwt = null, domain = null, theme = null, language = null, uiMode = null)
 
     /**
      * Pauses livechat widget connection, but widget stay loaded in WebView.
@@ -2358,12 +2418,22 @@ interface LivechatWidgetApi {
      *
      * You can observe result by [LivechatWidgetEventsListener.onThemeChanged] event.
      *
-     * You can define widget themes in <a href="https://portal.infobip.com/apps/livechat/widgets">Live Chat widget setup page</a> in Infobip Portal, section `Advanced customization`.
+     * You can define widget themes in <a href="https://portal.infobip.com/apps/livechat/widgets">Live chat widget setup page</a> in Infobip Portal, section `Advanced customization`.
      * Please check widget <a href="https://www.infobip.com/docs/live-chat/widget-customization">documentation</a> for more details.
      *
      * @param themeName theme name to be set
      */
+    @Deprecated("Legacy design API is deprecated. Migrate to the new design.")
     fun setTheme(themeName: String)
+
+    /**
+     * Sets the livechat widget's UI mode.
+     *
+     * The result is reported by [LivechatWidgetEventsListener.onUiModeChanged].
+     *
+     * @param mode UI mode to be set
+     */
+    fun setUiMode(mode: InAppChatUiMode)
 
     /**
      * Resets livechat widget state and loads blank page.
@@ -2388,7 +2458,7 @@ public interface LivechatWidgetApi {
     @Nullable String getDomain();
     @Throws(InAppChatException) void setLoadingTimeoutMillis(@NotNull Long timeout);
     @NotNull Long getLoadingTimeoutMillis();
-    void loadWidget(@Nullable String widgetId, @Nullable String jwt, @Nullable String domain, @Nullable String theme, @Nullable LivechatWidgetLanguage language);
+    void loadWidget(@Nullable String widgetId, @Nullable String jwt, @Nullable String domain, @Nullable @Deprecated String theme, @Nullable LivechatWidgetLanguage language, @Nullable InAppChatUiMode uiMode);
     void loadWidget(@Nullable String widgetId);
     void loadWidget();
     void pauseConnection();
@@ -2402,7 +2472,8 @@ public interface LivechatWidgetApi {
     void showThread(@NotNull String threadId);
     void showThreadList();
     void setLanguage(@NotNull LivechatWidgetLanguage language);
-    void setTheme(@NotNull String themeName);
+    @Deprecated void setTheme(@NotNull String themeName);
+    void setUiMode(@NotNull InAppChatUiMode mode);
     void reset();
 }
 ```
@@ -2496,7 +2567,13 @@ interface LivechatWidgetEventsListener {
     /**
      * Called when livechat widget theme is changed.
      */
+    @Deprecated("Legacy design API is deprecated. Migrate to the new design.")
     fun onThemeChanged(result: LivechatWidgetResult<String?>)
+
+    /**
+     * Called when the livechat widget UI mode is changed.
+     */
+    fun onUiModeChanged(result: LivechatWidgetResult<String?>)
 
     /**
      * Called when livechat widget controls visibility changes.
@@ -2521,7 +2598,15 @@ interface LivechatWidgetEventsListener {
 
     /**
      * Called when a URL inside the livechat widget was interacted.
-     * Return `true` to handle it yourself, `false` to let the SDK open http/https URLs via Intent.ACTION_VIEW.
+     *
+     * Use this to intercept URL interactions at the raw widget level.
+     *
+     * Return `true` if you handled URL interaction.
+     * Return `false` to let the SDK handle it: `http`/`https` URLs are opened via
+     * [android.content.Intent.ACTION_VIEW]; other schemes are discarded.
+     *
+     * @param url the URL being interacted with
+     * @return `true` if the URL was handled, `false` otherwise
      */
     fun onWidgetUrlInteracted(url: String?): Boolean
 }
